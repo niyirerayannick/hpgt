@@ -1,0 +1,7 @@
+<ul class="partner-grid">{% for item in partners %}
+	<li class="partner-card">
+		{% if item.image %}<span class="partner-logo"><img src="{{ item.image_url }}" alt="" loading="lazy"></span>{% endif %}
+		<span class="partner-name">{{ item.title }}</span>
+	</li>{% empty %}
+	<li class="partner-empty">Partner information will be published once confirmed.</li>{% endfor %}
+</ul>

@@ -20,7 +20,7 @@
                     </div>
                     <div class="solar">
                         <i class="fa-light fa-bookmark"></i>
-                        <span>{{ copy.blogs_002 }}</span>
+                        <span>{% if item.kind == 'mention' %}Media Mention{% else %}{{ copy.blogs_002 }}{% endif %}</span>
                     </div>
                 </div>
                 <div class="title">
@@ -80,7 +80,7 @@
 								<i class="fa-solid fa-location-dot"></i>
 							</div>
 						</div>
-						<h3>{{ copy.blogs_006 }}</h3>
+						<h3>{{ settings.address|default:"Nyamata, Bugesera, Rwanda" }}</h3>
 						<p>{{ copy.blogs_007 }}</p>
 					</a>
 				</div>

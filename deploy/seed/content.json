@@ -5,7 +5,12 @@
  "fields": {
   "email": "info@hpgt.org",
   "phone": "+250 788 500 628",
-  "address": "Nyamata, Bugesera, Rwanda"
+  "address": "Nyamata, Bugesera, Rwanda",
+  "office_hours": "to be confirmed",
+  "facebook": "https://www.facebook.com/hpgt.org",
+  "twitter": "https://twitter.com/hpgt_org",
+  "instagram": "https://www.instagram.com/hpgt_org/",
+  "youtube": "https://www.youtube.com/@healthprofessionalsinglobal"
  }
 },
 {
@@ -949,7 +954,7 @@
  "pk": 118,
  "fields": {
   "key": "blogs_000",
-  "value": "HPGT News & Updates"
+  "value": "HPGT News & Media"
  }
 },
 {
@@ -2201,11 +2206,83 @@
  }
 },
 {
+ "model": "website.copy",
+ "pk": 275,
+ "fields": {
+  "key": "about_values_title",
+  "value": "Our Core Values"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 276,
+ "fields": {
+  "key": "about_value_1_title",
+  "value": "Compassion"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 277,
+ "fields": {
+  "key": "about_value_1_text",
+  "value": "Delivering care with empathy and kindness."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 278,
+ "fields": {
+  "key": "about_value_2_title",
+  "value": "Integrity"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 279,
+ "fields": {
+  "key": "about_value_2_text",
+  "value": "Maintaining honesty and professionalism."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 280,
+ "fields": {
+  "key": "about_value_3_title",
+  "value": "Holistic Care"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 281,
+ "fields": {
+  "key": "about_value_3_text",
+  "value": "Addressing physical, emotional, and spiritual well-being."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 282,
+ "fields": {
+  "key": "about_value_4_title",
+  "value": "Service"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 283,
+ "fields": {
+  "key": "about_value_4_text",
+  "value": "Prioritizing the needs of individuals and communities with selflessness."
+ }
+},
+{
  "model": "website.heroslide",
  "pk": 1,
  "fields": {
   "position": 0,
-  "image": "hero/2026/12/screening-team.jpg"
+  "image": "hero/2026/12/testing-table.jpg"
  }
 },
 {
@@ -2213,7 +2290,7 @@
  "pk": 2,
  "fields": {
   "position": 1,
-  "image": "hero/2026/12/conference.jpg"
+  "image": "hero/2026/12/ultrasound-training.jpg"
  }
 },
 {
@@ -2221,7 +2298,7 @@
  "pk": 3,
  "fields": {
   "position": 2,
-  "image": "hero/2026/12/screening-check.jpg"
+  "image": "hero/2026/12/outreach-team.jpg"
  }
 },
 {
@@ -2229,7 +2306,7 @@
  "pk": 4,
  "fields": {
   "position": 3,
-  "image": "hero/2026/12/community-session.jpg"
+  "image": "hero/2026/12/consultation.jpg"
  }
 },
 {
@@ -2243,6 +2320,8 @@
   "summary": "Free screening campaigns for non-communicable diseases, with health advice for communities.",
   "body": "We carry out screening campaigns, where we test freely for non-communicable diseases and give advice accordingly. We also help patients in palliative care, and advocate for people who cannot afford standard healthcare services.\n\nOur outreach programs raise awareness and provide screenings for communicable and non-communicable diseases, as well as mental health conditions.",
   "image": "content/2026/12/screening-team.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 0
@@ -2259,6 +2338,8 @@
   "summary": "Equipping healthcare providers with special skills and knowledge for holistic care.",
   "body": "We equip healthcare providers, and all healthcare related personnel, with special skills and knowledge to care for people in a holistic approach, and to give special care to mental health and palliative patients.\n\nWe provide Training of Trainers in the areas of career guidance in healthcare, palliative care and mental health. We also organize training sessions and conferences for healthcare professionals, students, and community members.\n\nProverbs 9:9",
   "image": "content/2026/12/conference.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 1
@@ -2275,6 +2356,8 @@
   "summary": "Identifying the root causes of community health problems and suggesting solutions.",
   "body": "We remain observant on the trends of health-related issues, and the possible solutions. Our research focuses on health problems in the community, identifying their root causes and suggesting possible solutions to the concerned organs.",
   "image": "content/2026/12/workshop.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 2
@@ -2291,6 +2374,8 @@
   "summary": "Fighting domestic and gender-based violence and advocating for victims.",
   "body": "We are committed to fight against any form of violence in families and the society. We advocate for the victims, and help them to detach themselves from painful feelings.",
   "image": "content/2026/12/community-session.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 3
@@ -2307,6 +2392,8 @@
   "summary": "Practical support for people in need through hospital and community visits.",
   "body": "We focus on equipping the needy in a holistic perspective. As far as the body is concerned, we provide food, hygienic materials and financial support to the needy. This is done by periodic hospital and community visits, and follow up.\n\nHebrews 13:16",
   "image": "content/2026/12/audience.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 4
@@ -2323,6 +2410,8 @@
   "summary": "President and Legal Representative",
   "body": "",
   "image": "content/2026/12/profile-1.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 0
@@ -2339,6 +2428,8 @@
   "summary": "Deputy Legal Representative",
   "body": "",
   "image": "content/2026/12/profile-1_gzG9EXI.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 1
@@ -2355,6 +2446,8 @@
   "summary": "Secretary",
   "body": "",
   "image": "content/2026/12/profile-1_TKCPxAg.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 2
@@ -2371,6 +2464,8 @@
   "summary": "Treasurer",
   "body": "",
   "image": "content/2026/12/profile-2.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 3
@@ -2387,6 +2482,8 @@
   "summary": "Advisor",
   "body": "",
   "image": "content/2026/12/profile-1_1EMeSXh.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 4
@@ -2403,6 +2500,8 @@
   "summary": "Advisor",
   "body": "",
   "image": "content/2026/12/profile-2_H2as1Co.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 5
@@ -2419,6 +2518,8 @@
   "summary": "Advisor",
   "body": "",
   "image": "content/2026/12/profile-2_TGI8cfn.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 6
@@ -2435,6 +2536,8 @@
   "summary": "Public Relations Officer",
   "body": "",
   "image": "content/2026/12/profile-1_AF6wlfS.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 7
@@ -2451,6 +2554,8 @@
   "summary": "IT Officer",
   "body": "",
   "image": "content/2026/12/profile-1_F6VqD17.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 8
@@ -2467,6 +2572,8 @@
   "summary": "A healing place for individuals, couples and families on their journey to wholeness.",
   "body": "We do healing and counseling for individuals, couples and families. We provide a healing place for persons on their journey to wholeness. The broken hearts with wounds from families and the society find shelter, comfort and healing with us.\n\nIsaiah 40:1",
   "image": "content/2026/12/team-discussion.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 5
@@ -2483,6 +2590,8 @@
   "summary": "Medical care and spiritual support for patients in hospital.",
   "body": "Our healthcare professionals visit hospitals to provide both medical care and spiritual support, ensuring a holistic healing approach that addresses physical, emotional, and spiritual needs.",
   "image": "content/2026/12/screening-check.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 6
@@ -2499,6 +2608,8 @@
   "summary": "Palliative and home-based care for people with chronic or terminal conditions.",
   "body": "We offer palliative and home-based care for individuals with chronic or terminal conditions.",
   "image": "content/2026/12/screening-test.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 7
@@ -2512,9 +2623,11 @@
   "title": "Cornerstone",
   "slug": "cornerstone",
   "category": "",
-  "summary": "Family 1",
+  "summary": "",
   "body": "",
   "image": "content/2026/12/families-cover.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 1
@@ -2528,9 +2641,11 @@
   "title": "Salem",
   "slug": "salem",
   "category": "",
-  "summary": "Family 2",
+  "summary": "",
   "body": "",
   "image": "content/2026/12/families-cover_LokQZRV.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 2
@@ -2544,9 +2659,11 @@
   "title": "Rehoboth",
   "slug": "rehoboth",
   "category": "",
-  "summary": "Family 3",
+  "summary": "",
   "body": "",
   "image": "content/2026/12/families-cover_MqNwUaA.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 3
@@ -2560,9 +2677,11 @@
   "title": "Moria",
   "slug": "moria",
   "category": "",
-  "summary": "Family 4",
+  "summary": "",
   "body": "",
   "image": "content/2026/12/families-cover_BopVVhr.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 4
@@ -2576,9 +2695,11 @@
   "title": "Gosheni",
   "slug": "gosheni",
   "category": "",
-  "summary": "Family 5",
+  "summary": "",
   "body": "",
   "image": "content/2026/12/families-cover_kaE3QTL.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 5
@@ -2592,9 +2713,11 @@
   "title": "Tsedkenu",
   "slug": "tsedkenu",
   "category": "",
-  "summary": "Family 6",
+  "summary": "",
   "body": "",
   "image": "content/2026/12/families-cover_JkVOFvr.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 6
@@ -2608,9 +2731,11 @@
   "title": "Jana",
   "slug": "jana",
   "category": "",
-  "summary": "Family 7",
+  "summary": "",
   "body": "",
   "image": "content/2026/12/families-cover_3JJG2tQ.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 7
@@ -2624,9 +2749,11 @@
   "title": "Blessed Generation",
   "slug": "blessed-generation",
   "category": "",
-  "summary": "Family 8",
+  "summary": "",
   "body": "",
   "image": "content/2026/12/families-cover_PUZ9Gwa.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 8
@@ -2640,9 +2767,11 @@
   "title": "Light",
   "slug": "light",
   "category": "",
-  "summary": "Family 9",
+  "summary": "",
   "body": "",
   "image": "content/2026/12/families-cover_ANfbTNz.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 9
@@ -2656,9 +2785,11 @@
   "title": "Pishon",
   "slug": "pishon",
   "category": "",
-  "summary": "Family 10",
+  "summary": "",
   "body": "",
   "image": "content/2026/12/families-cover_30qWsE5.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 10
@@ -2672,9 +2803,11 @@
   "title": "Elyon",
   "slug": "elyon",
   "category": "",
-  "summary": "Family 11",
+  "summary": "",
   "body": "",
   "image": "content/2026/12/families-cover_ZF1W6Df.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 11
@@ -2688,9 +2821,11 @@
   "title": "Asher",
   "slug": "asher",
   "category": "",
-  "summary": "Family 12",
+  "summary": "",
   "body": "",
   "image": "content/2026/12/families-cover_21hXubn.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 12
@@ -2706,7 +2841,9 @@
   "category": "",
   "summary": "",
   "body": "",
-  "image": "",
+  "image": "content/2026/12/bugesera-district.png",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 0
@@ -2722,7 +2859,9 @@
   "category": "",
   "summary": "",
   "body": "",
-  "image": "",
+  "image": "content/2026/12/nyamata-level-ii-teaching-hospital.png",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 1
@@ -2738,7 +2877,9 @@
   "category": "",
   "summary": "",
   "body": "",
-  "image": "",
+  "image": "content/2026/12/african-evangelistic-enterprise-aee.png",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 2
@@ -2755,6 +2896,8 @@
   "summary": "",
   "body": "",
   "image": "",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 3
@@ -2770,7 +2913,9 @@
   "category": "",
   "summary": "",
   "body": "",
-  "image": "",
+  "image": "content/2026/12/rwanda-diabetic-association.png",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 4
@@ -2787,6 +2932,8 @@
   "summary": "",
   "body": "",
   "image": "",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 5
@@ -2802,7 +2949,9 @@
   "category": "",
   "summary": "",
   "body": "",
-  "image": "",
+  "image": "content/2026/12/bravetech.png",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
   "sort_order": 6
@@ -2819,9 +2968,11 @@
   "summary": "",
   "body": "",
   "image": "content/2026/12/screening-team_ENrfOyM.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
-  "sort_order": 0
+  "sort_order": 26
  }
 },
 {
@@ -2835,9 +2986,11 @@
   "summary": "",
   "body": "",
   "image": "content/2026/12/screening-check_24fcKny.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
-  "sort_order": 1
+  "sort_order": 27
  }
 },
 {
@@ -2851,9 +3004,11 @@
   "summary": "",
   "body": "",
   "image": "content/2026/12/screening-test_zd5sXzS.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
-  "sort_order": 2
+  "sort_order": 28
  }
 },
 {
@@ -2867,9 +3022,11 @@
   "summary": "",
   "body": "",
   "image": "content/2026/12/screening-room.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
-  "sort_order": 3
+  "sort_order": 29
  }
 },
 {
@@ -2883,9 +3040,11 @@
   "summary": "",
   "body": "",
   "image": "content/2026/12/screening-desk.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
-  "sort_order": 4
+  "sort_order": 30
  }
 },
 {
@@ -2899,9 +3058,11 @@
   "summary": "",
   "body": "",
   "image": "content/2026/12/fitness-stretching.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
-  "sort_order": 5
+  "sort_order": 31
  }
 },
 {
@@ -2915,9 +3076,11 @@
   "summary": "",
   "body": "",
   "image": "content/2026/12/fitness-warmup.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
-  "sort_order": 6
+  "sort_order": 32
  }
 },
 {
@@ -2931,9 +3094,11 @@
   "summary": "",
   "body": "",
   "image": "content/2026/12/fitness-exercise.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
-  "sort_order": 7
+  "sort_order": 33
  }
 },
 {
@@ -2947,9 +3112,11 @@
   "summary": "",
   "body": "",
   "image": "content/2026/12/mission-banner.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
-  "sort_order": 8
+  "sort_order": 34
  }
 },
 {
@@ -2963,9 +3130,11 @@
   "summary": "",
   "body": "",
   "image": "content/2026/12/community-session_YeBtU2u.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
-  "sort_order": 9
+  "sort_order": 35
  }
 },
 {
@@ -2979,9 +3148,11 @@
   "summary": "",
   "body": "",
   "image": "content/2026/12/audience_OUDUU4z.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
-  "sort_order": 10
+  "sort_order": 36
  }
 },
 {
@@ -2995,9 +3166,11 @@
   "summary": "",
   "body": "",
   "image": "content/2026/12/team-discussion_qIA9srZ.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
-  "sort_order": 11
+  "sort_order": 37
  }
 },
 {
@@ -3011,9 +3184,11 @@
   "summary": "",
   "body": "",
   "image": "content/2026/12/conference_pITatVL.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
-  "sort_order": 12
+  "sort_order": 38
  }
 },
 {
@@ -3027,9 +3202,11 @@
   "summary": "",
   "body": "",
   "image": "content/2026/12/workshop_mzK529X.jpg",
+  "document": "",
+  "location": "",
   "published_on": null,
   "published": true,
-  "sort_order": 13
+  "sort_order": 39
  }
 },
 {
@@ -3043,6 +3220,8 @@
   "summary": "About 410 people screened by 60 healthcare providers in Bugesera District.",
   "body": "On 17 February 2024, HPGT conducted a community outreach and mass screening campaign in Cyeru Village, Kanazi Cell, Nyamata Sector, Bugesera District, under the theme \"Healthy Practices; a way towards better life\".\n\nAbout 410 people of all ages were screened by 60 healthcare providers. Services included body mass index, blood pressure, glycaemia, HIV and Hepatitis B screening, along with breast examination and blood group identification. Follow-up was arranged with the local health centre.\n\nThe campaign was carried out in partnership with Bugesera District, Nyamata Level II Teaching Hospital, African Evangelistic Enterprise (AEE), IZERE Clinic, the Rwanda Diabetic Association, ARMELS and BraveTech.",
   "image": "content/2026/12/community-session_0RiS5mY.jpg",
+  "document": "",
+  "location": "",
   "published_on": "2024-02-17",
   "published": true,
   "sort_order": 0
@@ -3059,6 +3238,8 @@
   "summary": "Highlights of our community outreach and mass screening campaign in Cyeru Village.",
   "body": "On 17 February 2024, HPGT conducted a community outreach and mass screening campaign in Cyeru Village, Kanazi Cell, Nyamata Sector, Bugesera District, under the theme \"Healthy Practices; a way towards better life\".\n\nAbout 410 people of all ages were screened by 60 healthcare providers. Services included body mass index, blood pressure, glycaemia, HIV and Hepatitis B screening, along with breast examination and blood group identification. Follow-up was arranged with the local health centre.\n\nThe campaign was carried out in partnership with Bugesera District, Nyamata Level II Teaching Hospital, African Evangelistic Enterprise (AEE), IZERE Clinic, the Rwanda Diabetic Association, ARMELS and BraveTech.",
   "image": "content/2026/12/audience_qpp6xkv.jpg",
+  "document": "",
+  "location": "",
   "published_on": "2024-03-08",
   "published": true,
   "sort_order": 0
@@ -3075,6 +3256,8 @@
   "summary": "Cyeru Village, Kanazi Cell, Nyamata Sector, Bugesera District.",
   "body": "A mass screening of non-communicable diseases and a healthcare education event, followed by a social impact event and concert in the afternoon.",
   "image": "content/2026/12/outreach-poster.jpg",
+  "document": "",
+  "location": "Cyeru, Nyamata, Bugesera District",
   "published_on": "2024-02-17",
   "published": true,
   "sort_order": 0
@@ -3091,6 +3274,8 @@
   "summary": "Bugesera Hospital, 8:00 - 11:00.",
   "body": "A community fun run and walk.",
   "image": "content/2026/12/fitness-stretching_FUSnnMS.jpg",
+  "document": "",
+  "location": "",
   "published_on": "2022-06-20",
   "published": true,
   "sort_order": 1
@@ -3107,9 +3292,950 @@
   "summary": "Nyamata, 8:00 - 11:00.",
   "body": "Serving people in need with medical support.",
   "image": "content/2026/12/screening-room_rZhayKg.jpg",
+  "document": "",
+  "location": "",
   "published_on": "2022-06-20",
   "published": true,
   "sort_order": 2
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 56,
+ "fields": {
+  "kind": "publication",
+  "title": "HPGT Community Health Outreach Report – June 2026",
+  "slug": "hpgt-community-health-outreach-report-june-2026",
+  "category": "Community Outreach",
+  "summary": "More than 585 people were reached by 93 volunteers during our community health outreach in Kibungo, Ntarama, Bugesera District, on 13 June 2026.",
+  "body": "On 13 June 2026, HPGT held a community health outreach in Kibungo, Ntarama, Bugesera District. With 93 volunteers and a total budget of 10,742,400 Rwf, the outreach reached more than 585 people.\n\nServices provided\n• Health education: 585+\n• General consultation: 262+\n• Laboratory: 198+\n• Ophthalmology: 76+\n• Pediatrics: 61+\n• Medical imaging: 53+\n• Dental: 45+\n• Gynecology and obstetrics: 30+\n• Mental health: 15+\n\nSocial support\n• Community Based Health Insurance: 46+\n• Women's clothes: 120+\n• Men's clothes: 80+\n• Children's clothes: 50+\n• Shoes: 5 pairs\n\nThe full report includes the financial report and photos from the day. Special thanks to all partners, sponsors and volunteers for your contributions.",
+  "image": "content/2026/12/hpgt-community-health-outreach-report-june-2026.jpg",
+  "document": "documents/2026/12/hpgt-community-health-outreach-report-june-2026.pdf",
+  "location": "Kibungo, Ntarama, Bugesera",
+  "published_on": "2026-06-13",
+  "published": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 57,
+ "fields": {
+  "kind": "gallery",
+  "title": "HPGT team at the mobile clinic",
+  "slug": "hpgt-team-at-the-mobile-clinic",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/mobile-clinic-team.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 58,
+ "fields": {
+  "kind": "gallery",
+  "title": "Medical Campaign 2025 volunteers, Kacyiru",
+  "slug": "medical-campaign-2025-volunteers-kacyiru",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/kacyiru-volunteers.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 59,
+ "fields": {
+  "kind": "gallery",
+  "title": "Nyabageni outreach team, Musanze",
+  "slug": "nyabageni-outreach-team-musanze",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/nyabageni-team.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 60,
+ "fields": {
+  "kind": "gallery",
+  "title": "Learning together at the ultrasound station",
+  "slug": "learning-together-at-the-ultrasound-station",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/ultrasound-training.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 3
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 61,
+ "fields": {
+  "kind": "gallery",
+  "title": "Testing station, Kacyiru",
+  "slug": "testing-station-kacyiru",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/testing-table.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 4
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 62,
+ "fields": {
+  "kind": "gallery",
+  "title": "Medical consultation, Kacyiru",
+  "slug": "medical-consultation-kacyiru",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/consultation.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 5
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 63,
+ "fields": {
+  "kind": "gallery",
+  "title": "HPGT outreach team",
+  "slug": "hpgt-outreach-team",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/outreach-team.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 6
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 64,
+ "fields": {
+  "kind": "gallery",
+  "title": "Preparing the screening table",
+  "slug": "preparing-the-screening-table",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/preparing-screening.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 7
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 65,
+ "fields": {
+  "kind": "gallery",
+  "title": "Consultation desk, Kacyiru",
+  "slug": "consultation-desk-kacyiru",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/doctors-desk.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 8
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 66,
+ "fields": {
+  "kind": "gallery",
+  "title": "Volunteers and partners, Kacyiru",
+  "slug": "volunteers-and-partners-kacyiru",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/kacyiru-volunteers-seated.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 9
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 67,
+ "fields": {
+  "kind": "gallery",
+  "title": "HPGT volunteers",
+  "slug": "hpgt-volunteers",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/hpgt-volunteers.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 10
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 68,
+ "fields": {
+  "kind": "gallery",
+  "title": "Eye screening station, Kacyiru",
+  "slug": "eye-screening-station-kacyiru",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/eye-screening.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 11
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 69,
+ "fields": {
+  "kind": "gallery",
+  "title": "Ultrasound service, Kacyiru",
+  "slug": "ultrasound-service-kacyiru",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/ultrasound.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 12
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 70,
+ "fields": {
+  "kind": "gallery",
+  "title": "HPGT clinician at work",
+  "slug": "hpgt-clinician-at-work",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/clinician.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 13
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 71,
+ "fields": {
+  "kind": "gallery",
+  "title": "Welcoming participants",
+  "slug": "welcoming-participants",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/registration.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 14
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 72,
+ "fields": {
+  "kind": "gallery",
+  "title": "Recording results",
+  "slug": "recording-results",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/recording.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 15
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 73,
+ "fields": {
+  "kind": "gallery",
+  "title": "Getting ready for testing",
+  "slug": "getting-ready-for-testing",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/gloves.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 16
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 74,
+ "fields": {
+  "kind": "gallery",
+  "title": "Laboratory team, Kacyiru",
+  "slug": "laboratory-team-kacyiru",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/laboratory-team.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 17
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 75,
+ "fields": {
+  "kind": "gallery",
+  "title": "HPGT speaking at Medical Campaign 2025",
+  "slug": "hpgt-speaking-at-medical-campaign-2025",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/hpgt-speaker.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 18
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 76,
+ "fields": {
+  "kind": "gallery",
+  "title": "Mental health mobile clinic",
+  "slug": "mental-health-mobile-clinic",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/mobile-clinic.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 19
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 77,
+ "fields": {
+  "kind": "gallery",
+  "title": "Medical Campaign 2025, Kacyiru",
+  "slug": "medical-campaign-2025-kacyiru",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/campaign-day.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 20
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 78,
+ "fields": {
+  "kind": "gallery",
+  "title": "Kwizera Charity Foundation team",
+  "slug": "kwizera-charity-foundation-team",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/partners-team.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 21
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 79,
+ "fields": {
+  "kind": "gallery",
+  "title": "Volunteers gathering before the outreach",
+  "slug": "volunteers-gathering-before-the-outreach",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/morning-briefing.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 22
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 80,
+ "fields": {
+  "kind": "gallery",
+  "title": "Team briefing",
+  "slug": "team-briefing",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/team-briefing.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 23
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 81,
+ "fields": {
+  "kind": "gallery",
+  "title": "Healthcare volunteers at the briefing",
+  "slug": "healthcare-volunteers-at-the-briefing",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/listening.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 24
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 82,
+ "fields": {
+  "kind": "gallery",
+  "title": "Outreach volunteers",
+  "slug": "outreach-volunteers",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/volunteers.jpg",
+  "document": "",
+  "location": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 25
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 83,
+ "fields": {
+  "kind": "event",
+  "title": "Community Health Outreach, Kibungo",
+  "slug": "community-health-outreach-kibungo-ntarama",
+  "category": "",
+  "summary": "More than 585 people reached by 93 volunteers.",
+  "body": "HPGT held a community health outreach in Kibungo, Ntarama, Bugesera District, on 13 June 2026. With 93 volunteers, the outreach reached more than 585 people.\n\nServices included general consultation, laboratory tests, ophthalmology, pediatrics, medical imaging, dental care, gynecology and obstetrics, mental health support and health education. Community Based Health Insurance, clothes and shoes were also donated.\n\nThe full report is available on the Publications page.",
+  "image": "content/2026/12/bugesera-outreach.jpg",
+  "document": "",
+  "location": "Kibungo, Ntarama, Bugesera District",
+  "published_on": "2026-06-13",
+  "published": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 84,
+ "fields": {
+  "kind": "event",
+  "title": "Medical Campaign 2025",
+  "slug": "medical-campaign-2025-kacyiru",
+  "category": "",
+  "summary": "Free health insurance and free body check-ups, 11–12 July 2025.",
+  "body": "HPGT joined Kwizera Charity Foundation, Solace Ministries, Precious Sight Foundation and other partners for Medical Campaign 2025, held at Solace in Kacyiru, Kigali, on 11 and 12 July 2025.\n\nThe campaign offered free health insurance and free body check-ups. Healthcare professionals and volunteers welcomed participants for registration, consultation, testing, eye screening and ultrasound.",
+  "image": "content/2026/12/kacyiru-volunteers_46TzI1Q.jpg",
+  "document": "",
+  "location": "Solace, Kacyiru, Gasabo District, Kigali",
+  "published_on": "2025-07-11",
+  "published": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 85,
+ "fields": {
+  "kind": "event",
+  "title": "Nyabageni Outreach and Mass Screening",
+  "slug": "nyabageni-outreach-and-mass-screening",
+  "category": "",
+  "summary": "Community outreach and mass screening in Musanze District.",
+  "body": "HPGT healthcare professionals and volunteers held an outreach and mass screening in Nyabageni, Musanze District.",
+  "image": "content/2026/12/nyabageni-team_ZT3NqUH.jpg",
+  "document": "",
+  "location": "Nyabageni, Musanze District",
+  "published_on": null,
+  "published": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 1,
+ "fields": {
+  "program": 1,
+  "image": "content/2026/12/testing-table.jpg",
+  "caption": "Testing station, Kacyiru",
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 2,
+ "fields": {
+  "program": 1,
+  "image": "content/2026/12/consultation.jpg",
+  "caption": "Medical consultation, Kacyiru",
+  "sort_order": 1
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 3,
+ "fields": {
+  "program": 1,
+  "image": "content/2026/12/eye-screening.jpg",
+  "caption": "Eye screening station, Kacyiru",
+  "sort_order": 2
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 4,
+ "fields": {
+  "program": 1,
+  "image": "content/2026/12/ultrasound.jpg",
+  "caption": "Ultrasound service, Kacyiru",
+  "sort_order": 3
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 5,
+ "fields": {
+  "program": 1,
+  "image": "content/2026/12/laboratory-team.jpg",
+  "caption": "Laboratory team, Kacyiru",
+  "sort_order": 4
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 6,
+ "fields": {
+  "program": 1,
+  "image": "content/2026/12/preparing-screening.jpg",
+  "caption": "Preparing the screening table",
+  "sort_order": 5
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 7,
+ "fields": {
+  "program": 2,
+  "image": "content/2026/12/ultrasound-training.jpg",
+  "caption": "Learning together at the ultrasound station",
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 8,
+ "fields": {
+  "program": 2,
+  "image": "content/2026/12/workshop_mzK529X.jpg",
+  "caption": "Workshop",
+  "sort_order": 1
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 9,
+ "fields": {
+  "program": 2,
+  "image": "content/2026/12/listening.jpg",
+  "caption": "Healthcare volunteers at a briefing",
+  "sort_order": 2
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 10,
+ "fields": {
+  "program": 2,
+  "image": "content/2026/12/team-briefing.jpg",
+  "caption": "Team briefing",
+  "sort_order": 3
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 11,
+ "fields": {
+  "program": 2,
+  "image": "content/2026/12/hpgt-speaker.jpg",
+  "caption": "HPGT speaking at Medical Campaign 2025",
+  "sort_order": 4
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 12,
+ "fields": {
+  "program": 2,
+  "image": "content/2026/12/morning-briefing.jpg",
+  "caption": "Volunteers gathering before an outreach",
+  "sort_order": 5
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 13,
+ "fields": {
+  "program": 3,
+  "image": "content/2026/12/recording.jpg",
+  "caption": "Recording results",
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 14,
+ "fields": {
+  "program": 3,
+  "image": "content/2026/12/screening-desk.jpg",
+  "caption": "Screening desk",
+  "sort_order": 1
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 15,
+ "fields": {
+  "program": 3,
+  "image": "content/2026/12/team-discussion_qIA9srZ.jpg",
+  "caption": "Team discussion",
+  "sort_order": 2
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 16,
+ "fields": {
+  "program": 4,
+  "image": "content/2026/12/mission-banner.jpg",
+  "caption": "Sharing our vision and mission",
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 17,
+ "fields": {
+  "program": 4,
+  "image": "content/2026/12/audience_OUDUU4z.jpg",
+  "caption": "Community gathering",
+  "sort_order": 1
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 18,
+ "fields": {
+  "program": 4,
+  "image": "content/2026/12/hpgt-volunteers.jpg",
+  "caption": "HPGT volunteers",
+  "sort_order": 2
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 19,
+ "fields": {
+  "program": 5,
+  "image": "programs/2026/12/clothing-drive.jpg",
+  "caption": "Clothing drive",
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 20,
+ "fields": {
+  "program": 5,
+  "image": "programs/2026/12/donated-clothes.jpg",
+  "caption": "Donated clothes",
+  "sort_order": 1
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 21,
+ "fields": {
+  "program": 5,
+  "image": "programs/2026/12/clothes-delivery.jpg",
+  "caption": "Bringing donations to the community",
+  "sort_order": 2
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 22,
+ "fields": {
+  "program": 15,
+  "image": "content/2026/12/mobile-clinic.jpg",
+  "caption": "Mental health mobile clinic",
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 23,
+ "fields": {
+  "program": 15,
+  "image": "content/2026/12/mobile-clinic-team.jpg",
+  "caption": "HPGT team at the mobile clinic",
+  "sort_order": 1
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 24,
+ "fields": {
+  "program": 15,
+  "image": "content/2026/12/consultation.jpg",
+  "caption": "Listening during a consultation",
+  "sort_order": 2
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 25,
+ "fields": {
+  "program": 16,
+  "image": "content/2026/12/clinician.jpg",
+  "caption": "HPGT clinician at work",
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 26,
+ "fields": {
+  "program": 16,
+  "image": "content/2026/12/screening-room.jpg",
+  "caption": "Screening session",
+  "sort_order": 1
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 27,
+ "fields": {
+  "program": 16,
+  "image": "content/2026/12/outreach-team.jpg",
+  "caption": "HPGT outreach team",
+  "sort_order": 2
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 28,
+ "fields": {
+  "program": 17,
+  "image": "content/2026/12/doctors-desk.jpg",
+  "caption": "Consultation desk",
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 29,
+ "fields": {
+  "program": 17,
+  "image": "content/2026/12/gloves.jpg",
+  "caption": "Getting ready to care",
+  "sort_order": 1
+ }
+},
+{
+ "model": "website.programphoto",
+ "pk": 30,
+ "fields": {
+  "program": 17,
+  "image": "content/2026/12/hpgt-volunteers.jpg",
+  "caption": "HPGT volunteers",
+  "sort_order": 2
+ }
+},
+{
+ "model": "website.programstat",
+ "pk": 1,
+ "fields": {
+  "program": 1,
+  "value": "585+",
+  "label": "people reached",
+  "note": "Kibungo, June 2026",
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.programstat",
+ "pk": 2,
+ "fields": {
+  "program": 1,
+  "value": "410",
+  "label": "people screened (about)",
+  "note": "Cyeru, February 2024",
+  "sort_order": 1
+ }
+},
+{
+ "model": "website.programstat",
+ "pk": 3,
+ "fields": {
+  "program": 1,
+  "value": "262+",
+  "label": "general consultations",
+  "note": "Kibungo, June 2026",
+  "sort_order": 2
+ }
+},
+{
+ "model": "website.programstat",
+ "pk": 4,
+ "fields": {
+  "program": 1,
+  "value": "198+",
+  "label": "laboratory services",
+  "note": "Kibungo, June 2026",
+  "sort_order": 3
+ }
+},
+{
+ "model": "website.programstat",
+ "pk": 5,
+ "fields": {
+  "program": 2,
+  "value": "585+",
+  "label": "people given health education",
+  "note": "Kibungo, June 2026",
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.programstat",
+ "pk": 6,
+ "fields": {
+  "program": 5,
+  "value": "250",
+  "label": "clothes donated",
+  "note": "Kibungo, June 2026",
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.programstat",
+ "pk": 7,
+ "fields": {
+  "program": 5,
+  "value": "46+",
+  "label": "people supported with health insurance",
+  "note": "Kibungo, June 2026",
+  "sort_order": 1
+ }
+},
+{
+ "model": "website.programstat",
+ "pk": 8,
+ "fields": {
+  "program": 5,
+  "value": "5",
+  "label": "pairs of shoes donated",
+  "note": "Kibungo, June 2026",
+  "sort_order": 2
+ }
+},
+{
+ "model": "website.programstat",
+ "pk": 9,
+ "fields": {
+  "program": 15,
+  "value": "15+",
+  "label": "people given mental health support",
+  "note": "Kibungo, June 2026",
+  "sort_order": 0
  }
 },
 {
@@ -3126,7 +4252,7 @@
  "pk": 2,
  "fields": {
   "key": "about_photo_1",
-  "image": "pages/2026/12/audience.jpg",
+  "image": "pages/2026/12/kacyiru-volunteers-seated.jpg",
   "description": ""
  }
 },
@@ -3135,7 +4261,7 @@
  "pk": 3,
  "fields": {
   "key": "about_photo_2",
-  "image": "pages/2026/12/screening-check.jpg",
+  "image": "pages/2026/12/preparing-screening.jpg",
   "description": ""
  }
 },
@@ -3162,7 +4288,7 @@
  "pk": 6,
  "fields": {
   "key": "home_photo_1",
-  "image": "pages/2026/12/screening-test_jLPo33x.jpg",
+  "image": "pages/2026/12/hpgt-volunteers.jpg",
   "description": ""
  }
 },
@@ -3171,7 +4297,7 @@
  "pk": 7,
  "fields": {
   "key": "home_photo_2",
-  "image": "pages/2026/12/screening-room.jpg",
+  "image": "pages/2026/12/doctors-desk.jpg",
   "description": ""
  }
 },
@@ -3180,7 +4306,7 @@
  "pk": 8,
  "fields": {
   "key": "home_photo_3",
-  "image": "pages/2026/12/team-discussion.jpg",
+  "image": "pages/2026/12/mobile-clinic-team.jpg",
   "description": ""
  }
 },
@@ -3189,7 +4315,25 @@
  "pk": 9,
  "fields": {
   "key": "team_photo_0",
-  "image": "pages/2026/12/team-discussion_2jnvkRt.jpg",
+  "image": "pages/2026/12/nyabageni-team.jpg",
+  "description": ""
+ }
+},
+{
+ "model": "website.pageimage",
+ "pk": 10,
+ "fields": {
+  "key": "verse_square",
+  "image": "",
+  "description": ""
+ }
+},
+{
+ "model": "website.pageimage",
+ "pk": 11,
+ "fields": {
+  "key": "verse_story",
+  "image": "",
   "description": ""
  }
 }

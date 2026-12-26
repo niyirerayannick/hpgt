@@ -1,0 +1,27 @@
+{% extends "site/base.html" %}{% block content %}<section class="program-page">
+	<div class="container">
+		<div class="program-about{% if not item.image %} no-photo{% endif %}">
+			{% if item.image %}<div class="program-cover" data-aos="fade-right"><img src="{{ item.image_url }}" alt="{{ item.title }}"></div>{% endif %}
+			<div class="program-text" data-aos="fade-up">
+				<div class="common-subtitle"><img alt="" src="/static/sei/assets/img/icons/icon-2.svg"> <span>About the program</span></div>
+				<h2>{{ item.summary|default:item.title }}</h2>
+				{{ item.body|linebreaks }}
+			</div>
+		</div>
+		{% with stats=item.stats.all %}{% if stats %}
+		<div class="program-stats" data-aos="fade-up">
+			<h2>Program in numbers</h2>
+			<ul>{% for stat in stats %}
+				<li><strong>{% if stat.parts %}<span data-count-from="0">{{ stat.parts.number }}</span>{{ stat.parts.rest }}{% else %}{{ stat.value }}{% endif %}</strong><span>{{ stat.label }}</span>{% if stat.note %}<small>{{ stat.note }}</small>{% endif %}</li>{% endfor %}
+			</ul>
+		</div>{% endif %}{% endwith %}
+		{% with photos=item.photos.all %}{% if photos %}
+		<div class="program-gallery">
+			<h2 data-aos="fade-up">Photos</h2>
+			<div class="program-photos">{% for photo in photos %}
+				<a class="gallery-item" href="{{ photo.image.url }}" data-fancybox="gallery" data-caption="{{ photo.caption }}" data-aos="fade-up" data-aos-delay="{% cycle '0' '100' '200' %}"><img src="{{ photo.image.url }}" alt="{{ photo.caption|default:item.title }}" loading="lazy">{% if photo.caption %}<span>{{ photo.caption }}</span>{% endif %}</a>{% endfor %}
+			</div>
+		</div>{% endif %}{% endwith %}
+		<div class="program-links" data-aos="fade-up"><a class="e-primary-btn" href="/volunteer/">Become a volunteer</a><a class="program-all" href="/programs/">See all programs <i class="fa-regular fa-arrow-right"></i></a></div>
+	</div>
+</section>{% endblock %}

@@ -23,7 +23,7 @@
 	<link rel="stylesheet" href="/static/sei/assets/css/main.css">
 
 	<!-- Dynamic SEO Tags -->
-	<title>{{ title }} | HPGT</title><meta name="description" content="{{ description }}"><link rel="stylesheet" href="/static/hpgt/site.css"><noscript><style>body{overflow:visible!important}[data-aos]{opacity:1!important;transform:none!important}</style></noscript></head><style>
+	<title>{{ title }} | HPGT</title><meta name="description" content="{{ description }}"><link rel="stylesheet" href="/static/hpgt/site.css">{% block head %}{% endblock %}<noscript><style>body{overflow:visible!important}[data-aos]{opacity:1!important;transform:none!important}</style></noscript></head><style>
 		.about-us-img{
 			width: 100%!important; 
 			height: 450px!important; 
@@ -76,7 +76,6 @@
 										<ul class="sub-menu">
 											<li><a href="/about/">About Us</a></li>
 											<li><a href="/team/">Our Team</a></li>
-											<li><a href="/gallery/">Gallery</a></li>
 										<li><a href="/faith/">Statement of Faith</a></li><li><a href="/ethics/">Ethics &amp; Code of Conduct</a></li><li><a href="/families/">Our Families</a></li></ul>
 									</li>
 									<li><a href="/programs/">Programs</a></li>
@@ -84,12 +83,10 @@
 									<li class="has-dropdown">
 										<a href="#">News &amp; Updates</a>
 										<ul class="sub-menu">
-											<li><a href="/blogs/">News</a></li>
+											<li><a href="/blogs/">News &amp; Media</a></li>
 											<li><a href="/publications/">Publications</a></li>
-											<li><a href="/public-release/">Public Release</a></li>
-											<li><a href="/mention/">Mentions</a></li>
-											<li><a href="/annoucement/">Announcements</a></li>
 											<li><a href="/events/">Events</a></li>
+											<li><a href="/gallery/">Gallery</a></li>
 										<li><a href="/devotionals/">Daily Bible Verse</a></li><li><a href="/sunday-services/">Sunday Services</a></li></ul>
 									</li>
 									<li><a href="/contact/">Contact Us</a></li>
@@ -128,7 +125,6 @@
 					<ul class="sub-menu">
 						<li><a href="/about/">About Us</a></li>
 						<li><a href="/team/">Our Team</a></li>
-						<li><a href="/gallery/">Gallery</a></li>
 					<li><a href="/faith/">Statement of Faith</a></li><li><a href="/ethics/">Ethics &amp; Code of Conduct</a></li><li><a href="/families/">Our Families</a></li></ul>
 				</li>
 				<li><a href="/programs/">Programs</a></li>
@@ -136,12 +132,10 @@
 				<li class="has-dropdown">
 					<a href="#">News &amp; Updates</a>
 					<ul class="sub-menu">
-						<li><a href="/blogs/">News</a></li>
+						<li><a href="/blogs/">News &amp; Media</a></li>
 						<li><a href="/publications/">Publications</a></li>
-						<li><a href="/public-release/">Public Release</a></li>
-						<li><a href="/mention/">Mentions</a></li>
-						<li><a href="/annoucement/">Announcements</a></li>
 						<li><a href="/events/">Events</a></li>
+						<li><a href="/gallery/">Gallery</a></li>
 					<li><a href="/devotionals/">Daily Bible Verse</a></li><li><a href="/sunday-services/">Sunday Services</a></li></ul>
 				</li>
 				<li><a href="/contact/">Contact Us</a></li>
@@ -167,7 +161,7 @@
 						</div>
 						<div class="info">
 							<p><b>We're Available</b></p>
-							<p>Office hours: to be confirmed</p>
+							<p>Office hours: {{ settings.office_hours|default:"to be confirmed" }}</p>
 						</div>
 					</div>
 				</div>
@@ -189,9 +183,6 @@
 							<a href="/publications/">Publications</a>
 						</li>
 						<li>
-							<a href="/public-release/">Public Release</a>
-						</li>
-						<li>
 							<a href="/events/">Events</a>
 						</li>
 					</ul>
@@ -205,16 +196,13 @@
 							<a href="/team/">Our Team</a>
 						</li>
 						<li>
-							<a href="/blogs/">News &amp; Updates</a>
+							<a href="/blogs/">News &amp; Media</a>
 						</li>
 						<li>
-							<a href="/annoucement/">Announcements</a>
+							<a href="/events/?tab=announcements">Announcements</a>
 						</li>
 						<li>
 							<a href="/volunteer/">Become Volunteer</a>
-						</li>
-						<li>
-							<a href="/mention/">External Mention</a>
 						</li>
 						<li>
 							<a href="/gallery/">Our Gallery</a>
@@ -233,7 +221,7 @@
 							<p><b>Email</b>: <a href="/contact/">{{ settings.email|default:"Email not yet confirmed" }}</a></p>
 						</div>
 						<div class="info">
-							<p><b>Address</b>: Nyamata, Bugesera, Rwanda</p>
+							<p><b>Address</b>: {{ settings.address|default:"Nyamata, Bugesera, Rwanda" }}</p>
 						</div>
 						<div class="social-links">{% include "site/_social.html" %}</div>
 					</div>
@@ -266,4 +254,4 @@
 <script src="/static/sei/assets/vendor/aos/aos.js"></script>
 <script src="/static/sei/assets/vendor/fancybox/fancybox.umd.js"></script>
 <script src="/static/sei/assets/vendor/counter/purecounter.js"></script>
-<script src="/static/sei/assets/js/script.js"></script><script src="/static/hpgt/navigation.js"></script></body></html>
+<script src="/static/sei/assets/js/script.js"></script><script src="/static/hpgt/navigation.js"></script><script src="/static/hpgt/verse.js"></script></body></html>

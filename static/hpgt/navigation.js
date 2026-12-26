@@ -4,7 +4,7 @@
 // Delegated, so it also covers galleries loaded through in-page navigation.
 if(window.Fancybox)Fancybox.bind('[data-fancybox="gallery"]',{});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let pending=null;
+let pending=null,shown=location.pathname+location.search;
 function eligible(a){
  if(!a||a.target||a.hasAttribute('download')||a.closest('.has-dropdown')&&a.getAttribute('href')==='#')return false;
  const href=a.getAttribute('href');if(!href||href.startsWith('#')||href.startsWith('mailto:')||href.startsWith('tel:'))return false;
@@ -42,7 +42,7 @@ async function navigate(url,push=true){
   const next=page.querySelector('#main-content');const current=document.querySelector('#main-content');if(!next||!current)throw Error('Missing page');
   current.querySelectorAll('.swiper').forEach(e=>{if(e.swiper)e.swiper.destroy(true,true)});
   current.replaceWith(next);
-  document.title=page.title;
+  document.title=page.title;shown=new URL(response.url).pathname+new URL(response.url).search;
   if(push)history.pushState({hpgt:true},'',response.url);
   document.body.classList.remove('overflow-hidden');
   document.querySelectorAll('.off-canvas-menubar,.off-canvas-menubar-body').forEach(e=>e.classList.remove('active'));
@@ -77,5 +77,6 @@ document.querySelectorAll('.main-menu-3 .has-dropdown').forEach(item=>{
 });
 if(header){addEventListener('scroll',updateSticky,{passive:true});updateSticky();}
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a');if(eligible(a)){e.preventDefault();navigate(a.href);}});
-addEventListener('popstate',()=>navigate(location.href,false));
+// A jump within the page (#...) also fires popstate, but needs no loading.
+addEventListener('popstate',()=>{if(location.pathname+location.search!==shown)navigate(location.href,false);});
 })();

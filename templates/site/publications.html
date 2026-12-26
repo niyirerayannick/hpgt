@@ -20,15 +20,12 @@
                                 <img src="{{ item.image_url }}" alt="{{ item.title }}">
                             </a>
                                                         <div class="pub-badge">
-                                <i class="fa-regular fa-file-pdf"></i> pdf Report
+                                {% if item.kind == 'release' %}<i class="fa-regular fa-bullhorn"></i> Public Release{% else %}<i class="fa-regular fa-file-pdf"></i> {% if item.document %}PDF Report{% else %}Publication{% endif %}{% endif %}
                             </div>
                                                     </div>
                         <div class="pub-content p-4 bg-white">
                             <div class="pub-meta m-b-15 d-flex gap-3 text-muted" style="font-size: 14px;">
-                                <span><i class="fa-regular fa-calendar-days m-r-5"></i> 05 Jul, 2024</span>
-                                                                <span><i class="fa-regular fa-file-lines m-r-5"></i> 
-                                    4.52 MB
-                                </span>
+                                {% if item.published_on %}<span><i class="fa-regular fa-calendar-days m-r-5"></i> {{ item.published_on|date:"d M, Y" }}</span>{% endif %}{% if item.document_size %}<span><i class="fa-regular fa-file-lines m-r-5"></i> {{ item.document_size|filesizeformat }}</span>{% endif %}
                                                             </div>
                             <h4 class="m-b-15" style="font-size: 22px;">{{ item.title }}</h4>
                             <p class="m-b-20 text-muted">{{ item.summary }}</p>
@@ -36,9 +33,9 @@
                                 <a href="{{ item.get_absolute_url }}" class="read-more-link" style="font-weight: 600; color: #004540;">
                                     Read Details <i class="fa-regular fa-arrow-right m-l-5"></i>
                                 </a>
-                                                                <a href="{{ item.get_absolute_url }}" download class="e-primary-btn" style="padding: 8px 20px; font-size: 14px;">
+                                                                {% if item.document %}<a href="{{ item.document.url }}" download class="e-primary-btn" style="padding: 8px 20px; font-size: 14px;">
                                     Download <i class="fa-regular fa-download m-l-5"></i>
-                                </a>
+                                </a>{% endif %}
                                                             </div>
                         </div>
                     </div>
@@ -85,7 +82,7 @@
 								<i class="fa-solid fa-location-dot"></i>
 							</div>
 						</div>
-						<h3>{{ copy.publications_006 }}</h3>
+						<h3>{{ settings.address|default:"Nyamata, Bugesera, Rwanda" }}</h3>
 						<p>{{ copy.publications_007 }}</p>
 					</a>
 				</div>

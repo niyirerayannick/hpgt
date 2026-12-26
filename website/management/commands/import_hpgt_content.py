@@ -132,7 +132,7 @@ class Command(BaseCommand):
         """Fill an empty image field from seed_media."""
         if obj.image:
             return
-        path = MEDIA / f'{name}.jpg'
+        path = MEDIA / (name if name.endswith('.png') else f'{name}.jpg')
         with path.open('rb') as handle:
             obj.image.save(path.name, File(handle), save=True)
 
@@ -176,9 +176,10 @@ class Command(BaseCommand):
                 self.attach(item, image)
 
         for order, name in enumerate(FAMILIES, 1):
-            self.entry('family', name, 'families-cover', summary=f'Family {order}', sort_order=order)
+            self.entry('family', name, 'families-cover', sort_order=order)
         for order, name in enumerate(PARTNERS):
-            self.entry('partner', name, sort_order=order)
+            logo = f'partners/{slugify(name)}.png'
+            self.entry('partner', name, logo if (MEDIA / logo).exists() else None, sort_order=order)
         for order, (image, title) in enumerate(GALLERY):
             self.entry('gallery', title, image, sort_order=order)
 

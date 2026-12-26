@@ -1,50 +1,18 @@
 {% extends "site/base.html" %}{% block banner %}{% include "site/_banner.html" with banner_title=copy.events_000 %}{% endblock %}{% block content %}<section class="our-events-section-2 p-t-40 p-b-120 p-t-xs-80 p-b-xs-80 m-b-100">
     <div class="container">
-        <div class="row align-items-end m-b-60 m-b-xs-40">
-            <div class="col-xl-6 col-md-8 m-b-xs-20">
-                <div class="common-subtitle" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
-                    <img src="/static/sei/assets/img/icons/icon-2.svg" alt="icon-1">
-                    <span>{{ copy.events_001 }}</span>
-                </div>
-                <div class="common-title m-b-0 style-color-3 text-start" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
-                    <h2>{{ copy.events_002 }}</h2>
-                </div>
-            </div>
+        <div class="c-tabs-wrapper">
+            <nav aria-label="Event categories">
+                <ul class="nav nav-tabs">
+                    <li class="nav-item"><a class="nav-link{% if tab == 'events' %} active{% endif %}" href="/events/"{% if tab == 'events' %} aria-current="page"{% endif %}>Events</a></li>
+                    <li class="nav-item"><a class="nav-link{% if tab == 'announcements' %} active{% endif %}" href="/events/?tab=announcements"{% if tab == 'announcements' %} aria-current="page"{% endif %}>Announcements</a></li>
+                </ul>
+            </nav>
         </div>
-        <div class="row" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="800">
-            <div class="col-xl-12">{% for item in events %}<div class="event-card-2 m-b-30">
-                    <div class="event-thumb">
-                        <a href="{{ item.get_absolute_url }}">
-                            <img src="{{ item.image_url }}" alt="{{ item.title }}">
-                        </a>
-                        <div class="event-date">
-                            <h5>{{ item.published_on|date:"d M Y" }}</h5>
-                        </div>
-                    </div>
-                    <div class="card-content">
-                        <div class="event-card-title">
-                            <h2>
-                                <a href="{{ item.get_absolute_url }}">{{ item.title }}</a>
-                            </h2>
-                        </div>
-                        <div class="address">
-                            <div class="location">
-                                <i class="fa-regular fa-location-dot"></i>
-                                <span>{{ copy.events_003 }}</span>
-                            </div>
-                        </div>
-                        <div class="join-event">
-                            <div class="blog-btn">
-                                <a href="{{ item.get_absolute_url }}" class="e-primary-btn has-icon">
-                                    View Event Details
-                                    <span class="icon-wrap">
-                                        <span class="icon"><i class="fa-regular fa-arrow-right"></i><i class="fa-regular fa-arrow-right"></i></span>
-                                    </span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>{% empty %}<div class="col-12 text-center p-t-30 p-b-30">No confirmed events have been published.</div>{% endfor %}</div>
+        <div class="home-grid cols-3 project-grid">{% for item in tab_items %}
+            <div data-aos="fade-up" data-aos-delay="{% cycle '0' '100' '200' %}"><a class="photo-card is-story" href="{{ item.get_absolute_url }}">
+                <span class="photo"><img alt="" src="{{ item.image_url }}" loading="lazy"><em>{{ item.get_kind_display }}</em></span>
+                <span class="body">{% if item.published_on %}<time datetime="{{ item.published_on|date:'Y-m-d' }}"><i class="fa-regular fa-calendar"></i> {{ item.published_on|date:"d M Y" }}</time>{% endif %}<strong class="card-title">{{ item.title }}</strong><span class="card-text">{{ item.summary|truncatewords:24 }}</span>{% if tab == 'events' %}<span class="card-place"><i class="fa-regular fa-location-dot"></i> {{ item.location|default:copy.events_003 }}</span>{% endif %}<span class="card-more">{% if tab == 'events' %}View details{% else %}Read announcement{% endif %} <i class="fa-regular fa-arrow-right"></i></span></span>
+            </a></div>{% empty %}<p>{% if tab == 'events' %}No confirmed events have been published.{% else %}{{ copy.annoucement_001 }}{% endif %}</p>{% endfor %}
         </div>
     </div>
 </section><!-- contact-info-section start --><section class="contact-info-section">
@@ -79,7 +47,7 @@
 								<i class="fa-solid fa-location-dot"></i>
 							</div>
 						</div>
-						<h3>{{ copy.events_007 }}</h3>
+						<h3>{{ settings.address|default:"Nyamata, Bugesera, Rwanda" }}</h3>
 						<p>{{ copy.events_008 }}</p>
 					</a>
 				</div>

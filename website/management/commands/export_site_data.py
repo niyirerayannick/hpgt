@@ -5,7 +5,7 @@ from django.conf import settings
 from django.core.management import call_command
 from django.core.management.base import BaseCommand
 
-from website.models import Entry, HeroSlide, PageImage
+from website.models import Entry, HeroSlide, PageImage, ProgramPhoto
 
 SEED = settings.BASE_DIR / 'deploy' / 'seed'
 
@@ -20,10 +20,11 @@ class Command(BaseCommand):
         media.mkdir(parents=True)
         call_command('dumpdata', 'website', exclude=['website.inquiry'], indent=1,
                      output=str(SEED / 'content.json'), verbosity=0)
-        names = {obj.image.name for model in (Entry, HeroSlide, PageImage)
+        names = {obj.image.name for model in (Entry, HeroSlide, PageImage, ProgramPhoto)
                  for obj in model.objects.all() if obj.image}
+        names |= {obj.document.name for obj in Entry.objects.all() if obj.document}
         for name in names:
             target = media / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(settings.MEDIA_ROOT / name, target)
-        self.stdout.write(self.style.SUCCESS(f'Exported content and {len(names)} photos.'))
+        self.stdout.write(self.style.SUCCESS(f'Exported content and {len(names)} files.'))

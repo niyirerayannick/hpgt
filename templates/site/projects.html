@@ -12,39 +12,11 @@
         </div>
     </div>
     <div class="container">
-        <div class="row" data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">{% for item in projects %}<div class="col-xl-6 m-b-30">
-                    <div class="project-card style-2 style-service">
-                        <div class="thumb">
-                            <a href="{{ item.get_absolute_url }}">
-                                <img alt="{{ item.title }}" src="{{ item.image_url }}">
-                            </a>
-                            <div class="tag">
-                                <p>No - {{ forloop.counter }}</p>
-                            </div>
-                            <div class="content">
-                                <h5>{{ item.title }}</h5>
-                                <p>{{ item.summary }}</p>
-                                <div class="join-us">
-                                    <a class="e-primary-btn has-icon" href="{{ item.get_absolute_url }}">
-                                        Read More 
-                                        <span class="icon-wrap">
-                                            <span class="icon">
-                                                <i class="fa-regular fa-arrow-right"></i> 
-                                                <i class="fa-regular fa-arrow-right"></i>
-                                        </span>
-                                    </span>
-                                </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>{% empty %}<div class="col-12 text-center p-t-30 p-b-30">No published projects yet.</div>{% endfor %}</div>
-        <div class="row justify-content-center text-center m-t-20">
-            <div class="col-xl-6">
-                <div class="project-pagination">
-                    
-                </div>
-            </div>
+        <div class="home-grid cols-3 project-grid">{% for item in projects %}
+            <div data-aos="fade-up" data-aos-delay="{% cycle '0' '100' '200' %}"><a class="photo-card is-story" href="{{ item.get_absolute_url }}">
+                <span class="photo"><img alt="" src="{{ item.image_url }}" loading="lazy"><em>Project</em></span>
+                <span class="body">{% if item.published_on %}<time datetime="{{ item.published_on|date:'Y-m-d' }}"><i class="fa-regular fa-calendar"></i> {{ item.published_on|date:"d M Y" }}</time>{% endif %}<strong class="card-title">{{ item.title }}</strong><span class="card-text">{{ item.summary|truncatewords:24 }}</span>{% if item.location %}<span class="card-place"><i class="fa-regular fa-location-dot"></i> {{ item.location }}</span>{% endif %}<span class="card-more">View details <i class="fa-regular fa-arrow-right"></i></span></span>
+            </a></div>{% empty %}<p>No published projects yet.</p>{% endfor %}
         </div>
     </div>
 </section><!-- services-section end --><!-- contact-info-section start --><section class="contact-info-section">
@@ -79,7 +51,7 @@
 								<i class="fa-solid fa-location-dot"></i>
 							</div>
 						</div>
-						<h3>{{ copy.projects_006 }}</h3>
+						<h3>{{ settings.address|default:"Nyamata, Bugesera, Rwanda" }}</h3>
 						<p>{{ copy.projects_007 }}</p>
 					</a>
 				</div>

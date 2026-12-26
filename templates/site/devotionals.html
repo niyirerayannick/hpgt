@@ -1,12 +1,59 @@
-{% extends "site/base.html" %}{% block banner %}{% include "site/_banner.html" with banner_title=copy.devotionals_000 %}{% endblock %}{% block content %}<!-- services-section start --><section class="services-section bg-cream p-t-70 p-b-70">
-	<div class="container"><div class="row"><div class="col-xl-12"><p class="text-center">{{ copy.devotionals_002 }}</p><div class="text-center p-t-30"><a class="e-primary-btn" href="/contact/">Contact HPGT</a></div></div></div></div>
+{% extends "site/base.html" %}{% block head %}<meta property="og:type" content="article"><meta property="og:site_name" content="HPGT"><meta property="og:title" content="{{ verse.ref }} – Verse of the day"><meta property="og:description" content="{{ verse.text }}"><meta property="og:url" content="{{ link }}"><meta property="og:image" content="{{ photo }}"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1080"><meta name="twitter:card" content="summary_large_image">{% endblock %}{% block banner %}{% include "site/_banner.html" with banner_title=copy.devotionals_000 %}{% endblock %}{% block content %}<!-- services-section start --><section class="services-section bg-cream p-t-70 p-b-70">
+	<div class="container verse-wrap" data-verse data-link="{{ link }}" data-day="{{ day|date:'Y-m-d' }}">
+		<article class="verse-card">
+			<time class="verse-date" datetime="{{ day|date:'Y-m-d' }}"><span>{{ day|date:"l" }}</span><strong>{{ day|date:"j" }}</strong><span>{{ day|date:"F Y" }}</span></time>
+			<div class="verse-main">
+				<p class="verse-label">{% if day == today %}Today’s verse{% else %}Verse of the day{% endif %}</p>
+				<blockquote data-verse-text>{{ verse.text }}</blockquote>
+				<p class="verse-ref"><span data-verse-ref>{{ verse.ref }}</span>{% if verse.version %} <small>{{ verse.version }}</small>{% endif %}</p>
+				<div class="verse-tools">
+					<button type="button" class="e-primary-btn verse-share" data-verse-open><i class="fa-solid fa-share-nodes"></i> Share this verse</button>
+					<nav class="verse-steps" aria-label="Other days">
+						{% if before %}<a href="{% url 'verse' before|date:'Y-m-d' %}" aria-label="Previous day"><i class="fa-regular fa-arrow-left"></i></a>{% endif %}
+						{% if after %}<a href="{% url 'verse' after|date:'Y-m-d' %}" aria-label="Next day"><i class="fa-regular fa-arrow-right"></i></a>{% endif %}
+						{% if day != today %}<a class="is-today" href="/devotionals/">Today</a>{% endif %}
+					</nav>
+				</div>
+			</div>
+		</article>
+		<section class="verse-archive" data-verse-archive aria-labelledby="verse-archive-title">
+			<div class="verse-archive-head">
+				<div><h2 id="verse-archive-title">Previous verses</h2><p aria-live="polite">{{ month|date:"F Y" }}, {{ month_days|length }} verse{{ month_days|length|pluralize }}</p></div>
+				{% if years|length > 1 %}<nav class="verse-years" aria-label="Year">{% for item in years %}<a data-verse-month href="?month={{ item.month|date:'Y-m' }}"{% if item.year == month.year %} aria-current="true"{% endif %}>{{ item.year }}</a>{% endfor %}</nav>{% endif %}
+			</div>
+			<nav class="verse-months" aria-label="Month">{% for item in months %}{% if item.open %}<a data-verse-month href="?month={{ item.date|date:'Y-m' }}"{% if item.date == month %} aria-current="true"{% endif %}><abbr title="{{ item.date|date:'F Y' }}">{{ item.date|date:"M" }}</abbr></a>{% else %}<span aria-hidden="true">{{ item.date|date:"M" }}</span>{% endif %}{% endfor %}</nav>
+			<ol class="verse-list">{% for item in month_days %}
+				<li><a href="{% url 'verse' item.date|date:'Y-m-d' %}"{% if item.date == day %} aria-current="true"{% endif %}>
+					<time datetime="{{ item.date|date:'Y-m-d' }}"><strong>{{ item.date|date:"j" }}</strong><span>{{ item.date|date:"D" }}</span></time>
+					<span class="verse-item"><strong>{{ item.ref }}</strong><span>{{ item.text }}</span></span>
+				</a></li>{% endfor %}
+			</ol>
+		</section>
+		<dialog class="verse-dialog" aria-labelledby="verse-dialog-title">
+			<div class="verse-dialog-head"><h2 id="verse-dialog-title">Share this verse</h2><button type="button" data-verse-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+			<div class="verse-sizes" role="group" aria-label="Photo shape">
+				<button type="button" data-verse-size="square" aria-pressed="true">Post</button>
+				<button type="button" data-verse-size="story" aria-pressed="false">Story / TikTok / Status</button>
+			</div>
+			<div class="verse-preview"><img alt="Photo of the verse, ready to share" data-verse-photo></div>
+			<p class="verse-status" role="status" data-verse-status></p>
+			<div class="verse-actions">
+				<button type="button" class="is-main" data-verse-send hidden><i class="fa-solid fa-share-nodes"></i> Share photo to an app</button>
+				<a data-verse-download download><i class="fa-solid fa-download"></i> Download photo</a>
+				<button type="button" data-verse-copy><i class="fa-solid fa-copy"></i> Copy text</button>
+				<a data-verse-whatsapp target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+				<a data-verse-facebook target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
+			</div>
+			<p class="verse-help">For Instagram, TikTok or YouTube: on a phone, tap “Share photo to an app” and choose the app. On a computer, download the photo and upload it there.</p>
+		</dialog>
+	</div>
 	<div class="c-shape-1">
 		<img alt="shape-30" src="/static/sei/assets/img/shapes/shape-30.webp">
 	</div>
 	<div class="c-shape-2">
 		<img alt="shape-31" src="/static/sei/assets/img/shapes/shape-31.webp">
 	</div>
-{% if devotionals %}<div class="container"><div class="row">{% for item in devotionals %}<div class="col-xl-4 col-md-6 m-b-30"><div class="project-card style-service"><div class="thumb"><a href="{{ item.get_absolute_url }}"><img src="{{ item.image_url }}" alt="{{ item.title }}"></a><div class="content"><h5>{{ item.title }}</h5><p>{{ item.summary }}</p><div class="join-us"><a class="e-primary-btn has-icon" href="{{ item.get_absolute_url }}">Read More</a></div></div></div></div></div>{% endfor %}</div></div>{% endif %}</section><!-- services-section end --><!-- contact-info-section start --><section class="contact-info-section">
+{% if devotionals %}<div class="container p-t-50"><div class="row">{% for item in devotionals %}<div class="col-xl-4 col-md-6 m-b-30"><div class="project-card style-service"><div class="thumb"><a href="{{ item.get_absolute_url }}"><img src="{{ item.image_url }}" alt="{{ item.title }}"></a><div class="content"><h5>{{ item.title }}</h5><p>{{ item.summary }}</p><div class="join-us"><a class="e-primary-btn has-icon" href="{{ item.get_absolute_url }}">Read More</a></div></div></div></div></div>{% endfor %}</div></div>{% endif %}</section><!-- services-section end --><!-- contact-info-section start --><section class="contact-info-section">
 	<div class="container">
 		<div class="row">
 			<div class="col-xl-12">
@@ -38,7 +85,7 @@
 								<i class="fa-solid fa-location-dot"></i>
 							</div>
 						</div>
-						<h3>{{ copy.devotionals_006 }}</h3>
+						<h3>{{ settings.address|default:"Nyamata, Bugesera, Rwanda" }}</h3>
 						<p>{{ copy.devotionals_007 }}</p>
 					</a>
 				</div>

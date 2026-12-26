@@ -6,7 +6,7 @@
 	<div class="c-shape-2">
 		<img alt="shape-31" src="/static/sei/assets/img/shapes/shape-31.webp">
 	</div>
-{% if families %}<div class="container p-t-50"><div class="row">{% for item in families %}<div class="col-xl-4 col-md-6 m-b-30"><div class="project-card style-service"><div class="thumb"><a href="{{ item.get_absolute_url }}"><img src="{{ item.image_url }}" alt="{{ item.title }}"></a><div class="content"><h5>{{ item.title }}</h5><p>{{ item.summary }}</p><div class="join-us"><a class="e-primary-btn has-icon" href="{{ item.get_absolute_url }}">Read More</a></div></div></div></div></div>{% endfor %}</div></div>{% endif %}</section><!-- services-section end --><!-- contact-info-section start --><section class="contact-info-section">
+{% if families %}<div class="container p-t-50"><div class="row">{% for item in families %}<div class="col-xl-4 col-md-6 m-b-30"><div class="project-card style-service"><div class="thumb"><a href="{{ item.get_absolute_url }}"><img src="{{ item.image_url }}" alt="{{ item.title }}"></a><div class="content"><h5>{{ item.title }}</h5>{% if item.summary %}<p>{{ item.summary }}</p>{% endif %}<div class="join-us"><a class="e-primary-btn has-icon" href="{{ item.get_absolute_url }}">Read More</a></div></div></div></div></div>{% endfor %}</div></div>{% endif %}</section><!-- services-section end --><!-- contact-info-section start --><section class="contact-info-section">
 	<div class="container">
 		<div class="row">
 			<div class="col-xl-12">
@@ -38,7 +38,7 @@
 								<i class="fa-solid fa-location-dot"></i>
 							</div>
 						</div>
-						<h3>{{ copy.families_006 }}</h3>
+						<h3>{{ settings.address|default:"Nyamata, Bugesera, Rwanda" }}</h3>
 						<p>{{ copy.families_007 }}</p>
 					</a>
 				</div>
