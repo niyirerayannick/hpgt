@@ -2,6 +2,23 @@
 .logo-wrap img {max-height:82px;width:auto;object-fit:contain;}
 .off-canvas-menubar img[src*="hpgt/img/logo"] {max-height:100px;width:auto;}
 .hero-slide-2 { background-size:cover;background-position:center; }
+/* Slides share the height of the tallest one, so no gap shows below shorter slides. */
+.hero-slider-active-2 .swiper-slide {height:auto;}
+.hero-slide-2 {display:flex;flex-direction:column;justify-content:center;height:100%;}
+@media (max-width:991px) {
+.hero-slide-2 {min-height:560px;}
+.hero-slider-active-2 .hero-slider-pagination-2 {left:50%;transform:translateX(-50%);}
+}
+@media (max-width:767px) {
+.hero-slide-2 {min-height:min(100vh,600px);min-height:min(100svh,600px);padding:130px 0 90px;}
+.hero-content-2 .title h1 {font-size:clamp(28px,8.8vw,40px);line-height:1.15;text-wrap:balance;overflow-wrap:break-word;}
+.hero-slide-2 .s-shape-2 {display:none;}
+}
+@media (max-width:991px) and (max-height:480px) {
+.hero-slide-2 {min-height:100vh;min-height:100svh;padding:110px 0 76px;}
+.hero-content-2.mt-4 {margin-top:0!important;}
+.hero-content-2 .title h1 {font-size:30px;margin-bottom:14px;}
+}
 a:focus-visible,button:focus-visible {outline:3px solid #e4b934;outline-offset:3px}
 @media (prefers-reduced-motion:reduce) {*,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important} [data-aos] {opacity:1!important;transform:none!important}}
 .partner-name {font-weight:600;font-size:15px;line-height:1.35;text-align:center;color:#fff;}
@@ -35,10 +52,12 @@ a:focus-visible,button:focus-visible {outline:3px solid #e4b934;outline-offset:3
 .main-menu-3 ul li:before {display:none;}
 .main-menu-3 > ul > li > a {padding:12px;font-size:15px;font-weight:700;text-transform:uppercase;border-radius:0;white-space:nowrap;}
 @media (min-width:1400px) {.main-menu-3 > ul > li > a {padding:12px 20px;font-size:16px;}}
-.main-menu-3 > ul > li:hover > a,.main-menu-3 > ul > li:focus-within > a {color:#ffdf72;background:none;}
+.main-menu-3 > ul > li:hover > a,.main-menu-3 > ul > li > a:focus-visible {color:#ffdf72;background:none;}
 .main-menu-3 ul .has-dropdown > a:after,.main-menu-3 ul .has-dropdown:hover > a:after {content:"\f0d7";transform:none;}
 .main-menu-3 ul .has-dropdown .sub-menu {width:250px;padding:0;border-radius:0;border-top:4px solid #23a84b;box-shadow:0 12px 30px rgba(0,0,0,.18);}
-.main-menu-3 ul .has-dropdown:focus-within .sub-menu {visibility:visible;opacity:1;top:100%;}
+/* Keyboard focus opens a submenu; a mouse click must not hold it open. */
+.main-menu-3 ul .has-dropdown:has(:focus-visible) .sub-menu {visibility:visible;opacity:1;top:100%;}
+.main-menu-3 ul .has-dropdown.menu-closed .sub-menu {visibility:hidden;opacity:0;transition:none;}
 .main-menu-3 ul .has-dropdown .sub-menu li a {padding:11px 18px;font-size:15px;font-weight:600;border-bottom:1px solid #edf1f0;}
 .main-menu-3 ul .has-dropdown .sub-menu li a:hover {color:#fff;background:#004540;}
 .header-cta {display:inline-flex;align-items:center;height:42px;padding:0 20px;font-size:14px;font-weight:700;text-transform:uppercase;color:#004540;background:#ffdf72;}
@@ -53,7 +72,7 @@ a:focus-visible,button:focus-visible {outline:3px solid #e4b934;outline-offset:3
 .is-stuck .header-top {display:none;}
 .is-stuck .logo-wrap img {max-height:60px;}
 .is-stuck .main-menu-3 > ul > li > a {color:#004540;}
-.is-stuck .main-menu-3 > ul > li:hover > a,.is-stuck .main-menu-3 > ul > li:focus-within > a {color:#1b7a37;}
+.is-stuck .main-menu-3 > ul > li:hover > a,.is-stuck .main-menu-3 > ul > li > a:focus-visible {color:#1b7a37;}
 .is-stuck .header-cta:hover {color:#fff;background:#004540;}
 @keyframes header-drop {from {transform:translateY(-100%);} to {transform:none;}}
 /* Search page */
@@ -174,7 +193,22 @@ a:hover > .card-more i,a:hover .body .card-more i {transform:translateX(6px);}
 .home-programs .photo-card em {display:none;}
 .home-programs .photo-card .body {padding:14px 16px;}
 }
+@media (max-width:359px) {.home-about .services {grid-template-columns:1fr;}}
 @media (max-width:575px) {.home-approach .row > .col-xl-6:last-child {grid-template-columns:1fr;}}
+/* Ethics page: numbered code of conduct */
+.conduct-intro {max-width:820px;margin:0 auto 36px;font-size:20px;line-height:1.55;text-align:center;color:#004540;}
+.conduct-list {position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:0;padding:0;list-style:none;}
+.conduct-item {padding:30px 28px;background:#fff;border:1px solid #e3eae7;border-radius:16px;box-shadow:0 10px 28px rgba(0,69,64,.07);transition:transform .25s,box-shadow .25s,border-color .25s;}
+.conduct-item:hover {transform:translateY(-5px);border-color:#23a84b;box-shadow:0 18px 38px rgba(0,69,64,.14);}
+.conduct-head {display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;}
+.conduct-icon {display:grid;place-items:center;width:60px;height:60px;border-radius:14px;font-size:25px;color:#ffdf72;background:#004540;transition:color .25s,background .25s;}
+.conduct-item:hover .conduct-icon {color:#004540;background:#ffdf72;}
+.conduct-number {font-size:42px;font-weight:700;line-height:1;color:#d5e3dd;}
+.conduct-item h2 {margin:0 0 14px;padding-bottom:14px;font-size:23px;line-height:1.25;color:#004540;border-bottom:1px solid #e3eae7;}
+.conduct-item p {margin:0 0 12px;font-size:16px;line-height:1.6;color:#4a5956;}
+.conduct-item p:last-child {margin-bottom:0;}
+@media (max-width:1199px) {.conduct-list {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:767px) {.conduct-list {grid-template-columns:1fr;gap:18px;}.conduct-intro {margin-bottom:26px;font-size:17px;}.conduct-item {padding:24px 20px;}.conduct-head {margin-bottom:18px;}.conduct-icon {width:52px;height:52px;font-size:22px;}.conduct-number {font-size:36px;}.conduct-item h2 {font-size:21px;}}
 /* Photo banner on every page except home */
 .page-banner {position:relative;z-index:2;isolation:isolate;display:flex;align-items:flex-end;min-height:420px;padding:190px 0 38px;background:#004540 center 10%/cover no-repeat;}
 .page-banner::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(0,56,52,.86),rgba(0,69,64,.6) 55%,rgba(0,56,52,.84));}

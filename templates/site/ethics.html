@@ -1,5 +1,40 @@
 {% extends "site/base.html" %}{% block banner %}{% include "site/_banner.html" with banner_title=copy.ethics_000 %}{% endblock %}{% block content %}<!-- services-section start --><section class="services-section bg-cream p-t-70 p-b-70">
-	<div class="container"><div class="row"><div class="col-xl-12"><p class="text-center">{{ copy.ethics_002 }}</p><div class="text-center p-t-30"><a class="e-primary-btn" href="/contact/">Contact HPGT</a></div></div></div></div>
+	<div class="container">
+		<p class="conduct-intro">{{ copy.ethics_intro }}</p>
+		<ol class="conduct-list">
+			<li class="conduct-item">
+				<div class="conduct-head" aria-hidden="true"><span class="conduct-icon"><i class="fa-solid fa-shield-check"></i></span><span class="conduct-number">01</span></div>
+				<h2>{{ copy.ethics_1_title }}</h2>
+				{{ copy.ethics_1_text|linebreaks }}
+			</li>
+			<li class="conduct-item">
+				<div class="conduct-head" aria-hidden="true"><span class="conduct-icon"><i class="fa-solid fa-clipboard-check"></i></span><span class="conduct-number">02</span></div>
+				<h2>{{ copy.ethics_2_title }}</h2>
+				{{ copy.ethics_2_text|linebreaks }}
+			</li>
+			<li class="conduct-item">
+				<div class="conduct-head" aria-hidden="true"><span class="conduct-icon"><i class="fa-solid fa-scale-balanced"></i></span><span class="conduct-number">03</span></div>
+				<h2>{{ copy.ethics_3_title }}</h2>
+				{{ copy.ethics_3_text|linebreaks }}
+			</li>
+			<li class="conduct-item">
+				<div class="conduct-head" aria-hidden="true"><span class="conduct-icon"><i class="fa-solid fa-handshake"></i></span><span class="conduct-number">04</span></div>
+				<h2>{{ copy.ethics_4_title }}</h2>
+				{{ copy.ethics_4_text|linebreaks }}
+			</li>
+			<li class="conduct-item">
+				<div class="conduct-head" aria-hidden="true"><span class="conduct-icon"><i class="fa-solid fa-user-doctor"></i></span><span class="conduct-number">05</span></div>
+				<h2>{{ copy.ethics_5_title }}</h2>
+				{{ copy.ethics_5_text|linebreaks }}
+			</li>
+			<li class="conduct-item">
+				<div class="conduct-head" aria-hidden="true"><span class="conduct-icon"><i class="fa-solid fa-book-open"></i></span><span class="conduct-number">06</span></div>
+				<h2>{{ copy.ethics_6_title }}</h2>
+				{{ copy.ethics_6_text|linebreaks }}
+			</li>
+		</ol>
+		<div class="text-center p-t-30"><a class="e-primary-btn" href="/contact/">Contact HPGT</a></div>
+	</div>
 	<div class="c-shape-1">
 		<img alt="shape-30" src="/static/sei/assets/img/shapes/shape-30.webp">
 	</div>

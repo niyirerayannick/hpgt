@@ -2097,6 +2097,110 @@
  }
 },
 {
+ "model": "website.copy",
+ "pk": 262,
+ "fields": {
+  "key": "ethics_intro",
+  "value": "We are a specialized HealthCare Professionals in Global Transformation. We have an inspiration for the world whereby all people have the highest possible level of health."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 263,
+ "fields": {
+  "key": "ethics_1_title",
+  "value": "Integrity"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 264,
+ "fields": {
+  "key": "ethics_1_text",
+  "value": "We should behave in accordance of actions in good faith and fairness associated with intellectual honesty guided by Holy Spirit.\n\nTo achieve this, we are required to observe all concerned guidelines all the times; having the highest standards of scientific integrity as health practitioners and researchers."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 265,
+ "fields": {
+  "key": "ethics_2_title",
+  "value": "Accountability"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 266,
+ "fields": {
+  "key": "ethics_2_text",
+  "value": "HPGT’s members must take responsibility of one’s activities, settlement and their consequences.\n\nThrough our Almighty God’s will, we should ensure that everyone take into consideration his/her neighbor for the world’s healthy return. Ensure that the human, financial and material resources are used optimally for the benefit of HPGT."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 267,
+ "fields": {
+  "key": "ethics_3_title",
+  "value": "Individualistic and Equality"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 268,
+ "fields": {
+  "key": "ethics_3_text",
+  "value": "To behave oneself with the interests of HPGT only in view of the Representative and ensure that personal views do not compromise the interests of HPGT.\n\nThis is being any intimate relationship with another HPGT staff member; take responsibility for the final decision concerning the involvement with HPGT."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 269,
+ "fields": {
+  "key": "ethics_4_title",
+  "value": "High Regard"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 270,
+ "fields": {
+  "key": "ethics_4_text",
+  "value": "To respect the greatness, worth, equality, diversity and even the solitude of all persons.\n\nEvery HPGT’s member should treat others with tact, courtesy, and respect; maintain a professional environment characterized by good working relations and an atmosphere of mutual respect."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 271,
+ "fields": {
+  "key": "ethics_5_title",
+  "value": "Professional Commitment"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 272,
+ "fields": {
+  "key": "ethics_5_text",
+  "value": "To demonstrate a high level of professionalism and loyalty to the HPGT, its mandate and objectives.\n\nWe are required or expected to deliver on the duties of our position in an ethical and professional manner; uphold and promote the standards of our professional codes of conduct and use our professional expertise constructively for the benefit of HPGT."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 273,
+ "fields": {
+  "key": "ethics_6_title",
+  "value": "Use of the Code of Conduct"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 274,
+ "fields": {
+  "key": "ethics_6_text",
+  "value": "Absolutely, these principles are to be observed by HPGT staff members at all the times. This is intended to provide guidance to help performing as we required."
+ }
+},
+{
  "model": "website.heroslide",
  "pk": 1,
  "fields": {

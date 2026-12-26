@@ -67,6 +67,14 @@ if(searchBtn&&searchForm){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&searchForm.classList.contains('active')){toggleSearch(false);searchBtn.focus();}});
  document.addEventListener('click',e=>{if(!e.target.closest('.header-top'))toggleSearch(false);});
 }
+// Close a submenu once one of its links is chosen, and keep it closed until the pointer
+// moves off the item: the header can shift under a still pointer when the page scrolls to the top.
+document.querySelectorAll('.main-menu-3 .has-dropdown').forEach(item=>{
+ const reopen=()=>item.classList.remove('menu-closed');
+ item.querySelector('.sub-menu').addEventListener('click',e=>{const a=e.target.closest('a');if(a){item.classList.add('menu-closed');a.blur();}});
+ ['pointerdown','focusin'].forEach(type=>item.addEventListener(type,reopen));
+ document.addEventListener('pointermove',e=>{if(!item.contains(e.target))reopen();},{passive:true});
+});
 if(header){addEventListener('scroll',updateSticky,{passive:true});updateSticky();}
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a');if(eligible(a)){e.preventDefault();navigate(a.href);}});
 addEventListener('popstate',()=>navigate(location.href,false));
