@@ -41,12 +41,14 @@ async function navigate(url,push=true){
   const page=new DOMParser().parseFromString(await response.text(),'text/html');
   const next=page.querySelector('#main-content');const current=document.querySelector('#main-content');if(!next||!current)throw Error('Missing page');
   current.querySelectorAll('.swiper').forEach(e=>{if(e.swiper)e.swiper.destroy(true,true)});
+  document.dispatchEvent(new Event('hpgt:leave'));
   current.replaceWith(next);
   document.title=page.title;shown=new URL(response.url).pathname+new URL(response.url).search;
   if(push)history.pushState({hpgt:true},'',response.url);
   document.body.classList.remove('overflow-hidden');
   document.querySelectorAll('.off-canvas-menubar,.off-canvas-menubar-body').forEach(e=>e.classList.remove('active'));
   scrollTo(0,0);initMain();
+  document.dispatchEvent(new Event('hpgt:page'));
   if(!reduced&&next.animate)next.animate([{opacity:0.55},{opacity:1}],{duration:220,easing:'ease-out'});
  }catch(e){if(e.name!=='AbortError')location.assign(url);}
  finally{if(pending===controller)pending=null;}

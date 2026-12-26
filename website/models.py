@@ -1,7 +1,9 @@
 import re
 from django.db import models
 from django.core.exceptions import ValidationError
+from django.core.validators import RegexValidator
 from django.urls import reverse
+from django.utils import timezone
 
 def validate_pdf(file):
     start=file.read(5);file.seek(0)
@@ -46,6 +48,7 @@ class Entry(models.Model):
     image=models.ImageField(upload_to='content/%Y/%m/',blank=True)
     document=models.FileField('PDF file',upload_to='documents/%Y/%m/',blank=True,validators=[validate_pdf])
     location=models.CharField(max_length=200,blank=True)
+    website=models.URLField(blank=True)
     published_on=models.DateField(null=True,blank=True)
     published=models.BooleanField(default=False)
     sort_order=models.PositiveIntegerField(default=0)
@@ -145,3 +148,91 @@ class Devotional(Entry):
     class Meta:proxy=True;verbose_name='devotional';verbose_name_plural='devotionals'
 class Service(Entry):
     class Meta:proxy=True;verbose_name='Sunday service';verbose_name_plural='Sunday services'
+
+# --- Organizational chart ----------------------------------------------------
+class OrganizationalUnit(models.Model):
+    CATEGORIES=[('assembly','Assembly'),('board','Board'),('committee','Committee'),('commissions','Group of commissions'),
+        ('commission','Commission'),('families','Group of families'),('family','Family'),('administration','Administration')]
+    name=models.CharField(max_length=120)
+    slug=models.SlugField(max_length=120,unique=True,help_text='The chart uses this to place the unit. Do not change it for the first eight units.')
+    description=models.TextField(blank=True,help_text='One fact per line. Each line is shown on the chart and in the popup.')
+    articles=models.CharField('statutory articles',max_length=60,blank=True,help_text='For example: Art. 33–35')
+    category=models.CharField(max_length=20,choices=CATEGORIES)
+    parent=models.ForeignKey('self',null=True,blank=True,on_delete=models.PROTECT,related_name='children',
+        verbose_name='shown inside',help_text='Only for commissions and families. Leave empty for a box of its own.')
+    display_order=models.PositiveIntegerField('order',default=0)
+    color=models.CharField('box color',max_length=7,default='#004540',validators=[RegexValidator(r'^#[0-9a-fA-F]{6}$','Use a color such as #004540.')])
+    published=models.BooleanField('show on website',default=True)
+    class Meta:
+        ordering=['display_order','name']
+        verbose_name='organizational unit'
+    def __str__(self):return self.name
+    def clean(self):
+        if self.parent and (self.parent_id==self.pk or self.parent.parent_id or (self.pk and self.children.exists())):
+            raise ValidationError({'parent':'Choose a main unit. A unit that contains others cannot be placed inside another.'})
+    @property
+    def lines(self):return [line.strip() for line in self.description.splitlines() if line.strip()]
+    @property
+    def text_color(self):
+        """White or dark text, whichever is easier to read on the box color."""
+        try:parts=[int(self.color[i:i+2],16)/255 for i in (1,3,5)]
+        except ValueError:return '#ffffff'
+        light=sum(w*(c/12.92 if c<=.03928 else ((c+.055)/1.055)**2.4) for w,c in zip((.2126,.7152,.0722),parts))
+        return '#ffffff' if 1.05/(light+.05)>=4.5 else '#0d2b26'
+
+class OrganizationalRelationship(models.Model):
+    TYPES=[('elects','Election'),('reports','Reporting'),('delegates','Delegation'),('supervises','Supervision'),
+        ('represents','Representation'),('part_of','Part of')]
+    source=models.ForeignKey(OrganizationalUnit,on_delete=models.CASCADE,related_name='outgoing',verbose_name='from')
+    target=models.ForeignKey(OrganizationalUnit,on_delete=models.CASCADE,related_name='incoming',verbose_name='to')
+    relationship_type=models.CharField('type',max_length=20,choices=TYPES)
+    label=models.CharField('text on the line',max_length=80)
+    articles=models.CharField('statutory articles',max_length=60,blank=True)
+    class Meta:
+        ordering=['pk']
+        verbose_name='relationship between units'
+        verbose_name_plural='relationships between units'
+        constraints=[models.UniqueConstraint(fields=['source','target','relationship_type'],name='unique_unit_relationship'),
+            models.CheckConstraint(condition=~models.Q(source=models.F('target')),name='relationship_joins_two_units',violation_error_message='Choose two different units.')]
+    def __str__(self):return f'{self.source} – {self.label} – {self.target}'
+    @property
+    def dashed(self):return self.relationship_type in ('represents','part_of')
+
+class Member(models.Model):
+    full_name=models.CharField(max_length=150)
+    photo=models.ImageField('profile photo',upload_to='members/%Y/%m/',blank=True)
+    biography=models.TextField(blank=True)
+    professional_information=models.CharField(max_length=200,blank=True,help_text='For example: Midwife, Nyamata Hospital')
+    active=models.BooleanField(default=True,help_text='Untick to hide this person everywhere on the website.')
+    class Meta:ordering=['full_name']
+    def __str__(self):return self.full_name
+    @property
+    def initials(self):
+        names=self.full_name.split()
+        return ''.join(name[0] for name in (names[:1]+names[-1:] if len(names)>1 else names)).upper()
+
+class MembershipQuerySet(models.QuerySet):
+    def current(self):
+        """Published, of an active member, and between the appointment and end dates."""
+        day=timezone.localdate()
+        return self.filter(models.Q(appointed_on=None)|models.Q(appointed_on__lte=day),models.Q(ended_on=None)|models.Q(ended_on__gte=day),
+            published=True,member__active=True,unit__published=True)
+
+class OrganizationalMembership(models.Model):
+    member=models.ForeignKey(Member,on_delete=models.CASCADE,related_name='memberships')
+    unit=models.ForeignKey(OrganizationalUnit,on_delete=models.CASCADE,related_name='memberships',verbose_name='organizational unit')
+    position=models.CharField('position or title',max_length=120)
+    display_order=models.PositiveIntegerField('order',default=0)
+    appointed_on=models.DateField('appointment date',null=True,blank=True)
+    ended_on=models.DateField('end date',null=True,blank=True,help_text='After this day the person is no longer shown in this unit.')
+    published=models.BooleanField('show on website',default=True)
+    objects=MembershipQuerySet.as_manager()
+    class Meta:
+        ordering=['display_order','member__full_name']
+        verbose_name='position in a unit'
+        verbose_name_plural='positions in units'
+        constraints=[models.UniqueConstraint(fields=['member','unit','position'],condition=models.Q(ended_on=None),name='one_open_position_per_unit',
+            violation_error_message='This person already holds this position in this unit.')]
+    def __str__(self):return f'{self.member}: {self.position}, {self.unit}'
+    def clean(self):
+        if self.appointed_on and self.ended_on and self.ended_on<self.appointed_on:raise ValidationError({'ended_on':'The end date is before the appointment date.'})

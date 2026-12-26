@@ -103,7 +103,7 @@ TEAM_SILHOUETTES = {
     'Janvier Rukundo': 'profile-1',
 }
 
-FAMILIES = ['Cornerstone', 'Salem', 'Rehoboth', 'Moria', 'Gosheni', 'Tsedkenu',
+FAMILIES = ['Cornerstone', 'Salem', 'Rehoboth', 'Moriah', 'Goshen', 'Tsidekenu',
             'Jana', 'Blessed Generation', 'Light', 'Pishon', 'Elyon', 'Asher']
 
 PARTNERS = ['Bugesera District', 'Nyamata Level II Teaching Hospital',

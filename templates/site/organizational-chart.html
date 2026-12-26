@@ -1,0 +1,115 @@
+{% extends "site/base.html" %}{% block banner %}{% include "site/_banner.html" with banner_title=copy.team_008 %}{% endblock %}{% block content %}<section class="org-page">
+	<div class="container">
+		<p class="org-intro" data-aos="fade-up">{{ copy.team_009 }}</p>
+		{% if units %}
+		<div class="org-chart" id="org-chart">
+			<svg class="org-lines" aria-hidden="true" focusable="false"></svg>
+			{% for unit in units %}<article class="org-card org-at-{{ unit.slug }}" data-unit="{{ unit.slug }}" style="--node:{{ unit.color }};--node-text:{{ unit.text_color }};--turn:{{ forloop.counter0 }}">
+				<div class="org-head">
+					<h2><button type="button" class="org-open" data-org="{{ unit.slug }}" aria-haspopup="dialog">{{ unit.name }}</button></h2>
+				</div>
+				<div class="org-body">
+					{% if unit.lines %}<ul class="org-lines-text">{% for line in unit.lines %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+					{% if unit.parts %}<div class="org-parts">{% for part in unit.parts %}<button type="button" data-org="{{ part.slug }}" aria-haspopup="dialog">{{ part.name }}</button>{% endfor %}</div>{% endif %}
+				</div>
+				{% if unit.articles %}<p class="org-articles">{{ unit.articles }}</p>{% endif %}
+			</article>
+			{% endfor %}
+			<ul class="org-relationships" aria-label="Relationships">{% for link in relationships %}{% if not link.source.parent_id and not link.target.parent_id %}<li data-from="{{ link.source.slug }}" data-to="{{ link.target.slug }}" data-type="{{ link.relationship_type }}" data-label="{{ link.label }}{% if link.articles %} ({{ link.articles }}){% endif %}"{% if link.dashed %} data-dashed{% endif %}>{{ link.source.name }} – {{ link.label }}{% if link.articles %} ({{ link.articles }}){% endif %} – {{ link.target.name }}</li>{% endif %}{% endfor %}</ul>
+		</div>
+		<ul class="org-key" aria-label="Line types"><li><span></span> Election, delegation, reporting, supervision</li><li class="is-dashed"><span></span> Representation, part of</li></ul>
+		{% else %}<p class="text-center">The organizational chart will be published here.</p>{% endif %}
+	</div>
+</section>
+{% for unit in all_units %}<template id="org-{{ unit.slug }}">
+	<div class="org-pop-head" style="--node:{{ unit.color }};--node-text:{{ unit.text_color }}">
+		{% if unit.group %}<button type="button" class="org-back" data-org="{{ unit.group.slug }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {{ unit.group.name }}</button>{% endif %}
+		<h2 class="modal-title" id="org-modal-title" tabindex="-1">{{ unit.name }}</h2>
+		{% if unit.articles %}<p>HPGT Statutes, {{ unit.articles }}</p>{% endif %}
+	</div>
+	<div class="org-pop-body">
+		{% if unit.lines %}<ul class="org-facts">{% for line in unit.lines %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+		{% if unit.links %}<ul class="org-ties">{% for link in unit.links %}<li>{{ link.source.name }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> {{ link.target.name }}: <strong>{{ link.label }}</strong>{% if link.articles %} ({{ link.articles }}){% endif %}</li>{% endfor %}</ul>{% endif %}
+		{% if unit.parts %}<div class="org-parts">{% for part in unit.parts %}<button type="button" data-org="{{ part.slug }}">{{ part.name }}</button>{% endfor %}</div>{% endif %}
+		{% if unit.people or not unit.parts %}<h3>Members</h3>
+		{% if unit.people %}<ul class="org-people">{% for person in unit.people %}<li>
+			{% if person.member.photo %}<img src="{{ person.member.photo.url }}" alt="{{ person.member.full_name }}">{% else %}<span class="org-initials" aria-hidden="true">{{ person.member.initials }}</span>{% endif %}
+			<strong>{{ person.member.full_name }}</strong><span class="org-role">{{ person.position }}</span>{% if person.member.professional_information %}<small>{{ person.member.professional_information }}</small>{% endif %}
+			{% if person.member.biography %}<details><summary>Biography</summary>{{ person.member.biography|linebreaks }}</details>{% endif %}
+		</li>{% endfor %}</ul>{% else %}<p class="org-none">Members will be shown here once they are confirmed.</p>{% endif %}{% endif %}
+	</div>
+</template>{% endfor %}
+<div class="modal fade org-modal" id="org-modal" tabindex="-1" aria-labelledby="org-modal-title" aria-hidden="true">
+	<div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+		<button type="button" class="org-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+		<div class="modal-body"></div>
+	</div></div>
+</div>
+<section class="volunteer-cta-section p-t-80 p-b-100">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="volunteer-cta-wrap" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                    <div class="content-wrap">
+                        <div class="common-title text-start">
+                            <h2>{{ copy.team_001 }}</h2>
+                        </div>
+                        <div class="text">
+                            <p>{{ copy.team_002 }}</p>
+                        </div>
+                        <div class="blog-btn">
+                            <a href="/volunteer/" class="e-primary-btn has-icon">
+                                Become a Volunteer
+                                <span class="icon-wrap">
+                                    <span class="icon"><i class="fa-regular fa-arrow-right"></i><i class="fa-regular fa-arrow-right"></i></span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="thumb-wrap">
+                        <img src="{{ images.team_photo_0|default:'/static/hpgt/img/placeholder.png' }}" alt="HPGT serving the community" style="border-radius: 12px">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section><!-- volunteer-section end --><!-- contact-info-section start --><section class="contact-info-section">
+	<div class="container">
+		<div class="row">
+			<div class="col-xl-12">
+				<div class="contact-info-layout">
+					<a href="/contact/" class="contact-info active">
+						<div class="icon-wrap">
+							<div class="icon-shape"></div>
+							<div class="icon">
+								<i class="fa-solid fa-paper-plane"></i>
+							</div>
+						</div>
+						<h3>{{ settings.email|default:"Email to be confirmed" }}</h3>
+						<p>{{ copy.team_004 }}</p>
+					</a>
+					<a href="/contact/" class="contact-info">
+						<div class="icon-wrap">
+							<div class="icon-shape"></div>
+							<div class="icon">
+								<i class="fa-solid fa-phone-arrow-up-right"></i>
+							</div>
+						</div>
+						<h3>{{ settings.phone|default:"Contact our team" }}</h3>
+						<p>{{ copy.team_005 }}</p>
+					</a>
+					<a href="#" class="contact-info">
+						<div class="icon-wrap">
+							<div class="icon-shape"></div>
+							<div class="icon">
+								<i class="fa-solid fa-location-dot"></i>
+							</div>
+						</div>
+						<h3>{{ settings.address|default:"Nyamata, Bugesera, Rwanda" }}</h3>
+						<p>{{ copy.team_007 }}</p>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</section><!-- contact-info-section end -->{% endblock %}

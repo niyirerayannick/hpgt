@@ -6,7 +6,9 @@ from pathlib import Path
 from PIL import Image
 from django.apps import apps
 from django.contrib import admin
-from django.contrib.auth.models import User
+from django.contrib.auth.models import Permission, User
+from django.core.exceptions import ValidationError
+from django.db import IntegrityError, transaction
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase,Client,override_settings
 from django.urls import reverse
@@ -14,7 +16,7 @@ from django.core.management import call_command
 from django.conf import settings
 from django.utils import timezone
 from . import daily
-from .models import DailyVerse, Entry, Inquiry, Copy, SiteSetting
+from .models import DailyVerse, Entry, Inquiry, Copy, Member, OrganizationalMembership, OrganizationalRelationship, OrganizationalUnit, SiteSetting
 from .views import PAGES
 from lxml import html
 class SiteTests(TestCase):
@@ -63,8 +65,8 @@ class SiteTests(TestCase):
         self.assertContains(self.client.get('/events/'),event.title)
         self.assertNotContains(self.client.get('/events/?tab=announcements'),event.title)
     def test_old_urls_redirect(self):
-        for old,new in {'/mention/':'/blogs/','/public-release/':'/publications/','/annoucement/':'/events/?tab=announcements','/announcements/':'/events/?tab=announcements'}.items():
-            with self.subTest(old=old):self.assertRedirects(self.client.get(old),new,status_code=301)
+        for old,new in {'/team/':'/organizational-chart/','/team.html':'/organizational-chart/','/content/family/moria/':'/content/family/moriah/','/mention/':'/blogs/','/public-release/':'/publications/','/annoucement/':'/events/?tab=announcements','/announcements/':'/events/?tab=announcements'}.items():
+            with self.subTest(old=old):self.assertRedirects(self.client.get(old),new,status_code=301,fetch_redirect_response=False)
     def test_news_menu(self):
         doc=html.fromstring(self.client.get('/').content)
         expected=[('News & Media','/blogs/'),('Publications','/publications/'),('Events','/events/'),('Gallery','/gallery/'),('Daily Bible Verse','/devotionals/'),('Sunday Services','/sunday-services/')]
@@ -102,7 +104,7 @@ class SiteTests(TestCase):
         self.assertNotContains(self.client.get('/search/',{'q':'<script>x'}),'<script>x')
         self.assertEqual(self.client.get('/search/').status_code,200)
     def test_static_assets(self):
-        for path in ['/', '/about/', '/programs/', '/team/', '/blogs/', '/contact/']:
+        for path in ['/', '/about/', '/programs/', '/organizational-chart/', '/blogs/', '/contact/']:
             document=html.fromstring(self.client.get(path).content)
             for url in document.xpath('//@src|//@href'):
                 if url.startswith('/static/'):
@@ -138,7 +140,7 @@ class PortalTests(TestCase):
                 item=admin.site._registry[model].get_queryset(None).first()
                 if item:self.assertEqual(self.client.get(f'{base}{item.pk}/change/').status_code,200)
     def test_create_update_and_delete(self):
-        pages={'program':'/programs/','project':'/projects/','news':'/blogs/','mention':'/blogs/','event':'/events/','announcement':'/events/?tab=announcements','publication':'/publications/','release':'/publications/','gallery':'/gallery/','team':'/team/','partner':'/about/','family':'/families/','devotional':'/devotionals/','service':'/sunday-services/'}
+        pages={'program':'/programs/','project':'/projects/','news':'/blogs/','mention':'/blogs/','event':'/events/','announcement':'/events/?tab=announcements','publication':'/publications/','release':'/publications/','gallery':'/gallery/','partner':'/about/','family':'/families/','devotional':'/devotionals/','service':'/sunday-services/'}
         for section,page in pages.items():
             with self.subTest(section=section):
                 name=f'Made in portal {section}'
@@ -239,13 +241,14 @@ class ImportTests(TestCase):
     def run_import(self):call_command('import_hpgt_content',stdout=StringIO())
     def test_pages_have_photos(self):
         self.run_import()
-        for path in ['/','/about/','/programs/','/projects/','/blogs/','/events/','/team/','/families/','/gallery/']:
+        for path in ['/','/about/','/programs/','/projects/','/blogs/','/events/','/organizational-chart/','/families/','/gallery/']:
             with self.subTest(path=path):
                 response=self.client.get(path)
                 self.assertContains(response,'/media/')
                 self.assertNotContains(response,'placeholder.png')
         for item in Entry.objects.filter(published=True):
-            self.assertEqual(self.client.get(item.get_absolute_url()).status_code,200)
+            # Team profiles moved to the organizational chart.
+            self.assertEqual(self.client.get(item.get_absolute_url()).status_code,301 if item.kind=='team' else 200)
     def test_rerun_keeps_admin_edits(self):
         self.run_import()
         Copy.objects.filter(key='home_051').update(value='Edited')
@@ -273,10 +276,143 @@ class ImportTests(TestCase):
 class PartnerTests(TestCase):
     def test_partners_show_in_a_still_grid(self):
         Entry.objects.create(kind='partner', title='Clinic Without Logo', slug='no-logo', published=True)
-        Entry.objects.create(kind='partner', title='Partner With Logo', slug='with-logo', image='content/logo.png', published=True)
+        Entry.objects.create(kind='partner', title='Partner With Logo', slug='with-logo', website='https://partner.example/', image='content/logo.png', published=True)
         for url in ('/', '/about/'):
             response = self.client.get(url)
             self.assertContains(response, 'class="partner-card"', count=2)
             self.assertContains(response, 'Clinic Without Logo')
             self.assertContains(response, 'content/logo.png')
             self.assertNotContains(response, 'partner-marquee')
+            self.assertContains(response, 'href="https://partner.example/" target="_blank"', count=1)
+            self.assertContains(response, 'class="partner-link"', count=1)
+
+
+class OrganizationTests(TestCase):
+    PAGE = '/organizational-chart/'
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command('seed_hpgt', verbosity=0, stdout=StringIO())
+        cls.executive = OrganizationalUnit.objects.get(slug='executive-committee')
+
+    def popup(self, slug):
+        doc = html.fromstring(self.client.get(self.PAGE).content)
+        return doc.xpath(f'//template[@id="org-{slug}"]')[0].text_content()
+
+    def serve(self, name='Test Person', unit=None, **fields):
+        member = Member.objects.get_or_create(full_name=name)[0]
+        return OrganizationalMembership.objects.create(member=member, unit=unit or self.executive, **{'position': 'Treasurer', **fields})
+
+    def test_structure_matches_the_chart(self):
+        main = dict(OrganizationalUnit.objects.filter(parent=None).values_list('name', 'articles'))
+        self.assertEqual(main, {
+            'General Assembly': 'Art. 33–35', 'Board of Governance': 'Art. 16–22', 'Executive Committee': 'Art. 23–27',
+            'Audit Committee': 'Art. 28–29', 'Conflict Resolution Committee': 'Art. 30–32',
+            'Permanent Commissions': 'Art. 36–40', '12 Families': 'Art. 41–42', 'Administrative Organ': 'Art. 48'})
+        inside = lambda slug: list(OrganizationalUnit.objects.filter(parent__slug=slug).values_list('name', flat=True))
+        self.assertEqual(inside('permanent-commissions'), ['Research & Communication', 'Education & Training', 'Ethics & Code of Conduct'])
+        self.assertEqual(inside('families'), ['Cornerstone', 'Light', 'Moriah', 'Asher', 'Elyon', 'Tsidekenu', 'Jana', 'Goshen',
+                                              'Blessed Generation', 'Salem', 'Rehoboth', 'Pishon'])
+        links = {(r.source.name, r.relationship_type, r.target.name, r.articles, r.dashed) for r in OrganizationalRelationship.objects.all()}
+        self.assertEqual(links, {
+            ('General Assembly', 'elects', 'Board of Governance', 'Art. 35', False),
+            ('Board of Governance', 'delegates', 'Executive Committee', 'Art. 27', False),
+            ('Audit Committee', 'reports', 'Board of Governance', 'Art. 29', False),
+            ('Board of Governance', 'elects', 'Conflict Resolution Committee', 'Art. 31', False),
+            ('Permanent Commissions', 'represents', 'Board of Governance', '', True),
+            ('12 Families', 'represents', 'Board of Governance', '', True),
+            ('12 Families', 'part_of', 'General Assembly', '', True),
+            ('Executive Committee', 'supervises', 'Administrative Organ', 'Art. 48', False)})
+
+    def test_page_and_menus(self):
+        doc = html.fromstring(self.client.get(self.PAGE).content)
+        self.assertEqual(len(doc.xpath('//article[contains(@class,"org-card")]')), 8)
+        self.assertEqual(len(doc.xpath('//template[starts-with(@id,"org-")]')), 23)
+        self.assertEqual(len(doc.xpath('//ul[@class="org-relationships"]/li')), 8)
+        self.assertEqual(len(doc.xpath(f'//a[@href="{self.PAGE}"]')), 3)
+        self.assertFalse(doc.xpath('//a[@href="/team/"]'))
+
+    def test_seeding_again_keeps_portal_changes(self):
+        OrganizationalUnit.objects.filter(slug='audit-committee').update(name='Edited name', published=False)
+        count = lambda: [m.objects.count() for m in (OrganizationalUnit, OrganizationalRelationship, Member, OrganizationalMembership)]
+        before = count()
+        call_command('seed_organization', stdout=StringIO())
+        self.assertEqual(count(), before)
+        self.assertTrue(OrganizationalUnit.objects.filter(name='Edited name', published=False).exists())
+
+    def test_team_is_moved_without_inventing_positions(self):
+        self.assertEqual(Member.objects.count(), Entry.objects.filter(kind='team').count())
+        self.assertEqual(list(OrganizationalMembership.objects.values_list('member__full_name', 'position', 'unit__name')), [
+            ('Emmanuel Barutwanayo', 'Chairperson and Legal Representative', 'Executive Committee'),
+            ('Egide Uwizera', 'Vice-Chairperson and Deputy Legal Representative', 'Executive Committee'),
+            ('Jean Felix Hakizimana', 'General Secretary', 'Executive Committee'), ('Sarah Nikure', 'Treasurer', 'Executive Committee')])
+        advisor = Member.objects.get(full_name='Joyeuse Niyonkuru')
+        self.assertEqual((advisor.professional_information, advisor.memberships.count(), advisor.active), ('Advisor', 0, False))
+
+    def test_only_published_current_members_are_shown(self):
+        day = timezone.localdate()
+        shown = {'Shown now': {}, 'Shown until today': {'ended_on': day}, 'Shown from today': {'appointed_on': day}}
+        hidden = {'Hidden draft': {'published': False}, 'Hidden former': {'ended_on': day - timedelta(days=1)}, 'Hidden future': {'appointed_on': day + timedelta(days=1)}}
+        for name, fields in {**shown, **hidden}.items():
+            self.serve(name, **fields)
+        self.serve('Hidden inactive')
+        Member.objects.filter(full_name='Hidden inactive').update(active=False)
+        text = self.popup('executive-committee')
+        for name in shown:
+            self.assertIn(name, text)
+        self.assertNotIn('Hidden', self.client.get(self.PAGE).content.decode())
+        self.assertContains(self.client.get('/search/', {'q': 'Shown now'}), 'Shown now')
+        self.assertNotContains(self.client.get('/search/', {'q': 'Hidden'}), '<h3>Hidden')
+
+    def test_one_member_in_several_units(self):
+        self.serve('Test Person')
+        self.serve('Test Person', OrganizationalUnit.objects.get(slug='salem-family'), position='Family representative')
+        self.assertEqual(Member.objects.filter(full_name='Test Person').count(), 1)
+        self.assertIn('Treasurer', self.popup('executive-committee'))
+        family = self.popup('salem-family')
+        self.assertIn('Test Person', family)
+        self.assertIn('Family representative', family)
+        self.assertNotIn('Test Person', self.popup('light-family'))
+
+    def test_hidden_units(self):
+        OrganizationalUnit.objects.filter(slug__in=['families', 'audit-committee']).update(published=False)
+        doc = html.fromstring(self.client.get(self.PAGE).content)
+        self.assertEqual(len(doc.xpath('//article[contains(@class,"org-card")]')), 6)
+        self.assertFalse(doc.xpath('//template[@id="org-light-family"]'))
+        self.assertEqual(len(doc.xpath('//ul[@class="org-relationships"]/li')), 5)
+
+    def test_wrong_records_are_refused(self):
+        self.serve()
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            self.serve()
+        day = timezone.localdate()
+        with self.assertRaises(ValidationError):
+            OrganizationalMembership(member=Member.objects.first(), unit=self.executive, position='X', appointed_on=day, ended_on=day - timedelta(days=1)).full_clean()
+        with self.assertRaises(ValidationError):
+            OrganizationalRelationship(source=self.executive, target=self.executive, relationship_type='elects', label='x').full_clean()
+        self.executive.parent = self.executive
+        with self.assertRaises(ValidationError):
+            self.executive.full_clean()
+        with self.assertRaises(ValidationError):
+            OrganizationalUnit(name='X', slug='x', category='board', color='red;}').full_clean()
+
+    def test_portal_permissions(self):
+        sections = ['organizationalunit', 'organizationalrelationship', 'member', 'organizationalmembership']
+        helper = User.objects.create_user('helper', password='test-only-pass', is_staff=True)
+        for section in sections:
+            self.assertEqual(self.client.get(f'/admin/website/{section}/').status_code, 302)
+        self.client.force_login(helper)
+        for section in sections:
+            self.assertEqual(self.client.get(f'/admin/website/{section}/').status_code, 403)
+        helper.user_permissions.add(Permission.objects.get(codename='view_member'))
+        self.assertEqual(self.client.get('/admin/website/member/').status_code, 200)
+        self.assertEqual(self.client.get('/admin/website/member/add/').status_code, 403)
+
+    def test_member_added_in_the_portal(self):
+        self.client.force_login(User.objects.create_superuser('boss', 'boss@example.org', 'test-only-pass'))
+        with tempfile.TemporaryDirectory() as media, self.settings(MEDIA_ROOT=media):
+            reply = self.client.post('/admin/website/member/add/', {
+                'full_name': 'Portal Person', 'photo': photo(), 'active': 'on', 'memberships-TOTAL_FORMS': 1, 'memberships-INITIAL_FORMS': 0,
+                'memberships-0-unit': self.executive.pk, 'memberships-0-position': 'General Secretary', 'memberships-0-display_order': 0, 'memberships-0-published': 'on'})
+            self.assertRedirects(reply, '/admin/website/member/')
+            self.assertIn('Portal Person', self.popup('executive-committee'))

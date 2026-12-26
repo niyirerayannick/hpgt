@@ -5,10 +5,11 @@ from django import forms
 from django.conf import settings
 from django.contrib import admin
 from django.utils import timezone
-from django.utils.html import format_html
+from django.utils.html import format_html, format_html_join
 from django.utils.text import slugify
 
 from . import models
+from .organization import EXECUTIVE_POSITIONS
 from .models import Copy, DailyVerse, Entry, HeroSlide, Inquiry, PageImage, SiteSetting
 
 admin.site.site_header = 'HPGT Content Management'
@@ -165,8 +166,7 @@ register(models.Announcement, 'announcement')
 register(models.Publication, 'publication', fields_shown=[*PAGE, 'document', 'published_on'])
 register(models.Release, 'release')
 register(models.Gallery, 'gallery', base=GalleryAdmin, fields_shown=GalleryAdmin.fields_shown)
-register(models.Team, 'team', fields_shown=['title', 'summary', 'image'], labels={'title': 'Full name', 'summary': 'Role'})
-register(models.Partner, 'partner', fields_shown=['title', 'image'], labels={'title': 'Partner name', 'image': 'Logo'})
+register(models.Partner, 'partner', fields_shown=['title', 'image', 'website'], labels={'title': 'Partner name', 'image': 'Logo', 'website': 'Website (opens when the logo is clicked)'})
 register(models.Family, 'family', fields_shown=PAGE, labels={'title': 'Family name'})
 register(models.Devotional, 'devotional')
 register(models.Service, 'service')
@@ -178,6 +178,104 @@ class DailyVerseAdmin(admin.ModelAdmin):
     list_display = ['date', 'reference', 'text']
     search_fields = ['reference', 'text']
     date_hierarchy = 'date'
+
+
+# --- Organizational chart ----------------------------------------------------
+class PositionInput(forms.TextInput):
+    """A normal text box that also suggests the usual positions."""
+    suggestions = [*EXECUTIVE_POSITIONS, 'Chairperson', 'Representative', 'Auditor', 'Director of Administration', 'Member']
+
+    def render(self, name, value, attrs=None, renderer=None):
+        attrs = {'size': 44, **(attrs or {}), 'list': 'position-suggestions'}
+        options = format_html_join('', '<option value="{}"></option>', ((text,) for text in self.suggestions))
+        return format_html('{}<datalist id="position-suggestions">{}</datalist>', super().render(name, value, attrs, renderer), options)
+
+
+class PositionForm(forms.ModelForm):
+    class Meta:
+        model = models.OrganizationalMembership
+        fields = '__all__'
+        widgets = {'position': PositionInput}
+
+
+class PositionInline(admin.TabularInline):
+    model = models.OrganizationalMembership
+    form = PositionForm
+    extra = 0
+
+
+class UnitPositionInline(PositionInline):
+    autocomplete_fields = ['member']
+
+
+@admin.register(models.Member)
+class MemberAdmin(admin.ModelAdmin):
+    list_display = ['photo_preview', 'full_name', 'positions', 'active']
+    list_display_links = ['full_name']
+    list_filter = ['active', 'memberships__unit']
+    list_editable = ['active']
+    search_fields = ['full_name', 'professional_information', 'memberships__position']
+    fields = ['full_name', 'photo', 'professional_information', 'biography', 'active']
+    inlines = [PositionInline]
+    save_on_top = True
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).prefetch_related('memberships__unit')
+
+    @admin.display(description='Photo')
+    def photo_preview(self, obj):
+        if not obj.photo:
+            return 'No photo'
+        return format_html('<img src="{}" alt="" style="width:60px;height:60px;object-fit:cover;border-radius:50%">', obj.photo.url)
+
+    @admin.display(description='Positions')
+    def positions(self, obj):
+        return '; '.join(f'{m.position}, {m.unit}' for m in obj.memberships.all()) or 'Not in a unit yet'
+
+
+class UnitForm(forms.ModelForm):
+    class Meta:
+        model = models.OrganizationalUnit
+        fields = '__all__'
+        widgets = {'color': forms.TextInput(attrs={'type': 'color'})}
+
+
+@admin.register(models.OrganizationalUnit)
+class OrganizationalUnitAdmin(admin.ModelAdmin):
+    form = UnitForm
+    list_display = ['name', 'category', 'parent', 'articles', 'display_order', 'published']
+    list_filter = ['category', 'published']
+    list_editable = ['display_order', 'published']
+    list_select_related = ['parent']
+    search_fields = ['name', 'description', 'articles']
+    prepopulated_fields = {'slug': ['name']}
+    fields = ['name', 'articles', 'description', 'category', 'parent', 'color', 'display_order', 'published', 'slug']
+    inlines = [UnitPositionInline]
+    save_on_top = True
+
+    def formfield_for_foreignkey(self, db_field, request, **kwargs):
+        if db_field.name == 'parent':
+            kwargs['queryset'] = models.OrganizationalUnit.objects.filter(parent=None)
+        return super().formfield_for_foreignkey(db_field, request, **kwargs)
+
+
+@admin.register(models.OrganizationalRelationship)
+class OrganizationalRelationshipAdmin(admin.ModelAdmin):
+    list_display = ['source', 'label', 'target', 'relationship_type', 'articles']
+    list_display_links = ['label']
+    list_filter = ['relationship_type']
+    list_select_related = ['source', 'target']
+
+
+@admin.register(models.OrganizationalMembership)
+class OrganizationalMembershipAdmin(admin.ModelAdmin):
+    form = PositionForm
+    list_display = ['member', 'position', 'unit', 'appointed_on', 'ended_on', 'display_order', 'published']
+    list_filter = ['published', 'unit']
+    list_editable = ['display_order', 'published']
+    list_select_related = ['member', 'unit']
+    search_fields = ['member__full_name', 'position', 'unit__name']
+    autocomplete_fields = ['member']
 
 
 # --- Page text and photos ----------------------------------------------------
@@ -196,7 +294,7 @@ def page_of(key):
 
 PAGE_NAMES = {'blogs': 'News & Media', 'annoucement': 'Announcements', 'faith': 'Statement of Faith',
               'ethics': 'Ethics & Code of Conduct', 'devotionals': 'Daily Bible Verse', 'privacy': 'Privacy Policy',
-              'terms': 'Terms & Conditions'}
+              'terms': 'Terms & Conditions', 'team': 'Organizational Chart'}
 
 
 def page_name(page):
@@ -240,7 +338,7 @@ class HeroSlideAdmin(FixedItems, admin.ModelAdmin):
 
 PHOTO_PLACES = {'verse_square': 'Daily verse photo: background for posts (1080 x 1080)',
                 'verse_story': 'Daily verse photo: background for stories (1080 x 1920)',
-                'breadcrumb': 'Banner at the top of every inner page', 'team_photo_0': 'Team page: volunteer section'}
+                'breadcrumb': 'Banner at the top of every inner page', 'team_photo_0': 'Organizational Chart page: volunteer section'}
 
 
 @admin.register(PageImage)

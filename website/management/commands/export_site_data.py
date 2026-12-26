@@ -5,7 +5,7 @@ from django.conf import settings
 from django.core.management import call_command
 from django.core.management.base import BaseCommand
 
-from website.models import Entry, HeroSlide, PageImage, ProgramPhoto
+from website.models import Entry, HeroSlide, Member, PageImage, ProgramPhoto
 
 SEED = settings.BASE_DIR / 'deploy' / 'seed'
 
@@ -23,6 +23,7 @@ class Command(BaseCommand):
         names = {obj.image.name for model in (Entry, HeroSlide, PageImage, ProgramPhoto)
                  for obj in model.objects.all() if obj.image}
         names |= {obj.document.name for obj in Entry.objects.all() if obj.document}
+        names |= {member.photo.name for member in Member.objects.all() if member.photo}
         for name in names:
             target = media / name
             target.parent.mkdir(parents=True, exist_ok=True)

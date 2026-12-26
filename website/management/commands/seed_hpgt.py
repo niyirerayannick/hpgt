@@ -1,6 +1,7 @@
 import json,re
 from django.core.management.base import BaseCommand
 from django.conf import settings
+from django.core.management import call_command
 from django.utils.text import slugify
 from website.models import Copy,SiteSetting,HeroSlide,Entry,PageImage
 class Command(BaseCommand):
@@ -17,4 +18,5 @@ class Command(BaseCommand):
         team=[('Emmanuel Barutwanayo','President and Legal Representative'),('Egide Uwizera','Deputy Legal Representative'),('Jean Felix Hakizimana','Secretary'),('Sarah Nikure','Treasurer'),('Jean de Dieu Bikorimana','Advisor'),('Joyeuse Niyonkuru','Advisor'),('Sarah Byukusenge','Advisor'),('Yves Gashugi','Public Relations Officer'),('Janvier Rukundo','IT Officer')]
         for i,(title,summary) in enumerate(team):
             Entry.objects.get_or_create(kind='team',slug=slugify(title),defaults={'title':title,'summary':summary,'sort_order':i,'published':False})
+        call_command('seed_organization',stdout=self.stdout)
         self.stdout.write(self.style.SUCCESS('Seeded HPGT content. Leadership profiles remain draft for confirmation.'))

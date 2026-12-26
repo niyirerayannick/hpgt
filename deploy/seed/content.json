@@ -2278,6 +2278,22 @@
  }
 },
 {
+ "model": "website.copy",
+ "pk": 284,
+ "fields": {
+  "key": "team_008",
+  "value": "Organizational Chart"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 285,
+ "fields": {
+  "key": "team_009",
+  "value": "How HPGT is governed, based on the HPGT Statutes. Select a unit to see its role and members."
+ }
+},
+{
  "model": "website.heroslide",
  "pk": 1,
  "fields": {
@@ -2322,6 +2338,7 @@
   "image": "content/2026/12/screening-team.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 0
@@ -2340,6 +2357,7 @@
   "image": "content/2026/12/conference.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 1
@@ -2358,6 +2376,7 @@
   "image": "content/2026/12/workshop.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 2
@@ -2376,6 +2395,7 @@
   "image": "content/2026/12/community-session.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 3
@@ -2394,6 +2414,7 @@
   "image": "content/2026/12/audience.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 4
@@ -2412,6 +2433,7 @@
   "image": "content/2026/12/profile-1.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 0
@@ -2430,6 +2452,7 @@
   "image": "content/2026/12/profile-1_gzG9EXI.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 1
@@ -2448,6 +2471,7 @@
   "image": "content/2026/12/profile-1_TKCPxAg.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 2
@@ -2466,6 +2490,7 @@
   "image": "content/2026/12/profile-2.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 3
@@ -2484,6 +2509,7 @@
   "image": "content/2026/12/profile-1_1EMeSXh.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 4
@@ -2502,6 +2528,7 @@
   "image": "content/2026/12/profile-2_H2as1Co.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 5
@@ -2520,6 +2547,7 @@
   "image": "content/2026/12/profile-2_TGI8cfn.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 6
@@ -2538,6 +2566,7 @@
   "image": "content/2026/12/profile-1_AF6wlfS.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 7
@@ -2556,6 +2585,7 @@
   "image": "content/2026/12/profile-1_F6VqD17.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 8
@@ -2574,6 +2604,7 @@
   "image": "content/2026/12/team-discussion.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 5
@@ -2592,6 +2623,7 @@
   "image": "content/2026/12/screening-check.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 6
@@ -2610,6 +2642,7 @@
   "image": "content/2026/12/screening-test.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 7
@@ -2628,6 +2661,7 @@
   "image": "content/2026/12/families-cover.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 1
@@ -2646,6 +2680,7 @@
   "image": "content/2026/12/families-cover_LokQZRV.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 2
@@ -2664,6 +2699,7 @@
   "image": "content/2026/12/families-cover_MqNwUaA.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 3
@@ -2674,14 +2710,15 @@
  "pk": 21,
  "fields": {
   "kind": "family",
-  "title": "Moria",
-  "slug": "moria",
+  "title": "Moriah",
+  "slug": "moriah",
   "category": "",
   "summary": "",
   "body": "",
   "image": "content/2026/12/families-cover_BopVVhr.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 4
@@ -2692,14 +2729,15 @@
  "pk": 22,
  "fields": {
   "kind": "family",
-  "title": "Gosheni",
-  "slug": "gosheni",
+  "title": "Goshen",
+  "slug": "goshen",
   "category": "",
   "summary": "",
   "body": "",
   "image": "content/2026/12/families-cover_kaE3QTL.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 5
@@ -2710,14 +2748,15 @@
  "pk": 23,
  "fields": {
   "kind": "family",
-  "title": "Tsedkenu",
-  "slug": "tsedkenu",
+  "title": "Tsidekenu",
+  "slug": "tsidekenu",
   "category": "",
   "summary": "",
   "body": "",
   "image": "content/2026/12/families-cover_JkVOFvr.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 6
@@ -2736,6 +2775,7 @@
   "image": "content/2026/12/families-cover_3JJG2tQ.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 7
@@ -2754,6 +2794,7 @@
   "image": "content/2026/12/families-cover_PUZ9Gwa.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 8
@@ -2772,6 +2813,7 @@
   "image": "content/2026/12/families-cover_ANfbTNz.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 9
@@ -2790,6 +2832,7 @@
   "image": "content/2026/12/families-cover_30qWsE5.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 10
@@ -2808,6 +2851,7 @@
   "image": "content/2026/12/families-cover_ZF1W6Df.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 11
@@ -2826,6 +2870,7 @@
   "image": "content/2026/12/families-cover_21hXubn.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 12
@@ -2844,6 +2889,7 @@
   "image": "content/2026/12/bugesera-district.png",
   "document": "",
   "location": "",
+  "website": "https://www.bugesera.gov.rw/",
   "published_on": null,
   "published": true,
   "sort_order": 0
@@ -2862,6 +2908,7 @@
   "image": "content/2026/12/nyamata-level-ii-teaching-hospital.png",
   "document": "",
   "location": "",
+  "website": "https://www.nyamatahospital.rw/",
   "published_on": null,
   "published": true,
   "sort_order": 1
@@ -2880,6 +2927,7 @@
   "image": "content/2026/12/african-evangelistic-enterprise-aee.png",
   "document": "",
   "location": "",
+  "website": "https://aeerwanda.ngo/",
   "published_on": null,
   "published": true,
   "sort_order": 2
@@ -2898,6 +2946,7 @@
   "image": "",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 3
@@ -2916,6 +2965,7 @@
   "image": "content/2026/12/rwanda-diabetic-association.png",
   "document": "",
   "location": "",
+  "website": "https://rwandadiabetes.rw/",
   "published_on": null,
   "published": true,
   "sort_order": 4
@@ -2934,6 +2984,7 @@
   "image": "",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 5
@@ -2952,6 +3003,7 @@
   "image": "content/2026/12/bravetech.png",
   "document": "",
   "location": "",
+  "website": "https://bravetech.rw/",
   "published_on": null,
   "published": true,
   "sort_order": 6
@@ -2970,6 +3022,7 @@
   "image": "content/2026/12/screening-team_ENrfOyM.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 26
@@ -2988,6 +3041,7 @@
   "image": "content/2026/12/screening-check_24fcKny.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 27
@@ -3006,6 +3060,7 @@
   "image": "content/2026/12/screening-test_zd5sXzS.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 28
@@ -3024,6 +3079,7 @@
   "image": "content/2026/12/screening-room.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 29
@@ -3042,6 +3098,7 @@
   "image": "content/2026/12/screening-desk.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 30
@@ -3060,6 +3117,7 @@
   "image": "content/2026/12/fitness-stretching.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 31
@@ -3078,6 +3136,7 @@
   "image": "content/2026/12/fitness-warmup.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 32
@@ -3096,6 +3155,7 @@
   "image": "content/2026/12/fitness-exercise.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 33
@@ -3114,6 +3174,7 @@
   "image": "content/2026/12/mission-banner.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 34
@@ -3132,6 +3193,7 @@
   "image": "content/2026/12/community-session_YeBtU2u.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 35
@@ -3150,6 +3212,7 @@
   "image": "content/2026/12/audience_OUDUU4z.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 36
@@ -3168,6 +3231,7 @@
   "image": "content/2026/12/team-discussion_qIA9srZ.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 37
@@ -3186,6 +3250,7 @@
   "image": "content/2026/12/conference_pITatVL.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 38
@@ -3204,6 +3269,7 @@
   "image": "content/2026/12/workshop_mzK529X.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 39
@@ -3222,6 +3288,7 @@
   "image": "content/2026/12/community-session_0RiS5mY.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": "2024-02-17",
   "published": true,
   "sort_order": 0
@@ -3240,6 +3307,7 @@
   "image": "content/2026/12/audience_qpp6xkv.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": "2024-03-08",
   "published": true,
   "sort_order": 0
@@ -3258,6 +3326,7 @@
   "image": "content/2026/12/outreach-poster.jpg",
   "document": "",
   "location": "Cyeru, Nyamata, Bugesera District",
+  "website": "",
   "published_on": "2024-02-17",
   "published": true,
   "sort_order": 0
@@ -3276,6 +3345,7 @@
   "image": "content/2026/12/fitness-stretching_FUSnnMS.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": "2022-06-20",
   "published": true,
   "sort_order": 1
@@ -3294,6 +3364,7 @@
   "image": "content/2026/12/screening-room_rZhayKg.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": "2022-06-20",
   "published": true,
   "sort_order": 2
@@ -3312,6 +3383,7 @@
   "image": "content/2026/12/hpgt-community-health-outreach-report-june-2026.jpg",
   "document": "documents/2026/12/hpgt-community-health-outreach-report-june-2026.pdf",
   "location": "Kibungo, Ntarama, Bugesera",
+  "website": "",
   "published_on": "2026-06-13",
   "published": true,
   "sort_order": 0
@@ -3330,6 +3402,7 @@
   "image": "content/2026/12/mobile-clinic-team.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 0
@@ -3348,6 +3421,7 @@
   "image": "content/2026/12/kacyiru-volunteers.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 1
@@ -3366,6 +3440,7 @@
   "image": "content/2026/12/nyabageni-team.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 2
@@ -3384,6 +3459,7 @@
   "image": "content/2026/12/ultrasound-training.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 3
@@ -3402,6 +3478,7 @@
   "image": "content/2026/12/testing-table.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 4
@@ -3420,6 +3497,7 @@
   "image": "content/2026/12/consultation.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 5
@@ -3438,6 +3516,7 @@
   "image": "content/2026/12/outreach-team.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 6
@@ -3456,6 +3535,7 @@
   "image": "content/2026/12/preparing-screening.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 7
@@ -3474,6 +3554,7 @@
   "image": "content/2026/12/doctors-desk.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 8
@@ -3492,6 +3573,7 @@
   "image": "content/2026/12/kacyiru-volunteers-seated.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 9
@@ -3510,6 +3592,7 @@
   "image": "content/2026/12/hpgt-volunteers.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 10
@@ -3528,6 +3611,7 @@
   "image": "content/2026/12/eye-screening.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 11
@@ -3546,6 +3630,7 @@
   "image": "content/2026/12/ultrasound.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 12
@@ -3564,6 +3649,7 @@
   "image": "content/2026/12/clinician.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 13
@@ -3582,6 +3668,7 @@
   "image": "content/2026/12/registration.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 14
@@ -3600,6 +3687,7 @@
   "image": "content/2026/12/recording.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 15
@@ -3618,6 +3706,7 @@
   "image": "content/2026/12/gloves.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 16
@@ -3636,6 +3725,7 @@
   "image": "content/2026/12/laboratory-team.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 17
@@ -3654,6 +3744,7 @@
   "image": "content/2026/12/hpgt-speaker.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 18
@@ -3672,6 +3763,7 @@
   "image": "content/2026/12/mobile-clinic.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 19
@@ -3690,6 +3782,7 @@
   "image": "content/2026/12/campaign-day.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 20
@@ -3708,6 +3801,7 @@
   "image": "content/2026/12/partners-team.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 21
@@ -3726,6 +3820,7 @@
   "image": "content/2026/12/morning-briefing.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 22
@@ -3744,6 +3839,7 @@
   "image": "content/2026/12/team-briefing.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 23
@@ -3762,6 +3858,7 @@
   "image": "content/2026/12/listening.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 24
@@ -3780,6 +3877,7 @@
   "image": "content/2026/12/volunteers.jpg",
   "document": "",
   "location": "",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 25
@@ -3798,6 +3896,7 @@
   "image": "content/2026/12/bugesera-outreach.jpg",
   "document": "",
   "location": "Kibungo, Ntarama, Bugesera District",
+  "website": "",
   "published_on": "2026-06-13",
   "published": true,
   "sort_order": 0
@@ -3816,6 +3915,7 @@
   "image": "content/2026/12/kacyiru-volunteers_46TzI1Q.jpg",
   "document": "",
   "location": "Solace, Kacyiru, Gasabo District, Kigali",
+  "website": "",
   "published_on": "2025-07-11",
   "published": true,
   "sort_order": 0
@@ -3834,6 +3934,7 @@
   "image": "content/2026/12/nyabageni-team_ZT3NqUH.jpg",
   "document": "",
   "location": "Nyabageni, Musanze District",
+  "website": "",
   "published_on": null,
   "published": true,
   "sort_order": 0
@@ -4335,6 +4436,590 @@
   "key": "verse_story",
   "image": "",
   "description": ""
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 1,
+ "fields": {
+  "name": "General Assembly",
+  "slug": "general-assembly",
+  "description": "All effective members",
+  "articles": "Art. 33–35",
+  "category": "assembly",
+  "parent": null,
+  "display_order": 0,
+  "color": "#004540",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 2,
+ "fields": {
+  "name": "12 Families",
+  "slug": "families",
+  "description": "",
+  "articles": "Art. 41–42",
+  "category": "families",
+  "parent": null,
+  "display_order": 1,
+  "color": "#1a7d38",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 3,
+ "fields": {
+  "name": "Board of Governance",
+  "slug": "board-of-governance",
+  "description": "Supreme organ\nExecutive Committee members\nChairs and members: Audit and Conflict Resolution\nChairs of all Commissions\nFamily representatives\nDirector of administration (secretary, no vote)",
+  "articles": "Art. 16–22",
+  "category": "board",
+  "parent": null,
+  "display_order": 2,
+  "color": "#004540",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 4,
+ "fields": {
+  "name": "Permanent Commissions",
+  "slug": "permanent-commissions",
+  "description": "",
+  "articles": "Art. 36–40",
+  "category": "commissions",
+  "parent": null,
+  "display_order": 3,
+  "color": "#1a7d38",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 5,
+ "fields": {
+  "name": "Audit Committee",
+  "slug": "audit-committee",
+  "description": "3 auditors from effective members\n2-year term, renewable once\nAudits finances, policies and assets",
+  "articles": "Art. 28–29",
+  "category": "committee",
+  "parent": null,
+  "display_order": 4,
+  "color": "#12705f",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 6,
+ "fields": {
+  "name": "Executive Committee",
+  "slug": "executive-committee",
+  "description": "Chairperson (Legal Representative)\nVice-Chairperson (Deputy Legal Representative)\nGeneral Secretary\nTreasurer\nElected by the General Assembly",
+  "articles": "Art. 23–27",
+  "category": "committee",
+  "parent": null,
+  "display_order": 5,
+  "color": "#12705f",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 7,
+ "fields": {
+  "name": "Conflict Resolution Committee",
+  "slug": "conflict-resolution-committee",
+  "description": "3 effective members\nChoose their own chairperson\nSettles disputes amicably first",
+  "articles": "Art. 30–32",
+  "category": "committee",
+  "parent": null,
+  "display_order": 6,
+  "color": "#12705f",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 8,
+ "fields": {
+  "name": "Administrative Organ",
+  "slug": "administrative-organ",
+  "description": "Director of administration\nManages day-to-day activities",
+  "articles": "Art. 48",
+  "category": "administration",
+  "parent": null,
+  "display_order": 7,
+  "color": "#5b6b69",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 9,
+ "fields": {
+  "name": "Research & Communication",
+  "slug": "research-communication-commission",
+  "description": "",
+  "articles": "Art. 36–40",
+  "category": "commission",
+  "parent": 4,
+  "display_order": 0,
+  "color": "#1a7d38",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 10,
+ "fields": {
+  "name": "Education & Training",
+  "slug": "education-training-commission",
+  "description": "",
+  "articles": "Art. 36–40",
+  "category": "commission",
+  "parent": 4,
+  "display_order": 1,
+  "color": "#1a7d38",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 11,
+ "fields": {
+  "name": "Ethics & Code of Conduct",
+  "slug": "ethics-code-of-conduct-commission",
+  "description": "",
+  "articles": "Art. 36–40",
+  "category": "commission",
+  "parent": 4,
+  "display_order": 2,
+  "color": "#1a7d38",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 12,
+ "fields": {
+  "name": "Cornerstone",
+  "slug": "cornerstone-family",
+  "description": "",
+  "articles": "Art. 41–42",
+  "category": "family",
+  "parent": 2,
+  "display_order": 0,
+  "color": "#1a7d38",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 13,
+ "fields": {
+  "name": "Light",
+  "slug": "light-family",
+  "description": "",
+  "articles": "Art. 41–42",
+  "category": "family",
+  "parent": 2,
+  "display_order": 1,
+  "color": "#1a7d38",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 14,
+ "fields": {
+  "name": "Moriah",
+  "slug": "moriah-family",
+  "description": "",
+  "articles": "Art. 41–42",
+  "category": "family",
+  "parent": 2,
+  "display_order": 2,
+  "color": "#1a7d38",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 15,
+ "fields": {
+  "name": "Asher",
+  "slug": "asher-family",
+  "description": "",
+  "articles": "Art. 41–42",
+  "category": "family",
+  "parent": 2,
+  "display_order": 3,
+  "color": "#1a7d38",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 16,
+ "fields": {
+  "name": "Elyon",
+  "slug": "elyon-family",
+  "description": "",
+  "articles": "Art. 41–42",
+  "category": "family",
+  "parent": 2,
+  "display_order": 4,
+  "color": "#1a7d38",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 17,
+ "fields": {
+  "name": "Tsidekenu",
+  "slug": "tsidekenu-family",
+  "description": "",
+  "articles": "Art. 41–42",
+  "category": "family",
+  "parent": 2,
+  "display_order": 5,
+  "color": "#1a7d38",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 18,
+ "fields": {
+  "name": "Jana",
+  "slug": "jana-family",
+  "description": "",
+  "articles": "Art. 41–42",
+  "category": "family",
+  "parent": 2,
+  "display_order": 6,
+  "color": "#1a7d38",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 19,
+ "fields": {
+  "name": "Goshen",
+  "slug": "goshen-family",
+  "description": "",
+  "articles": "Art. 41–42",
+  "category": "family",
+  "parent": 2,
+  "display_order": 7,
+  "color": "#1a7d38",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 20,
+ "fields": {
+  "name": "Blessed Generation",
+  "slug": "blessed-generation-family",
+  "description": "",
+  "articles": "Art. 41–42",
+  "category": "family",
+  "parent": 2,
+  "display_order": 8,
+  "color": "#1a7d38",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 21,
+ "fields": {
+  "name": "Salem",
+  "slug": "salem-family",
+  "description": "",
+  "articles": "Art. 41–42",
+  "category": "family",
+  "parent": 2,
+  "display_order": 9,
+  "color": "#1a7d38",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 22,
+ "fields": {
+  "name": "Rehoboth",
+  "slug": "rehoboth-family",
+  "description": "",
+  "articles": "Art. 41–42",
+  "category": "family",
+  "parent": 2,
+  "display_order": 10,
+  "color": "#1a7d38",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalunit",
+ "pk": 23,
+ "fields": {
+  "name": "Pishon",
+  "slug": "pishon-family",
+  "description": "",
+  "articles": "Art. 41–42",
+  "category": "family",
+  "parent": 2,
+  "display_order": 11,
+  "color": "#1a7d38",
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalrelationship",
+ "pk": 1,
+ "fields": {
+  "source": 1,
+  "target": 3,
+  "relationship_type": "elects",
+  "label": "elects",
+  "articles": "Art. 35"
+ }
+},
+{
+ "model": "website.organizationalrelationship",
+ "pk": 2,
+ "fields": {
+  "source": 3,
+  "target": 6,
+  "relationship_type": "delegates",
+  "label": "delegates powers",
+  "articles": "Art. 27"
+ }
+},
+{
+ "model": "website.organizationalrelationship",
+ "pk": 3,
+ "fields": {
+  "source": 5,
+  "target": 3,
+  "relationship_type": "reports",
+  "label": "reports to the Board",
+  "articles": "Art. 29"
+ }
+},
+{
+ "model": "website.organizationalrelationship",
+ "pk": 4,
+ "fields": {
+  "source": 3,
+  "target": 7,
+  "relationship_type": "elects",
+  "label": "elects",
+  "articles": "Art. 31"
+ }
+},
+{
+ "model": "website.organizationalrelationship",
+ "pk": 5,
+ "fields": {
+  "source": 4,
+  "target": 3,
+  "relationship_type": "represents",
+  "label": "chairs sit on the Board",
+  "articles": ""
+ }
+},
+{
+ "model": "website.organizationalrelationship",
+ "pk": 6,
+ "fields": {
+  "source": 2,
+  "target": 3,
+  "relationship_type": "represents",
+  "label": "representatives sit on the Board",
+  "articles": ""
+ }
+},
+{
+ "model": "website.organizationalrelationship",
+ "pk": 7,
+ "fields": {
+  "source": 2,
+  "target": 1,
+  "relationship_type": "part_of",
+  "label": "part of",
+  "articles": ""
+ }
+},
+{
+ "model": "website.organizationalrelationship",
+ "pk": 8,
+ "fields": {
+  "source": 6,
+  "target": 8,
+  "relationship_type": "supervises",
+  "label": "supervises",
+  "articles": "Art. 48"
+ }
+},
+{
+ "model": "website.member",
+ "pk": 1,
+ "fields": {
+  "full_name": "Emmanuel Barutwanayo",
+  "photo": "content/2026/12/profile-1.jpg",
+  "biography": "",
+  "professional_information": "",
+  "active": true
+ }
+},
+{
+ "model": "website.member",
+ "pk": 2,
+ "fields": {
+  "full_name": "Egide Uwizera",
+  "photo": "content/2026/12/profile-1_gzG9EXI.jpg",
+  "biography": "",
+  "professional_information": "",
+  "active": true
+ }
+},
+{
+ "model": "website.member",
+ "pk": 3,
+ "fields": {
+  "full_name": "Jean Felix Hakizimana",
+  "photo": "content/2026/12/profile-1_TKCPxAg.jpg",
+  "biography": "",
+  "professional_information": "",
+  "active": true
+ }
+},
+{
+ "model": "website.member",
+ "pk": 4,
+ "fields": {
+  "full_name": "Sarah Nikure",
+  "photo": "content/2026/12/profile-2.jpg",
+  "biography": "",
+  "professional_information": "",
+  "active": true
+ }
+},
+{
+ "model": "website.member",
+ "pk": 5,
+ "fields": {
+  "full_name": "Jean de Dieu Bikorimana",
+  "photo": "content/2026/12/profile-1_1EMeSXh.jpg",
+  "biography": "",
+  "professional_information": "Advisor",
+  "active": true
+ }
+},
+{
+ "model": "website.member",
+ "pk": 6,
+ "fields": {
+  "full_name": "Joyeuse Niyonkuru",
+  "photo": "content/2026/12/profile-2_H2as1Co.jpg",
+  "biography": "",
+  "professional_information": "Advisor",
+  "active": true
+ }
+},
+{
+ "model": "website.member",
+ "pk": 7,
+ "fields": {
+  "full_name": "Sarah Byukusenge",
+  "photo": "content/2026/12/profile-2_TGI8cfn.jpg",
+  "biography": "",
+  "professional_information": "Advisor",
+  "active": true
+ }
+},
+{
+ "model": "website.member",
+ "pk": 8,
+ "fields": {
+  "full_name": "Yves Gashugi",
+  "photo": "content/2026/12/profile-1_AF6wlfS.jpg",
+  "biography": "",
+  "professional_information": "Public Relations Officer",
+  "active": true
+ }
+},
+{
+ "model": "website.member",
+ "pk": 9,
+ "fields": {
+  "full_name": "Janvier Rukundo",
+  "photo": "content/2026/12/profile-1_F6VqD17.jpg",
+  "biography": "",
+  "professional_information": "IT Officer",
+  "active": true
+ }
+},
+{
+ "model": "website.organizationalmembership",
+ "pk": 1,
+ "fields": {
+  "member": 1,
+  "unit": 6,
+  "position": "Chairperson and Legal Representative",
+  "display_order": 0,
+  "appointed_on": null,
+  "ended_on": null,
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalmembership",
+ "pk": 2,
+ "fields": {
+  "member": 2,
+  "unit": 6,
+  "position": "Vice-Chairperson and Deputy Legal Representative",
+  "display_order": 1,
+  "appointed_on": null,
+  "ended_on": null,
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalmembership",
+ "pk": 3,
+ "fields": {
+  "member": 3,
+  "unit": 6,
+  "position": "General Secretary",
+  "display_order": 2,
+  "appointed_on": null,
+  "ended_on": null,
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalmembership",
+ "pk": 4,
+ "fields": {
+  "member": 4,
+  "unit": 6,
+  "position": "Treasurer",
+  "display_order": 3,
+  "appointed_on": null,
+  "ended_on": null,
+  "published": true
  }
 }
 ]

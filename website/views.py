@@ -7,12 +7,12 @@ from django.urls import reverse
 from django.http import Http404,HttpResponse
 from django.shortcuts import render,get_object_or_404,redirect
 from django.utils import timezone
-from . import daily
+from . import daily,organization
 from django.contrib import messages
 from .models import Entry,Copy,SiteSetting,HeroSlide,PageImage
 from .forms import InquiryForm
-PAGES={'home':'Home','about':'About HPGT','team':'Our Team','programs':'Programs','projects':'Projects','blogs':'News & Media','publications':'Publications','events':'Events','contact':'Contact Us','terms':'Terms & Conditions','privacy':'Privacy Policy','gallery':'Gallery','faith':'Statement of Faith','ethics':'Ethics & Code of Conduct','families':'Our Families','devotionals':'Daily Bible Verse','sunday-services':'Sunday Services','donate':'Donate','volunteer':'Volunteer'}
-GROUPS={'programs':'program','projects':'project','news':'news','team':'team','events':'event','publications':'publication','partners':'partner','mentions':'mention','announcements':'announcement','releases':'release','families':'family','gallery':'gallery','devotionals':'devotional','services':'service'}
+PAGES={'home':'Home','about':'About HPGT','organizational-chart':'Organizational Chart','programs':'Programs','projects':'Projects','blogs':'News & Media','publications':'Publications','events':'Events','contact':'Contact Us','terms':'Terms & Conditions','privacy':'Privacy Policy','gallery':'Gallery','faith':'Statement of Faith','ethics':'Ethics & Code of Conduct','families':'Our Families','devotionals':'Daily Bible Verse','sunday-services':'Sunday Services','donate':'Donate','volunteer':'Volunteer'}
+GROUPS={'programs':'program','projects':'project','news':'news','events':'event','publications':'publication','partners':'partner','mentions':'mention','announcements':'announcement','releases':'release','families':'family','gallery':'gallery','devotionals':'devotional','services':'service'}
 # Pages that list two kinds of entry together.
 MERGED={'blogs':['news','mention'],'publications':['publication','release']}
 def ctx(title):
@@ -60,6 +60,7 @@ def page(request,name='home'):
         # News first; recent events fill the row while there are few articles.
         context['stories']=[*context['news'][:3],*context['events'][:3]][:3]
     if name=='devotionals':context.update(verse_context(request,timezone.localdate()))
+    if name=='organizational-chart':context.update(organization.chart())
     if name in MERGED:
         context[name if name=='publications' else 'news']=Entry.objects.filter(kind__in=MERGED[name],published=True)
     if name=='events':
@@ -71,8 +72,10 @@ def page(request,name='home'):
             form.save();return redirect('/contact/?sent=1')
         context.update(form=form,message_sent=request.GET.get('sent')=='1')
     return render(request,'site/'+name+'.html',context)
-PARENTS={'program':'programs','project':'projects','news':'blogs','team':'team','event':'events','publication':'publications','partner':'about','mention':'blogs','announcement':'events','release':'publications','family':'families','gallery':'gallery','devotional':'devotionals','service':'sunday-services'}
+PARENTS={'program':'programs','project':'projects','news':'blogs','team':'organizational-chart','event':'events','publication':'publications','partner':'about','mention':'blogs','announcement':'events','release':'publications','family':'families','gallery':'gallery','devotional':'devotionals','service':'sunday-services'}
 def entry(request,kind,slug):
+    # Team profiles moved to the organizational chart.
+    if kind=='team':return redirect('organizational-chart',permanent=True)
     item=get_object_or_404(Entry,kind=kind,slug=slug,published=True)
     parent=PARENTS[kind]
     template='program-detail' if kind=='program' else 'news-detail' if kind in ['news','announcement','release','mention','devotional','service'] else 'detail'
@@ -86,5 +89,6 @@ def search(request):
         results=[{'kind':'Page','title':title,'url':reverse(name)} for name,title in PAGES.items() if name not in ('terms','privacy') and query.lower() in title.lower()]
         entries=Entry.objects.filter(Q(title__icontains=query)|Q(summary__icontains=query)|Q(body__icontains=query),published=True)
         results+=[{'kind':e.get_kind_display(),'title':e.title,'summary':e.summary,'url':e.get_absolute_url()} for e in entries.filter(kind__in=SEARCH_KINDS)]
-        results+=[{'kind':'Team','title':e.title,'summary':e.summary,'url':reverse('team')} for e in entries.filter(kind='team')]
+        members=organization.visible_members().filter(Q(full_name__icontains=query)|Q(memberships__position__icontains=query))
+        results+=[{'kind':'Member','title':m.full_name,'summary':m.professional_information,'url':reverse('organizational-chart')} for m in members]
     return render(request,'site/search.html',{**ctx('Search'),'query':query,'results':results})
