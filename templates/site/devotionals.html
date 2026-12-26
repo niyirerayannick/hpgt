@@ -1,0 +1,48 @@
+{% extends "site/base.html" %}{% block banner %}{% include "site/_banner.html" with banner_title=copy.devotionals_000 %}{% endblock %}{% block content %}<!-- services-section start --><section class="services-section bg-cream p-t-70 p-b-70">
+	<div class="container"><div class="row"><div class="col-xl-12"><p class="text-center">{{ copy.devotionals_002 }}</p><div class="text-center p-t-30"><a class="e-primary-btn" href="/contact/">Contact HPGT</a></div></div></div></div>
+	<div class="c-shape-1">
+		<img alt="shape-30" src="/static/sei/assets/img/shapes/shape-30.webp">
+	</div>
+	<div class="c-shape-2">
+		<img alt="shape-31" src="/static/sei/assets/img/shapes/shape-31.webp">
+	</div>
+{% if devotionals %}<div class="container"><div class="row">{% for item in devotionals %}<div class="col-xl-4 col-md-6 m-b-30"><div class="project-card style-service"><div class="thumb"><a href="{{ item.get_absolute_url }}"><img src="{{ item.image_url }}" alt="{{ item.title }}"></a><div class="content"><h5>{{ item.title }}</h5><p>{{ item.summary }}</p><div class="join-us"><a class="e-primary-btn has-icon" href="{{ item.get_absolute_url }}">Read More</a></div></div></div></div></div>{% endfor %}</div></div>{% endif %}</section><!-- services-section end --><!-- contact-info-section start --><section class="contact-info-section">
+	<div class="container">
+		<div class="row">
+			<div class="col-xl-12">
+				<div class="contact-info-layout">
+					<a href="/contact/" class="contact-info active">
+						<div class="icon-wrap">
+							<div class="icon-shape"></div>
+							<div class="icon">
+								<i class="fa-solid fa-paper-plane"></i>
+							</div>
+						</div>
+						<h3>{{ settings.email|default:"Email to be confirmed" }}</h3>
+						<p>{{ copy.devotionals_004 }}</p>
+					</a>
+					<a href="/contact/" class="contact-info">
+						<div class="icon-wrap">
+							<div class="icon-shape"></div>
+							<div class="icon">
+								<i class="fa-solid fa-phone-arrow-up-right"></i>
+							</div>
+						</div>
+						<h3>{{ settings.phone|default:"Contact our team" }}</h3>
+						<p>{{ copy.devotionals_005 }}</p>
+					</a>
+					<a href="#" class="contact-info">
+						<div class="icon-wrap">
+							<div class="icon-shape"></div>
+							<div class="icon">
+								<i class="fa-solid fa-location-dot"></i>
+							</div>
+						</div>
+						<h3>{{ copy.devotionals_006 }}</h3>
+						<p>{{ copy.devotionals_007 }}</p>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</section><!-- contact-info-section end -->{% endblock %}
