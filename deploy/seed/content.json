@@ -4922,7 +4922,7 @@
   "full_name": "Jean de Dieu Bikorimana",
   "photo": "content/2026/12/profile-1_1EMeSXh.jpg",
   "biography": "",
-  "professional_information": "Advisor",
+  "professional_information": "",
   "active": true
  }
 },
@@ -4933,7 +4933,7 @@
   "full_name": "Joyeuse Niyonkuru",
   "photo": "content/2026/12/profile-2_H2as1Co.jpg",
   "biography": "",
-  "professional_information": "Advisor",
+  "professional_information": "",
   "active": true
  }
 },
@@ -4944,7 +4944,7 @@
   "full_name": "Sarah Byukusenge",
   "photo": "content/2026/12/profile-2_TGI8cfn.jpg",
   "biography": "",
-  "professional_information": "Advisor",
+  "professional_information": "",
   "active": true
  }
 },
@@ -4955,7 +4955,7 @@
   "full_name": "Yves Gashugi",
   "photo": "content/2026/12/profile-1_AF6wlfS.jpg",
   "biography": "",
-  "professional_information": "Public Relations Officer",
+  "professional_information": "",
   "active": true
  }
 },
@@ -4966,7 +4966,7 @@
   "full_name": "Janvier Rukundo",
   "photo": "content/2026/12/profile-1_F6VqD17.jpg",
   "biography": "",
-  "professional_information": "IT Officer",
+  "professional_information": "",
   "active": true
  }
 },
@@ -5017,6 +5017,71 @@
   "unit": 6,
   "position": "Treasurer",
   "display_order": 3,
+  "appointed_on": null,
+  "ended_on": null,
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalmembership",
+ "pk": 5,
+ "fields": {
+  "member": 5,
+  "unit": 3,
+  "position": "Advisor",
+  "display_order": 5,
+  "appointed_on": null,
+  "ended_on": null,
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalmembership",
+ "pk": 6,
+ "fields": {
+  "member": 6,
+  "unit": 3,
+  "position": "Advisor",
+  "display_order": 6,
+  "appointed_on": null,
+  "ended_on": null,
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalmembership",
+ "pk": 7,
+ "fields": {
+  "member": 7,
+  "unit": 3,
+  "position": "Advisor",
+  "display_order": 7,
+  "appointed_on": null,
+  "ended_on": null,
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalmembership",
+ "pk": 8,
+ "fields": {
+  "member": 8,
+  "unit": 9,
+  "position": "Public Relations Officer",
+  "display_order": 8,
+  "appointed_on": null,
+  "ended_on": null,
+  "published": true
+ }
+},
+{
+ "model": "website.organizationalmembership",
+ "pk": 9,
+ "fields": {
+  "member": 9,
+  "unit": 8,
+  "position": "IT Officer",
+  "display_order": 9,
   "appointed_on": null,
   "ended_on": null,
   "published": true

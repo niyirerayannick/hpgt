@@ -243,13 +243,13 @@ class UnitForm(forms.ModelForm):
 @admin.register(models.OrganizationalUnit)
 class OrganizationalUnitAdmin(admin.ModelAdmin):
     form = UnitForm
-    list_display = ['name', 'category', 'parent', 'articles', 'display_order', 'published']
+    list_display = ['name', 'category', 'parent', 'display_order', 'published']
     list_filter = ['category', 'published']
     list_editable = ['display_order', 'published']
     list_select_related = ['parent']
-    search_fields = ['name', 'description', 'articles']
+    search_fields = ['name', 'description']
     prepopulated_fields = {'slug': ['name']}
-    fields = ['name', 'articles', 'description', 'category', 'parent', 'color', 'display_order', 'published', 'slug']
+    fields = ['name', 'description', 'category', 'parent', 'color', 'display_order', 'published', 'slug']
     inlines = [UnitPositionInline]
     save_on_top = True
 
@@ -261,7 +261,7 @@ class OrganizationalUnitAdmin(admin.ModelAdmin):
 
 @admin.register(models.OrganizationalRelationship)
 class OrganizationalRelationshipAdmin(admin.ModelAdmin):
-    list_display = ['source', 'label', 'target', 'relationship_type', 'articles']
+    list_display = ['source', 'label', 'target', 'relationship_type']
     list_display_links = ['label']
     list_filter = ['relationship_type']
     list_select_related = ['source', 'target']

@@ -19,6 +19,7 @@ from . import daily
 from .models import DailyVerse, Entry, Inquiry, Copy, Member, OrganizationalMembership, OrganizationalRelationship, OrganizationalUnit, SiteSetting
 from .views import PAGES
 from lxml import html
+from website.organization import place_team
 class SiteTests(TestCase):
     @classmethod
     def setUpTestData(cls):call_command('seed_hpgt',verbosity=0)
@@ -332,6 +333,9 @@ class OrganizationTests(TestCase):
         self.assertEqual(len(doc.xpath(f'//a[@href="{self.PAGE}"]')), 3)
         self.assertFalse(doc.xpath('//a[@href="/team/"]'))
 
+    def test_article_references_are_not_shown(self):
+        self.assertNotContains(self.client.get('/organizational-chart/'), 'Art. ')
+
     def test_seeding_again_keeps_portal_changes(self):
         OrganizationalUnit.objects.filter(slug='audit-committee').update(name='Edited name', published=False)
         count = lambda: [m.objects.count() for m in (OrganizationalUnit, OrganizationalRelationship, Member, OrganizationalMembership)]
@@ -340,14 +344,32 @@ class OrganizationTests(TestCase):
         self.assertEqual(count(), before)
         self.assertTrue(OrganizationalUnit.objects.filter(name='Edited name', published=False).exists())
 
-    def test_team_is_moved_without_inventing_positions(self):
+    def test_empty_units(self):
+        note = 'Members will be shown here once they are confirmed.'
+        self.assertNotIn(note, self.popup('general-assembly'))
+        self.assertIn(note, self.popup('audit-committee'))
+
+    def test_team_is_moved_by_title(self):
         self.assertEqual(Member.objects.count(), Entry.objects.filter(kind='team').count())
-        self.assertEqual(list(OrganizationalMembership.objects.values_list('member__full_name', 'position', 'unit__name')), [
+        self.assertEqual(list(OrganizationalMembership.objects.filter(unit__slug='executive-committee').values_list('member__full_name', 'position', 'unit__name')), [
             ('Emmanuel Barutwanayo', 'Chairperson and Legal Representative', 'Executive Committee'),
             ('Egide Uwizera', 'Vice-Chairperson and Deputy Legal Representative', 'Executive Committee'),
             ('Jean Felix Hakizimana', 'General Secretary', 'Executive Committee'), ('Sarah Nikure', 'Treasurer', 'Executive Committee')])
         advisor = Member.objects.get(full_name='Joyeuse Niyonkuru')
-        self.assertEqual((advisor.professional_information, advisor.memberships.count(), advisor.active), ('Advisor', 0, False))
+        self.assertEqual((advisor.professional_information, advisor.active), ('', False))
+        others = set(OrganizationalMembership.objects.exclude(unit__slug='executive-committee').values_list('member__full_name', 'position', 'unit__name'))
+        expected = {
+            ('Jean de Dieu Bikorimana', 'Advisor', 'Board of Governance'), ('Joyeuse Niyonkuru', 'Advisor', 'Board of Governance'),
+            ('Sarah Byukusenge', 'Advisor', 'Board of Governance'), ('Yves Gashugi', 'Public Relations Officer', 'Research & Communication'),
+            ('Janvier Rukundo', 'IT Officer', 'Administrative Organ')}
+        self.assertEqual(others, expected)
+        # People who were moved before their unit was known get it once; later portal changes stay.
+        OrganizationalMembership.objects.filter(member=advisor).delete()
+        place_team(apps)
+        self.assertFalse(advisor.memberships.exists())
+        Member.objects.filter(pk=advisor.pk).update(professional_information='Advisor')
+        place_team(apps)
+        self.assertEqual(advisor.memberships.get().unit.slug, 'board-of-governance')
 
     def test_only_published_current_members_are_shown(self):
         day = timezone.localdate()

@@ -12,10 +12,9 @@
 					{% if unit.lines %}<ul class="org-lines-text">{% for line in unit.lines %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
 					{% if unit.parts %}<div class="org-parts">{% for part in unit.parts %}<button type="button" data-org="{{ part.slug }}" aria-haspopup="dialog">{{ part.name }}</button>{% endfor %}</div>{% endif %}
 				</div>
-				{% if unit.articles %}<p class="org-articles">{{ unit.articles }}</p>{% endif %}
 			</article>
 			{% endfor %}
-			<ul class="org-relationships" aria-label="Relationships">{% for link in relationships %}{% if not link.source.parent_id and not link.target.parent_id %}<li data-from="{{ link.source.slug }}" data-to="{{ link.target.slug }}" data-type="{{ link.relationship_type }}" data-label="{{ link.label }}{% if link.articles %} ({{ link.articles }}){% endif %}"{% if link.dashed %} data-dashed{% endif %}>{{ link.source.name }} – {{ link.label }}{% if link.articles %} ({{ link.articles }}){% endif %} – {{ link.target.name }}</li>{% endif %}{% endfor %}</ul>
+			<ul class="org-relationships" aria-label="Relationships">{% for link in relationships %}{% if not link.source.parent_id and not link.target.parent_id %}<li data-from="{{ link.source.slug }}" data-to="{{ link.target.slug }}" data-type="{{ link.relationship_type }}" data-label="{{ link.label }}"{% if link.dashed %} data-dashed{% endif %}>{{ link.source.name }} – {{ link.label }} – {{ link.target.name }}</li>{% endif %}{% endfor %}</ul>
 		</div>
 		<ul class="org-key" aria-label="Line types"><li><span></span> Election, delegation, reporting, supervision</li><li class="is-dashed"><span></span> Representation, part of</li></ul>
 		{% else %}<p class="text-center">The organizational chart will be published here.</p>{% endif %}
@@ -25,13 +24,12 @@
 	<div class="org-pop-head" style="--node:{{ unit.color }};--node-text:{{ unit.text_color }}">
 		{% if unit.group %}<button type="button" class="org-back" data-org="{{ unit.group.slug }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {{ unit.group.name }}</button>{% endif %}
 		<h2 class="modal-title" id="org-modal-title" tabindex="-1">{{ unit.name }}</h2>
-		{% if unit.articles %}<p>HPGT Statutes, {{ unit.articles }}</p>{% endif %}
 	</div>
 	<div class="org-pop-body">
 		{% if unit.lines %}<ul class="org-facts">{% for line in unit.lines %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
-		{% if unit.links %}<ul class="org-ties">{% for link in unit.links %}<li>{{ link.source.name }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> {{ link.target.name }}: <strong>{{ link.label }}</strong>{% if link.articles %} ({{ link.articles }}){% endif %}</li>{% endfor %}</ul>{% endif %}
+		{% if unit.links %}<ul class="org-ties">{% for link in unit.links %}<li>{{ link.source.name }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> {{ link.target.name }}: <strong>{{ link.label }}</strong></li>{% endfor %}</ul>{% endif %}
 		{% if unit.parts %}<div class="org-parts">{% for part in unit.parts %}<button type="button" data-org="{{ part.slug }}">{{ part.name }}</button>{% endfor %}</div>{% endif %}
-		{% if unit.people or not unit.parts %}<h3>Members</h3>
+		{% if unit.people or not unit.parts and unit.category != 'assembly' %}<h3>Members</h3>
 		{% if unit.people %}<ul class="org-people">{% for person in unit.people %}<li>
 			{% if person.member.photo %}<img src="{{ person.member.photo.url }}" alt="{{ person.member.full_name }}">{% else %}<span class="org-initials" aria-hidden="true">{{ person.member.initials }}</span>{% endif %}
 			<strong>{{ person.member.full_name }}</strong><span class="org-role">{{ person.position }}</span>{% if person.member.professional_information %}<small>{{ person.member.professional_information }}</small>{% endif %}

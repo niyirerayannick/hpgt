@@ -49,7 +49,7 @@ function draw(chart){
    const [x,y]=points.at(-1),[px,py]=points.at(-2),turn=Math.atan2(y-py,x-px)*180/Math.PI;
    shape('polygon',{points:'0,0 -10,-5 -10,5',transform:`translate(${x} ${y}) rotate(${turn}) scale(${small?.7:1})`},group);
   }
-  const text=document.createElement('span');text.className='org-label '+label[2];text.textContent=l.label.replace(/Art\. /g,'Art.\u00a0');text.setAttribute('aria-hidden','true');
+  const text=document.createElement('span');text.className='org-label '+label[2];text.textContent=l.label;text.setAttribute('aria-hidden','true');
   text.dataset.from=l.from;text.dataset.to=l.to;
   Object.assign(text.style,{left:label[0]+'px',top:label[1]+'px'});text.style.setProperty('--turn',i);if(label[3])text.style.maxWidth=label[3]+'px';
   chart.append(text);

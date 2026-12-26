@@ -49,6 +49,13 @@ RELATIONSHIPS = [
 CONFIRMED = dict(zip(['President and Legal Representative', 'Deputy Legal Representative', 'Secretary', 'Treasurer'],
                      EXECUTIVE_POSITIONS))
 
+# The unit that fits the other team titles; these people keep their own title as position.
+PLACES = {
+    'Advisor': 'board-of-governance',
+    'Public Relations Officer': 'research-communication-commission',
+    'IT Officer': 'administrative-organ',
+}
+
 
 def load_structure(apps):
     """Create what is missing. Running it again keeps every change made in the portal."""
@@ -73,18 +80,36 @@ def load_structure(apps):
 
 
 def move_team(apps):
-    """Copy the earlier team profiles. Only positions that the chart confirms get a unit."""
+    """Copy the earlier team profiles. Titles that the site does not know get no unit."""
     Entry, Member = apps.get_model('website', 'Entry'), apps.get_model('website', 'Member')
     Unit, Membership = apps.get_model('website', 'OrganizationalUnit'), apps.get_model('website', 'OrganizationalMembership')
     executive = Unit.objects.get(slug='executive-committee')
+    places = {title: Unit.objects.get(slug=slug) for title, slug in PLACES.items()}
     for person in Entry.objects.filter(kind='team').order_by('sort_order', 'title'):
-        position = CONFIRMED.get(person.summary.strip())
+        title = person.summary.strip()
+        position = CONFIRMED.get(title)
         member, new = Member.objects.get_or_create(full_name=person.title, defaults={
             'photo': person.image.name if person.image else '', 'biography': person.body, 'active': person.published,
-            'professional_information': '' if position else person.summary})
+            'professional_information': '' if position or title in places else person.summary})
         if new and position:
             Membership.objects.create(member=member, unit=executive, position=position,
                                       display_order=EXECUTIVE_POSITIONS.index(position))
+        elif new and title in places:
+            Membership.objects.create(member=member, unit=places[title], position=title, display_order=person.sort_order)
+
+
+def place_team(apps):
+    """Give the team members who have no unit yet the one that fits their title."""
+    Member, Unit = apps.get_model('website', 'Member'), apps.get_model('website', 'OrganizationalUnit')
+    Membership = apps.get_model('website', 'OrganizationalMembership')
+    for title, slug in PLACES.items():
+        unit = Unit.objects.filter(slug=slug).first()
+        if not unit:
+            continue
+        for member in Member.objects.filter(professional_information=title, memberships=None).order_by('pk'):
+            Membership.objects.create(member=member, unit=unit, position=title, display_order=member.pk)
+            member.professional_information = ''
+            member.save(update_fields=['professional_information'])
 
 
 def chart():
