@@ -1,0 +1,26 @@
+{% extends "site/base.html" %}{% block content %}<section class="gather-page">
+	<div class="container">
+		<div class="gather-hero">
+			<div class="gather-text">
+				<h2 data-aos="fade-up">{{ gathering.welcome|default:"Welcome to HPGT Gathering" }}</h2>
+				{% if gathering.message %}<div class="gather-message" data-aos="fade-up" data-aos-delay="120">{{ gathering.message|linebreaks }}</div>{% endif %}
+				<div data-aos="fade-up" data-aos-delay="240">
+					{% if gathering.is_open %}<a class="gather-join" href="{{ gathering.meeting_link }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-video" aria-hidden="true"></i> Join HPGT Gathering</a>
+					<p class="gather-note">Opens the online meeting in a new tab. All times are in Central Africa Time (CAT).</p>
+					{% else %}<p class="gather-closed" role="status"><i class="fa-solid fa-video-slash" aria-hidden="true"></i> <span>{{ gathering.closed_message|default:"The online room is closed at the moment." }}</span></p>{% endif %}
+				</div>
+			</div>
+			<div class="gather-logo" data-aos="zoom-in" data-aos-delay="150"><img src="/static/hpgt/img/logo.png" alt="HPGT logo"></div>
+		</div>
+		{% if activities %}<h2 class="gather-title" data-aos="fade-up">What We Do Together</h2>
+		<ul class="gather-list">
+			{% for activity in activities %}<li data-aos="fade-up" data-aos-delay="{% cycle '0' '100' '200' %}">
+				<i class="fa-solid fa-{{ activity.icon }}" aria-hidden="true"></i>
+				<div><h3>{{ activity.name }}</h3>
+				{% if activity.description %}<p>{{ activity.description }}</p>{% endif %}
+				{% if activity.schedule %}<p class="gather-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> {{ activity.schedule }}</p>{% endif %}</div>
+			</li>
+			{% endfor %}
+		</ul>{% endif %}
+	</div>
+</section>{% endblock %}

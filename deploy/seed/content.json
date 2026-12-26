@@ -5,6 +5,7 @@
  "fields": {
   "email": "info@hpgt.org",
   "phone": "+250 788 500 628",
+  "whatsapp": "+250 784 816 879",
   "address": "Nyamata, Bugesera, Rwanda",
   "office_hours": "to be confirmed",
   "facebook": "https://www.facebook.com/hpgt.org",
@@ -1906,70 +1907,6 @@
  "pk": 237,
  "fields": {
   "key": "devotionals_007",
-  "value": "Our Home"
- }
-},
-{
- "model": "website.copy",
- "pk": 238,
- "fields": {
-  "key": "sunday_services_000",
-  "value": "HPGT Sunday Services"
- }
-},
-{
- "model": "website.copy",
- "pk": 239,
- "fields": {
-  "key": "sunday_services_001",
-  "value": "HPGT Sunday Services"
- }
-},
-{
- "model": "website.copy",
- "pk": 240,
- "fields": {
-  "key": "sunday_services_002",
-  "value": "Service announcements will appear here."
- }
-},
-{
- "model": "website.copy",
- "pk": 241,
- "fields": {
-  "key": "sunday_services_003",
-  "value": "Email to be confirmed"
- }
-},
-{
- "model": "website.copy",
- "pk": 242,
- "fields": {
-  "key": "sunday_services_004",
-  "value": "Send a Email"
- }
-},
-{
- "model": "website.copy",
- "pk": 243,
- "fields": {
-  "key": "sunday_services_005",
-  "value": "Any Time Call Us"
- }
-},
-{
- "model": "website.copy",
- "pk": 244,
- "fields": {
-  "key": "sunday_services_006",
-  "value": "Nyamata, Bugesera, Rwanda"
- }
-},
-{
- "model": "website.copy",
- "pk": 245,
- "fields": {
-  "key": "sunday_services_007",
   "value": "Our Home"
  }
 },
@@ -4436,6 +4373,107 @@
   "key": "verse_story",
   "image": "",
   "description": ""
+ }
+},
+{
+ "model": "website.gathering",
+ "pk": 1,
+ "fields": {
+  "meeting_link": "https://meet.google.com/zms-hmbm-tgx",
+  "available": true,
+  "welcome": "Welcome to HPGT Gathering",
+  "message": "One online room where the HPGT family meets to pray, worship, learn and plan together. Wherever you are, you are welcome to join us.",
+  "closed_message": "The online room is closed at the moment. Please come back at the time of the next gathering."
+ }
+},
+{
+ "model": "website.gatheringactivity",
+ "pk": 1,
+ "fields": {
+  "gathering": 1,
+  "name": "Morning Devotions",
+  "description": "Start the day together with Scripture and reflection.",
+  "icon": "sun",
+  "days": "",
+  "starts_at": null,
+  "ends_at": null,
+  "display_order": 0,
+  "published": true
+ }
+},
+{
+ "model": "website.gatheringactivity",
+ "pk": 2,
+ "fields": {
+  "gathering": 1,
+  "name": "Prayers",
+  "description": "Pray together for one another, for patients and for our communities.",
+  "icon": "hands-praying",
+  "days": "",
+  "starts_at": null,
+  "ends_at": null,
+  "display_order": 1,
+  "published": true
+ }
+},
+{
+ "model": "website.gatheringactivity",
+ "pk": 3,
+ "fields": {
+  "gathering": 1,
+  "name": "Sunday Services",
+  "description": "Worship together and hear the Word of God.",
+  "icon": "church",
+  "days": "",
+  "starts_at": null,
+  "ends_at": null,
+  "display_order": 2,
+  "published": true
+ }
+},
+{
+ "model": "website.gatheringactivity",
+ "pk": 4,
+ "fields": {
+  "gathering": 1,
+  "name": "Leadership Meetings",
+  "description": "HPGT leaders meet to plan and guide the ministry.",
+  "icon": "users",
+  "days": "",
+  "starts_at": null,
+  "ends_at": null,
+  "display_order": 3,
+  "published": true
+ }
+},
+{
+ "model": "website.gatheringactivity",
+ "pk": 5,
+ "fields": {
+  "gathering": 1,
+  "name": "Training",
+  "description": "Learn and grow in healthcare, faith and service.",
+  "icon": "graduation-cap",
+  "days": "",
+  "starts_at": null,
+  "ends_at": null,
+  "display_order": 4,
+  "published": true
+ }
+},
+{
+ "model": "website.gatheringactivity",
+ "pk": 6,
+ "fields": {
+  "gathering": 1,
+  "name": "Fellowship",
+  "description": "Share, encourage one another and build friendships.",
+  "icon": "handshake",
+  "days": "",
+  "starts_at": null,
+  "ends_at": null,
+  "display_order": 5,
+  "published": true
  }
 },
 {

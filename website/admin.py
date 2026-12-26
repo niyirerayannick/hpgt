@@ -169,7 +169,6 @@ register(models.Gallery, 'gallery', base=GalleryAdmin, fields_shown=GalleryAdmin
 register(models.Partner, 'partner', fields_shown=['title', 'image', 'website'], labels={'title': 'Partner name', 'image': 'Logo', 'website': 'Website (opens when the logo is clicked)'})
 register(models.Family, 'family', fields_shown=PAGE, labels={'title': 'Family name'})
 register(models.Devotional, 'devotional')
-register(models.Service, 'service')
 
 
 @admin.register(DailyVerse)
@@ -355,9 +354,23 @@ class PageImageAdmin(FixedItems, admin.ModelAdmin):
 
 @admin.register(SiteSetting)
 class SiteSettingAdmin(FixedItems, admin.ModelAdmin):
-    fieldsets = [(None, {'fields': ['email', 'phone', 'address', 'office_hours']}),
+    fieldsets = [(None, {'fields': ['email', 'phone', 'whatsapp', 'address', 'office_hours']}),
                  ('Social links', {'description': 'Leave a link empty to hide its icon.',
                                    'fields': ['facebook', 'twitter', 'instagram', 'youtube']})]
+
+
+class GatheringActivityInline(admin.TabularInline):
+    model = models.GatheringActivity
+    extra = 0
+    fields = ['name', 'description', 'icon', 'days', 'starts_at', 'ends_at', 'display_order', 'published']
+
+
+@admin.register(models.Gathering)
+class GatheringAdmin(FixedItems, admin.ModelAdmin):
+    list_display = ['__str__', 'meeting_link', 'available']
+    fields = ['meeting_link', 'available', 'welcome', 'message', 'closed_message']
+    inlines = [GatheringActivityInline]
+    save_on_top = True
 
 
 @admin.register(Inquiry)

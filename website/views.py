@@ -9,10 +9,10 @@ from django.shortcuts import render,get_object_or_404,redirect
 from django.utils import timezone
 from . import daily,organization
 from django.contrib import messages
-from .models import Entry,Copy,SiteSetting,HeroSlide,PageImage
+from .models import Entry,Copy,Gathering,SiteSetting,HeroSlide,PageImage
 from .forms import InquiryForm
-PAGES={'home':'Home','about':'About HPGT','organizational-chart':'Organizational Chart','programs':'Programs','projects':'Projects','blogs':'News & Media','publications':'Publications','events':'Events','contact':'Contact Us','terms':'Terms & Conditions','privacy':'Privacy Policy','gallery':'Gallery','faith':'Statement of Faith','ethics':'Ethics & Code of Conduct','families':'Our Families','devotionals':'Daily Bible Verse','sunday-services':'Sunday Services','donate':'Donate','volunteer':'Volunteer'}
-GROUPS={'programs':'program','projects':'project','news':'news','events':'event','publications':'publication','partners':'partner','mentions':'mention','announcements':'announcement','releases':'release','families':'family','gallery':'gallery','devotionals':'devotional','services':'service'}
+PAGES={'home':'Home','about':'About HPGT','organizational-chart':'Organizational Chart','programs':'Programs','projects':'Projects','blogs':'News & Media','publications':'Publications','events':'Events','contact':'Contact Us','terms':'Terms & Conditions','privacy':'Privacy Policy','gallery':'Gallery','faith':'Statement of Faith','ethics':'Ethics & Code of Conduct','families':'Our Families','devotionals':'Daily Bible Verse','gathering':'HPGT Gathering','donate':'Donate','volunteer':'Volunteer'}
+GROUPS={'programs':'program','projects':'project','news':'news','events':'event','publications':'publication','partners':'partner','mentions':'mention','announcements':'announcement','releases':'release','families':'family','gallery':'gallery','devotionals':'devotional'}
 # Pages that list two kinds of entry together.
 MERGED={'blogs':['news','mention'],'publications':['publication','release']}
 def ctx(title):
@@ -61,6 +61,9 @@ def page(request,name='home'):
         context['stories']=[*context['news'][:3],*context['events'][:3]][:3]
     if name=='devotionals':context.update(verse_context(request,timezone.localdate()))
     if name=='organizational-chart':context.update(organization.chart())
+    if name=='gathering':
+        gathering=Gathering.objects.first()
+        context.update(gathering=gathering,activities=gathering.activities.filter(published=True) if gathering else [])
     if name in MERGED:
         context[name if name=='publications' else 'news']=Entry.objects.filter(kind__in=MERGED[name],published=True)
     if name=='events':
@@ -72,7 +75,7 @@ def page(request,name='home'):
             form.save();return redirect('/contact/?sent=1')
         context.update(form=form,message_sent=request.GET.get('sent')=='1')
     return render(request,'site/'+name+'.html',context)
-PARENTS={'program':'programs','project':'projects','news':'blogs','team':'organizational-chart','event':'events','publication':'publications','partner':'about','mention':'blogs','announcement':'events','release':'publications','family':'families','gallery':'gallery','devotional':'devotionals','service':'sunday-services'}
+PARENTS={'program':'programs','project':'projects','news':'blogs','team':'organizational-chart','event':'events','publication':'publications','partner':'about','mention':'blogs','announcement':'events','release':'publications','family':'families','gallery':'gallery','devotional':'devotionals','service':'gathering'}
 def entry(request,kind,slug):
     # Team profiles moved to the organizational chart.
     if kind=='team':return redirect('organizational-chart',permanent=True)

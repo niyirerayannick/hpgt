@@ -12,6 +12,7 @@ def validate_pdf(file):
 class SiteSetting(models.Model):
     email=models.EmailField(blank=True,help_text='Verify before publication.')
     phone=models.CharField(max_length=40,blank=True,help_text='Verify before publication.')
+    whatsapp=models.CharField('WhatsApp number',max_length=40,blank=True,default='+250 784 816 879')
     address=models.CharField(max_length=200,default='Nyamata, Bugesera, Rwanda')
     office_hours=models.CharField(max_length=200,blank=True,default='to be confirmed')
     facebook=models.URLField(blank=True,default='https://www.facebook.com/hpgt.org')
@@ -20,6 +21,12 @@ class SiteSetting(models.Model):
     youtube=models.URLField('YouTube',blank=True,default='https://www.youtube.com/@healthprofessionalsinglobal')
     class Meta:verbose_name=verbose_name_plural='Contact details & social links'
     def __str__(self):return 'HPGT contact information'
+    @property
+    def whatsapp_link(self):
+        digits=''.join(c for c in self.whatsapp if c in '0123456789').removeprefix('00')
+        # wa.me needs the country code instead of the leading zero.
+        if digits.startswith('0'):digits='250'+digits[1:]
+        return f'https://wa.me/{digits}' if digits else ''
 
 class Copy(models.Model):
     key=models.CharField(max_length=100,unique=True)
@@ -146,8 +153,43 @@ class Family(Entry):
     class Meta:proxy=True;verbose_name='family';verbose_name_plural='families'
 class Devotional(Entry):
     class Meta:proxy=True;verbose_name='devotional';verbose_name_plural='devotionals'
-class Service(Entry):
-    class Meta:proxy=True;verbose_name='Sunday service';verbose_name_plural='Sunday services'
+
+# --- HPGT Gathering ----------------------------------------------------------
+class Gathering(models.Model):
+    meeting_link=models.URLField('meeting link',blank=True,validators=[RegexValidator(r'^https://','Use a link that starts with https://')],
+        help_text='The online room, for example Google Meet. Visitors always use hpgt.org/gathering/, also after this link changes.')
+    available=models.BooleanField('visitors can join',default=True,help_text='Untick to hide the join button and show the closed message.')
+    welcome=models.CharField('welcome title',max_length=120)
+    message=models.TextField('welcome message',blank=True)
+    closed_message=models.CharField('closed message',max_length=250,blank=True)
+    class Meta:verbose_name=verbose_name_plural='HPGT Gathering'
+    def __str__(self):return 'HPGT Gathering page'
+    @property
+    def is_open(self):return self.available and bool(self.meeting_link)
+
+class GatheringActivity(models.Model):
+    ICONS=[('sun','Sun'),('hands-praying','Praying hands'),('church','Church'),('book-bible','Bible'),('users','People'),
+        ('graduation-cap','Graduation cap'),('handshake','Handshake'),('heart','Heart'),('comments','Conversation'),('video','Video camera')]
+    gathering=models.ForeignKey(Gathering,on_delete=models.CASCADE,related_name='activities')
+    name=models.CharField(max_length=100)
+    description=models.CharField(max_length=250,blank=True)
+    icon=models.CharField(max_length=20,choices=ICONS,default='video')
+    days=models.CharField(max_length=100,blank=True,help_text='For example: Every Sunday')
+    starts_at=models.TimeField('start (CAT)',null=True,blank=True)
+    ends_at=models.TimeField('end (CAT)',null=True,blank=True)
+    display_order=models.PositiveIntegerField('order',default=0)
+    published=models.BooleanField('show on website',default=True)
+    class Meta:
+        ordering=['display_order','pk']
+        verbose_name='activity'
+        verbose_name_plural='activities and schedule'
+    def __str__(self):return self.name
+    def clean(self):
+        if self.ends_at and not self.starts_at:raise ValidationError({'starts_at':'Add the start time too.'})
+    @property
+    def schedule(self):
+        hours=' – '.join(f'{t:%H:%M}' for t in (self.starts_at,self.ends_at) if t)
+        return ', '.join(part for part in (self.days,hours and hours+' CAT') if part)
 
 # --- Organizational chart ----------------------------------------------------
 class OrganizationalUnit(models.Model):

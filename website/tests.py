@@ -16,10 +16,11 @@ from django.core.management import call_command
 from django.conf import settings
 from django.utils import timezone
 from . import daily
-from .models import DailyVerse, Entry, Inquiry, Copy, Member, OrganizationalMembership, OrganizationalRelationship, OrganizationalUnit, SiteSetting
+from .models import DailyVerse, Entry, Gathering, Inquiry, Copy, Member, OrganizationalMembership, OrganizationalRelationship, OrganizationalUnit, SiteSetting
 from .views import PAGES
 from lxml import html
 from website.organization import place_team
+from website.gathering import load_gathering
 class SiteTests(TestCase):
     @classmethod
     def setUpTestData(cls):call_command('seed_hpgt',verbosity=0)
@@ -66,11 +67,11 @@ class SiteTests(TestCase):
         self.assertContains(self.client.get('/events/'),event.title)
         self.assertNotContains(self.client.get('/events/?tab=announcements'),event.title)
     def test_old_urls_redirect(self):
-        for old,new in {'/team/':'/organizational-chart/','/team.html':'/organizational-chart/','/content/family/moria/':'/content/family/moriah/','/mention/':'/blogs/','/public-release/':'/publications/','/annoucement/':'/events/?tab=announcements','/announcements/':'/events/?tab=announcements'}.items():
+        for old,new in {'/sunday-services/':'/gathering/','/team/':'/organizational-chart/','/team.html':'/organizational-chart/','/content/family/moria/':'/content/family/moriah/','/mention/':'/blogs/','/public-release/':'/publications/','/annoucement/':'/events/?tab=announcements','/announcements/':'/events/?tab=announcements'}.items():
             with self.subTest(old=old):self.assertRedirects(self.client.get(old),new,status_code=301,fetch_redirect_response=False)
     def test_news_menu(self):
         doc=html.fromstring(self.client.get('/').content)
-        expected=[('News & Media','/blogs/'),('Publications','/publications/'),('Events','/events/'),('Gallery','/gallery/'),('Daily Bible Verse','/devotionals/'),('Sunday Services','/sunday-services/')]
+        expected=[('News & Media','/blogs/'),('Publications','/publications/'),('Events','/events/'),('Gallery','/gallery/'),('Daily Bible Verse','/devotionals/')]
         for menu in ('main-menu-3','off-canvas-menu'):
             links=doc.xpath(f'(//*[contains(concat(" ",@class," ")," {menu} ")]//ul[@class="sub-menu"])[2]//a')
             self.assertEqual([(a.text_content().strip(),a.get('href')) for a in links],expected)
@@ -85,6 +86,14 @@ class SiteTests(TestCase):
     def test_invalid_contact(self):
         self.assertEqual(self.client.post('/contact/',{'name':'Incomplete'}).status_code,200)
         self.assertEqual(Inquiry.objects.count(),0)
+    def test_contact_form_keeps_what_was_typed(self):
+        page=self.client.post('/contact/',{'name':'Typed Name','email':'wrong','category':'Media','subject':'Typed subject','message':'Typed <b>message</b>'})
+        doc=html.fromstring(page.content);self.assertEqual(Inquiry.objects.count(),0)
+        self.assertEqual([doc.xpath(f'//form//input[@name="{n}"]/@value')[0] for n in ('name','email','phone','subject')],['Typed Name','wrong','','Typed subject'])
+        self.assertEqual(doc.xpath('//select[@name="category"]/option[@selected]/@value'),['Media'])
+        self.assertEqual(doc.xpath('//textarea[@name="message"]')[0].text_content(),'Typed <b>message</b>')
+        self.assertContains(self.client.get('/contact/?sent=1'),'Your message has been received')
+        self.assertNotContains(page,'map-section')
     def test_csrf(self):
         self.assertEqual(Client(enforce_csrf_checks=True).post('/contact/',{}).status_code,403)
     def test_banner_on_every_page_except_home(self):
@@ -141,7 +150,7 @@ class PortalTests(TestCase):
                 item=admin.site._registry[model].get_queryset(None).first()
                 if item:self.assertEqual(self.client.get(f'{base}{item.pk}/change/').status_code,200)
     def test_create_update_and_delete(self):
-        pages={'program':'/programs/','project':'/projects/','news':'/blogs/','mention':'/blogs/','event':'/events/','announcement':'/events/?tab=announcements','publication':'/publications/','release':'/publications/','gallery':'/gallery/','partner':'/about/','family':'/families/','devotional':'/devotionals/','service':'/sunday-services/'}
+        pages={'program':'/programs/','project':'/projects/','news':'/blogs/','mention':'/blogs/','event':'/events/','announcement':'/events/?tab=announcements','publication':'/publications/','release':'/publications/','gallery':'/gallery/','partner':'/about/','family':'/families/','devotional':'/devotionals/'}
         for section,page in pages.items():
             with self.subTest(section=section):
                 name=f'Made in portal {section}'
@@ -286,6 +295,87 @@ class PartnerTests(TestCase):
             self.assertNotContains(response, 'partner-marquee')
             self.assertContains(response, 'href="https://partner.example/" target="_blank"', count=1)
             self.assertContains(response, 'class="partner-link"', count=1)
+
+
+class GatheringTests(TestCase):
+    LINK = 'https://meet.google.com/zms-hmbm-tgx'
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command('seed_hpgt', verbosity=0)
+        cls.gathering = Gathering.objects.get()
+
+    def save_in_portal(self, **changes):
+        self.client.force_login(User.objects.get_or_create(username='boss', is_staff=True, is_superuser=True)[0])
+        activities = list(self.gathering.activities.all())
+        data = {'meeting_link': self.LINK, 'available': 'on', 'welcome': 'Welcome', 'message': '', 'closed_message': 'Closed now',
+                'activities-TOTAL_FORMS': len(activities), 'activities-INITIAL_FORMS': len(activities)}
+        for n, activity in enumerate(activities):
+            data |= {f'activities-{n}-{k}': v for k, v in {'id': activity.pk, 'gathering': self.gathering.pk, 'name': activity.name,
+                     'icon': activity.icon, 'display_order': n, 'published': 'on'}.items()}
+        data |= changes
+        return self.client.post(f'/admin/website/gathering/{self.gathering.pk}/change/', {k: v for k, v in data.items() if v is not None})
+
+    def join_links(self):
+        return html.fromstring(self.client.get('/gathering/').content).xpath('//a[contains(@class,"gather-join")]')
+
+    def test_button_opens_the_meeting_in_a_new_tab(self):
+        [button] = self.join_links()
+        self.assertEqual((button.get('href'), button.get('target'), button.text_content().strip()), (self.LINK, '_blank', 'Join HPGT Gathering'))
+        self.assertIn('noopener', button.get('rel'))
+        self.assertTrue(button.xpath('./i[contains(@class,"fa-video")]'))
+
+    def test_link_in_the_menus_and_footer(self):
+        doc = html.fromstring(self.client.get('/about/').content)
+        for place in ('header-section-2', 'off-canvas-menu', 'footer-section'):
+            self.assertEqual(len(doc.xpath(f'//*[contains(concat(" ",@class," ")," {place} ")]//a[@href="/gathering/"]')), 1, place)
+        for menu in ('main-menu-3', 'off-canvas-menu'):
+            names = [' '.join(a.text_content().split()) for a in doc.xpath(f'//*[contains(concat(" ",@class," ")," {menu} ")]/ul/li/a')]
+            self.assertEqual(names[4:7], ['News & Updates', 'HPGT Gathering', 'Contact Us'], menu)
+        self.assertNotContains(self.client.get('/about/'), 'meet.google.com')
+
+    def test_portal_changes_the_link_and_schedule(self):
+        new = 'https://meet.google.com/new-room-abc'
+        self.assertEqual(self.save_in_portal(**{'meeting_link': new, 'activities-0-days': 'Every weekday', 'activities-0-starts_at': '05:30',
+                                                'activities-0-ends_at': '06:00', 'activities-1-published': None}).status_code, 302)
+        self.assertEqual(self.join_links()[0].get('href'), new)
+        page = self.client.get('/gathering/')
+        self.assertContains(page, 'Every weekday, 05:30 – 06:00 CAT')
+        self.assertNotContains(page, '<h3>Prayers</h3>')
+
+    def test_closed_room(self):
+        self.assertEqual(self.save_in_portal(available=None).status_code, 302)
+        page = self.client.get('/gathering/')
+        self.assertContains(page, 'Closed now')
+        self.assertNotContains(page, 'meet.google.com')
+
+    def test_unsafe_links_are_refused(self):
+        for link in ('javascript:alert(1)', 'http://meet.google.com/zms-hmbm-tgx', 'meet'):
+            self.assertEqual(self.save_in_portal(meeting_link=link).status_code, 200, link)
+        self.assertEqual(self.join_links()[0].get('href'), self.LINK)
+
+    def test_portal_permissions(self):
+        self.client.force_login(User.objects.create_user('helper', is_staff=True))
+        self.assertEqual(self.client.get('/admin/website/gathering/').status_code, 403)
+
+    def test_page_without_content(self):
+        load_gathering(apps)
+        self.assertEqual(Gathering.objects.count(), 1)
+        Gathering.objects.all().delete()
+        self.assertEqual(self.client.get('/gathering/').status_code, 200)
+
+
+class WhatsAppTests(TestCase):
+    def test_contact_page_opens_whatsapp(self):
+        details = SiteSetting.objects.create()
+        self.assertContains(self.client.get('/contact/'), 'href="https://wa.me/250784816879"')
+        for number, link in {'0784816879': 'https://wa.me/250784816879', '00250 784 816 879': 'https://wa.me/250784816879', '': ''}.items():
+            details.whatsapp = number
+            self.assertEqual(details.whatsapp_link, link)
+        details.save()
+        self.assertNotContains(self.client.get('/contact/'), 'wa.me/')
+        self.client.force_login(User.objects.create_superuser('whatsapp-admin'))
+        self.assertContains(self.client.get(f'/admin/website/sitesetting/{details.pk}/change/'), 'name="whatsapp"')
 
 
 class OrganizationTests(TestCase):

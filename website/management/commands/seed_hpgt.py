@@ -1,8 +1,10 @@
 import json,re
+from django.apps import apps
 from django.core.management.base import BaseCommand
 from django.conf import settings
 from django.core.management import call_command
 from django.utils.text import slugify
+from website.gathering import load_gathering
 from website.models import Copy,SiteSetting,HeroSlide,Entry,PageImage
 class Command(BaseCommand):
     help='Initialize editable copy and publicly described HPGT programs; does not overwrite admin changes.'
@@ -19,4 +21,5 @@ class Command(BaseCommand):
         for i,(title,summary) in enumerate(team):
             Entry.objects.get_or_create(kind='team',slug=slugify(title),defaults={'title':title,'summary':summary,'sort_order':i,'published':False})
         call_command('seed_organization',stdout=self.stdout)
+        load_gathering(apps)
         self.stdout.write(self.style.SUCCESS('Seeded HPGT content. Leadership profiles remain draft for confirmation.'))
