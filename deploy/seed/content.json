@@ -1,0 +1,3092 @@
+[
+{
+ "model": "website.sitesetting",
+ "pk": 1,
+ "fields": {
+  "email": "info@hpgt.org",
+  "phone": "+250 788 500 628",
+  "address": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 1,
+ "fields": {
+  "key": "home_000",
+  "value": "Transforming Healthcare Through Faith and Compassion"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 2,
+ "fields": {
+  "key": "home_001",
+  "value": "Empowering Healthcare Professionals"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 3,
+ "fields": {
+  "key": "home_002",
+  "value": "Community Outreach and Patient Care"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 4,
+ "fields": {
+  "key": "home_003",
+  "value": "Standing Against Domestic and Gender-Based Violence"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 5,
+ "fields": {
+  "key": "home_004",
+  "value": "Who we are!"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 6,
+ "fields": {
+  "key": "home_005",
+  "value": "What We Do"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 7,
+ "fields": {
+  "key": "home_006",
+  "value": "Holistic Healthcare"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 8,
+ "fields": {
+  "key": "home_007",
+  "value": "We support health and well-being through compassionate care of the body, mind and spirit."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 9,
+ "fields": {
+  "key": "home_008",
+  "value": "Training & Capacity Building"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 10,
+ "fields": {
+  "key": "home_009",
+  "value": "We equip healthcare professionals with knowledge and practical skills to deliver holistic care."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 11,
+ "fields": {
+  "key": "home_010",
+  "value": "Community Outreach"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 12,
+ "fields": {
+  "key": "home_011",
+  "value": "We engage communities through screening, patient support and advocacy for vulnerable people."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 13,
+ "fields": {
+  "key": "home_012",
+  "value": "About Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 14,
+ "fields": {
+  "key": "home_013",
+  "value": "OUR IMPACT"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 15,
+ "fields": {
+  "key": "home_014",
+  "value": "Serving communities with faith, compassion and professional care."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 16,
+ "fields": {
+  "key": "home_015",
+  "value": "Founded"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 17,
+ "fields": {
+  "key": "home_016",
+  "value": "Founding Members"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 18,
+ "fields": {
+  "key": "home_017",
+  "value": "People Screened in Cyeru, 2024"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 19,
+ "fields": {
+  "key": "home_018",
+  "value": "HPGT Families"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 20,
+ "fields": {
+  "key": "home_019",
+  "value": "Know About HPGT"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 21,
+ "fields": {
+  "key": "home_020",
+  "value": "Healing the Body, Mind and Spirit"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 22,
+ "fields": {
+  "key": "home_021",
+  "value": "HPGT began in 2018 through the initiative of six Christian midwifery students at the University of Rwanda, Huye campus."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 23,
+ "fields": {
+  "key": "home_022",
+  "value": "We unite healthcare professionals and students to serve communities through compassionate healthcare, outreach and training."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 24,
+ "fields": {
+  "key": "home_023",
+  "value": "Our Core Values"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 25,
+ "fields": {
+  "key": "home_024",
+  "value": "Compassion"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 26,
+ "fields": {
+  "key": "home_025",
+  "value": "Integrity"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 27,
+ "fields": {
+  "key": "home_026",
+  "value": "Holistic Care"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 28,
+ "fields": {
+  "key": "home_027",
+  "value": "Service"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 29,
+ "fields": {
+  "key": "home_028",
+  "value": "Faith"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 30,
+ "fields": {
+  "key": "home_029",
+  "value": "Professionalism"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 31,
+ "fields": {
+  "key": "home_030",
+  "value": "To provide comprehensive healthcare that addresses the physical, emotional, and spiritual needs of individuals, guided by Christian principles. We are committed to training, outreach, and service that transforms healthcare delivery and empowers communities to thrive in health and hope."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 32,
+ "fields": {
+  "key": "home_031",
+  "value": "We aspire to be a driving force in global health transformation, ensuring that healthcare is guided by empathy, faith, and a commitment to holistic healing. Our vision is a world where every individual receives compassionate and comprehensive healthcare that nurtures both the body and the spirit."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 33,
+ "fields": {
+  "key": "home_032",
+  "value": "Our Programs"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 34,
+ "fields": {
+  "key": "home_033",
+  "value": "Healthcare with Purpose"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 35,
+ "fields": {
+  "key": "home_034",
+  "value": "On Going"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 36,
+ "fields": {
+  "key": "home_035",
+  "value": "Our Approach"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 37,
+ "fields": {
+  "key": "home_036",
+  "value": "We believe holistic care means caring for the whole person."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 38,
+ "fields": {
+  "key": "home_037",
+  "value": "Our Christian faith inspires a commitment to dignity, empathy and meaningful service."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 39,
+ "fields": {
+  "key": "home_038",
+  "value": "Through healthcare professionals, volunteers and communities, we strive to bring practical support where needed."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 40,
+ "fields": {
+  "key": "home_039",
+  "value": "Research and Education"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 41,
+ "fields": {
+  "key": "home_040",
+  "value": "We promote research and training to help identify health needs and improve professional practice."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 42,
+ "fields": {
+  "key": "home_041",
+  "value": "Community Engagement and Participation"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 43,
+ "fields": {
+  "key": "home_042",
+  "value": "We engage communities through screening, education and support for underserved people."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 44,
+ "fields": {
+  "key": "home_043",
+  "value": "We Innovate"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 45,
+ "fields": {
+  "key": "home_044",
+  "value": "We seek practical ways to improve holistic healthcare and strengthen professional skills."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 46,
+ "fields": {
+  "key": "home_045",
+  "value": "We Collaborate"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 47,
+ "fields": {
+  "key": "home_046",
+  "value": "We welcome collaboration with healthcare institutions, ministries and community partners."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 48,
+ "fields": {
+  "key": "home_047",
+  "value": "Our Project"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 49,
+ "fields": {
+  "key": "home_048",
+  "value": "Explore Our Community Projects"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 50,
+ "fields": {
+  "key": "home_049",
+  "value": "Stories"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 51,
+ "fields": {
+  "key": "home_050",
+  "value": "Stories of Faith and Service"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 52,
+ "fields": {
+  "key": "home_051",
+  "value": "Our Partners"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 53,
+ "fields": {
+  "key": "home_052",
+  "value": "Understanding Our Impact"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 54,
+ "fields": {
+  "key": "home_053",
+  "value": "Learn more about HPGT, our work, volunteering and partnership opportunities."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 55,
+ "fields": {
+  "key": "home_054",
+  "value": "News & Blog"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 56,
+ "fields": {
+  "key": "home_055",
+  "value": "Check Latest Blog Post"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 57,
+ "fields": {
+  "key": "home_056",
+  "value": "Explore stories, news and updates from Healthcare Professionals in Global Transformation."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 58,
+ "fields": {
+  "key": "home_057",
+  "value": "Email to be confirmed"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 59,
+ "fields": {
+  "key": "home_058",
+  "value": "Send a Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 60,
+ "fields": {
+  "key": "home_059",
+  "value": "Any Time Call Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 61,
+ "fields": {
+  "key": "home_060",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 62,
+ "fields": {
+  "key": "home_061",
+  "value": "Our Home"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 63,
+ "fields": {
+  "key": "about_000",
+  "value": "Serving since"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 64,
+ "fields": {
+  "key": "about_001",
+  "value": "Who We Are"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 65,
+ "fields": {
+  "key": "about_002",
+  "value": "Healthcare Professionals in Global Transformation"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 66,
+ "fields": {
+  "key": "about_003",
+  "value": "Healthcare Professionals in Global Transformation (HPGT) is an international Christian ministry headquartered in Rwanda, made up of healthcare workers, staff and students in health-related fields. It was started in 2018 by six Christian midwifery students at the University of Rwanda, Huye campus."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 67,
+ "fields": {
+  "key": "about_004",
+  "value": "We are committed to providing holistic care that addresses physical, emotional and spiritual well-being. Through training, outreach, patient care and advocacy, we strive to uplift vulnerable communities and ensure access to quality healthcare rooted in Christian values."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 68,
+ "fields": {
+  "key": "about_005",
+  "value": "Founded"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 69,
+ "fields": {
+  "key": "about_006",
+  "value": "Founding Members"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 70,
+ "fields": {
+  "key": "about_007",
+  "value": "People Screened in Cyeru, 2024"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 71,
+ "fields": {
+  "key": "about_008",
+  "value": "HPGT Families"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 72,
+ "fields": {
+  "key": "about_009",
+  "value": "What Drives Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 73,
+ "fields": {
+  "key": "about_010",
+  "value": "Together for Better Health"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 74,
+ "fields": {
+  "key": "about_011",
+  "value": "Become a Volunteer"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 75,
+ "fields": {
+  "key": "about_012",
+  "value": "Mission"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 76,
+ "fields": {
+  "key": "about_013",
+  "value": "To provide comprehensive healthcare that addresses the physical, emotional, and spiritual needs of individuals, guided by Christian principles. We are committed to training, outreach, and service that transforms healthcare delivery and empowers communities to thrive in health and hope."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 77,
+ "fields": {
+  "key": "about_014",
+  "value": "Vision"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 78,
+ "fields": {
+  "key": "about_015",
+  "value": "We aspire to be a driving force in global health transformation, ensuring that healthcare is guided by empathy, faith, and a commitment to holistic healing. Our vision is a world where every individual receives compassionate and comprehensive healthcare that nurtures both the body and the spirit."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 79,
+ "fields": {
+  "key": "about_016",
+  "value": "Our core values are Compassion, delivering care with empathy and kindness; Integrity, maintaining honesty and professionalism; Holistic Care, addressing physical, emotional, and spiritual well-being; and Service, prioritizing the needs of individuals and communities with selflessness."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 80,
+ "fields": {
+  "key": "about_017",
+  "value": "Our motto: \"Your holistic care; our engine to move forward.\""
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 81,
+ "fields": {
+  "key": "about_018",
+  "value": "Testimonials"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 82,
+ "fields": {
+  "key": "about_019",
+  "value": "Stories and testimonials will be published after approval."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 83,
+ "fields": {
+  "key": "about_020",
+  "value": "Objectives"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 84,
+ "fields": {
+  "key": "about_021",
+  "value": "Promote holistic healthcare and professional development."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 85,
+ "fields": {
+  "key": "about_022",
+  "value": "Support health education and community screening."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 86,
+ "fields": {
+  "key": "about_023",
+  "value": "Provide compassionate support to vulnerable patients."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 87,
+ "fields": {
+  "key": "about_024",
+  "value": "Strengthen collaboration among healthcare professionals and communities."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 88,
+ "fields": {
+  "key": "about_025",
+  "value": "Our Partners"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 89,
+ "fields": {
+  "key": "about_026",
+  "value": "Email to be confirmed"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 90,
+ "fields": {
+  "key": "about_027",
+  "value": "Send a Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 91,
+ "fields": {
+  "key": "about_028",
+  "value": "Any Time Call Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 92,
+ "fields": {
+  "key": "about_029",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 93,
+ "fields": {
+  "key": "about_030",
+  "value": "Our Home"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 94,
+ "fields": {
+  "key": "programs_000",
+  "value": "HPGT Programs"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 95,
+ "fields": {
+  "key": "programs_001",
+  "value": "What We Do"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 96,
+ "fields": {
+  "key": "programs_002",
+  "value": "Our Healthcare Programs"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 97,
+ "fields": {
+  "key": "programs_003",
+  "value": "Work Process"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 98,
+ "fields": {
+  "key": "programs_004",
+  "value": "How To Work With Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 99,
+ "fields": {
+  "key": "programs_005",
+  "value": "Think Identifying"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 100,
+ "fields": {
+  "key": "programs_006",
+  "value": "Understand community needs and opportunities."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 101,
+ "fields": {
+  "key": "programs_007",
+  "value": "Work Planning"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 102,
+ "fields": {
+  "key": "programs_008",
+  "value": "Plan with healthcare professionals and partners."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 103,
+ "fields": {
+  "key": "programs_009",
+  "value": "Community Service"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 104,
+ "fields": {
+  "key": "programs_010",
+  "value": "Deliver compassionate service and evaluate progress."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 105,
+ "fields": {
+  "key": "programs_011",
+  "value": "Email to be confirmed"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 106,
+ "fields": {
+  "key": "programs_012",
+  "value": "Send a Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 107,
+ "fields": {
+  "key": "programs_013",
+  "value": "Any Time Call Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 108,
+ "fields": {
+  "key": "programs_014",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 109,
+ "fields": {
+  "key": "programs_015",
+  "value": "Our Home"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 110,
+ "fields": {
+  "key": "projects_000",
+  "value": "HPGT Projects"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 111,
+ "fields": {
+  "key": "projects_001",
+  "value": "Our Projects"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 112,
+ "fields": {
+  "key": "projects_002",
+  "value": "Our Community Projects"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 113,
+ "fields": {
+  "key": "projects_003",
+  "value": "Email to be confirmed"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 114,
+ "fields": {
+  "key": "projects_004",
+  "value": "Send a Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 115,
+ "fields": {
+  "key": "projects_005",
+  "value": "Any Time Call Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 116,
+ "fields": {
+  "key": "projects_006",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 117,
+ "fields": {
+  "key": "projects_007",
+  "value": "Our Home"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 118,
+ "fields": {
+  "key": "blogs_000",
+  "value": "HPGT News & Updates"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 119,
+ "fields": {
+  "key": "blogs_001",
+  "value": "HPGT"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 120,
+ "fields": {
+  "key": "blogs_002",
+  "value": "Community Outreach"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 121,
+ "fields": {
+  "key": "blogs_003",
+  "value": "Email to be confirmed"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 122,
+ "fields": {
+  "key": "blogs_004",
+  "value": "Send a Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 123,
+ "fields": {
+  "key": "blogs_005",
+  "value": "Any Time Call Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 124,
+ "fields": {
+  "key": "blogs_006",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 125,
+ "fields": {
+  "key": "blogs_007",
+  "value": "Our Home"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 126,
+ "fields": {
+  "key": "team_000",
+  "value": "Our Team"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 127,
+ "fields": {
+  "key": "team_001",
+  "value": "Work with HPGT"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 128,
+ "fields": {
+  "key": "team_002",
+  "value": "Join healthcare professionals and volunteers in serving communities with compassion."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 129,
+ "fields": {
+  "key": "team_003",
+  "value": "Email to be confirmed"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 130,
+ "fields": {
+  "key": "team_004",
+  "value": "Send a Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 131,
+ "fields": {
+  "key": "team_005",
+  "value": "Any Time Call Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 132,
+ "fields": {
+  "key": "team_006",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 133,
+ "fields": {
+  "key": "team_007",
+  "value": "Our Home"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 134,
+ "fields": {
+  "key": "events_000",
+  "value": "HPGT Events"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 135,
+ "fields": {
+  "key": "events_001",
+  "value": "HPGT Events"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 136,
+ "fields": {
+  "key": "events_002",
+  "value": "Events and Gatherings"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 137,
+ "fields": {
+  "key": "events_003",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 138,
+ "fields": {
+  "key": "events_004",
+  "value": "Email to be confirmed"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 139,
+ "fields": {
+  "key": "events_005",
+  "value": "Send a Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 140,
+ "fields": {
+  "key": "events_006",
+  "value": "Any Time Call Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 141,
+ "fields": {
+  "key": "events_007",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 142,
+ "fields": {
+  "key": "events_008",
+  "value": "Our Home"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 143,
+ "fields": {
+  "key": "publications_000",
+  "value": "Publications"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 144,
+ "fields": {
+  "key": "publications_001",
+  "value": "Our Resources"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 145,
+ "fields": {
+  "key": "publications_002",
+  "value": "Latest Publications & Reports"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 146,
+ "fields": {
+  "key": "publications_003",
+  "value": "Email to be confirmed"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 147,
+ "fields": {
+  "key": "publications_004",
+  "value": "Send a Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 148,
+ "fields": {
+  "key": "publications_005",
+  "value": "Any Time Call Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 149,
+ "fields": {
+  "key": "publications_006",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 150,
+ "fields": {
+  "key": "publications_007",
+  "value": "Our Home"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 151,
+ "fields": {
+  "key": "mention_000",
+  "value": "External Mentions"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 152,
+ "fields": {
+  "key": "mention_001",
+  "value": "Media mentions will appear here after approval."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 153,
+ "fields": {
+  "key": "mention_002",
+  "value": "Email to be confirmed"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 154,
+ "fields": {
+  "key": "mention_003",
+  "value": "Send a Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 155,
+ "fields": {
+  "key": "mention_004",
+  "value": "Any Time Call Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 156,
+ "fields": {
+  "key": "mention_005",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 157,
+ "fields": {
+  "key": "mention_006",
+  "value": "Our Home"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 158,
+ "fields": {
+  "key": "annoucement_000",
+  "value": "HPGT Announcements"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 159,
+ "fields": {
+  "key": "annoucement_001",
+  "value": "No published updates yet."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 160,
+ "fields": {
+  "key": "annoucement_002",
+  "value": "Email to be confirmed"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 161,
+ "fields": {
+  "key": "annoucement_003",
+  "value": "Send a Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 162,
+ "fields": {
+  "key": "annoucement_004",
+  "value": "Any Time Call Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 163,
+ "fields": {
+  "key": "annoucement_005",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 164,
+ "fields": {
+  "key": "annoucement_006",
+  "value": "Our Home"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 165,
+ "fields": {
+  "key": "public_release_000",
+  "value": "HPGT Public Release"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 166,
+ "fields": {
+  "key": "public_release_001",
+  "value": "No published updates yet."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 167,
+ "fields": {
+  "key": "public_release_002",
+  "value": "Email to be confirmed"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 168,
+ "fields": {
+  "key": "public_release_003",
+  "value": "Send a Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 169,
+ "fields": {
+  "key": "public_release_004",
+  "value": "Any Time Call Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 170,
+ "fields": {
+  "key": "public_release_005",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 171,
+ "fields": {
+  "key": "public_release_006",
+  "value": "Our Home"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 172,
+ "fields": {
+  "key": "contact_000",
+  "value": "Our Location"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 173,
+ "fields": {
+  "key": "contact_001",
+  "value": "Phone"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 174,
+ "fields": {
+  "key": "contact_002",
+  "value": "Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 175,
+ "fields": {
+  "key": "contact_003",
+  "value": "Get in touch with our team"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 176,
+ "fields": {
+  "key": "contact_004",
+  "value": "Fill out the form and Feel free to say !!"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 177,
+ "fields": {
+  "key": "contact_005",
+  "value": "Email to be confirmed"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 178,
+ "fields": {
+  "key": "contact_006",
+  "value": "Send a Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 179,
+ "fields": {
+  "key": "contact_007",
+  "value": "Any Time Call Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 180,
+ "fields": {
+  "key": "contact_008",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 181,
+ "fields": {
+  "key": "contact_009",
+  "value": "Our Home"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 182,
+ "fields": {
+  "key": "terms_000",
+  "value": "Terms and Conditions"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 183,
+ "fields": {
+  "key": "terms_001",
+  "value": "Terms and Conditions"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 184,
+ "fields": {
+  "key": "terms_002",
+  "value": "HPGT’s approved website terms will be published here."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 185,
+ "fields": {
+  "key": "terms_003",
+  "value": "Email to be confirmed"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 186,
+ "fields": {
+  "key": "terms_004",
+  "value": "Send a Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 187,
+ "fields": {
+  "key": "terms_005",
+  "value": "Any Time Call Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 188,
+ "fields": {
+  "key": "terms_006",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 189,
+ "fields": {
+  "key": "terms_007",
+  "value": "Our Home"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 190,
+ "fields": {
+  "key": "privacy_000",
+  "value": "Privacy Policy"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 191,
+ "fields": {
+  "key": "privacy_001",
+  "value": "Privacy Policy"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 192,
+ "fields": {
+  "key": "privacy_002",
+  "value": "HPGT’s approved privacy policy will be published here."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 193,
+ "fields": {
+  "key": "privacy_003",
+  "value": "Email to be confirmed"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 194,
+ "fields": {
+  "key": "privacy_004",
+  "value": "Send a Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 195,
+ "fields": {
+  "key": "privacy_005",
+  "value": "Any Time Call Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 196,
+ "fields": {
+  "key": "privacy_006",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 197,
+ "fields": {
+  "key": "privacy_007",
+  "value": "Our Home"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 198,
+ "fields": {
+  "key": "faith_000",
+  "value": "Statement of Faith"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 199,
+ "fields": {
+  "key": "faith_001",
+  "value": "Statement of Faith"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 200,
+ "fields": {
+  "key": "faith_002",
+  "value": "The main purpose of the ministry is to teach people to live a purposeful life with empathy, and to express God's purpose for human life by doing what we were created to do (Ephesians 2:10). We work to promote, maintain and improve the quality of life and well-being of all people (Psalm 103:3-4)."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 201,
+ "fields": {
+  "key": "faith_003",
+  "value": "Email to be confirmed"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 202,
+ "fields": {
+  "key": "faith_004",
+  "value": "Send a Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 203,
+ "fields": {
+  "key": "faith_005",
+  "value": "Any Time Call Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 204,
+ "fields": {
+  "key": "faith_006",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 205,
+ "fields": {
+  "key": "faith_007",
+  "value": "Our Home"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 206,
+ "fields": {
+  "key": "ethics_000",
+  "value": "Ethics & Code of Conduct"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 207,
+ "fields": {
+  "key": "ethics_001",
+  "value": "Ethics & Code of Conduct"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 208,
+ "fields": {
+  "key": "ethics_002",
+  "value": "The approved code of conduct will be published here."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 209,
+ "fields": {
+  "key": "ethics_003",
+  "value": "Email to be confirmed"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 210,
+ "fields": {
+  "key": "ethics_004",
+  "value": "Send a Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 211,
+ "fields": {
+  "key": "ethics_005",
+  "value": "Any Time Call Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 212,
+ "fields": {
+  "key": "ethics_006",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 213,
+ "fields": {
+  "key": "ethics_007",
+  "value": "Our Home"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 214,
+ "fields": {
+  "key": "families_000",
+  "value": "Our Families"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 215,
+ "fields": {
+  "key": "families_001",
+  "value": "Our Families"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 216,
+ "fields": {
+  "key": "families_002",
+  "value": "Meet the families behind our charity activities."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 217,
+ "fields": {
+  "key": "families_003",
+  "value": "Email to be confirmed"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 218,
+ "fields": {
+  "key": "families_004",
+  "value": "Send a Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 219,
+ "fields": {
+  "key": "families_005",
+  "value": "Any Time Call Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 220,
+ "fields": {
+  "key": "families_006",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 221,
+ "fields": {
+  "key": "families_007",
+  "value": "Our Home"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 222,
+ "fields": {
+  "key": "gallery_000",
+  "value": "Gallery"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 223,
+ "fields": {
+  "key": "gallery_001",
+  "value": "Gallery"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 224,
+ "fields": {
+  "key": "gallery_002",
+  "value": "Moments from our community outreach, health screening and training activities."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 225,
+ "fields": {
+  "key": "gallery_003",
+  "value": "Email to be confirmed"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 226,
+ "fields": {
+  "key": "gallery_004",
+  "value": "Send a Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 227,
+ "fields": {
+  "key": "gallery_005",
+  "value": "Any Time Call Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 228,
+ "fields": {
+  "key": "gallery_006",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 229,
+ "fields": {
+  "key": "gallery_007",
+  "value": "Our Home"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 230,
+ "fields": {
+  "key": "devotionals_000",
+  "value": "Daily Bible Verse"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 231,
+ "fields": {
+  "key": "devotionals_001",
+  "value": "Daily Bible Verse"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 232,
+ "fields": {
+  "key": "devotionals_002",
+  "value": "Approved devotionals will appear here."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 233,
+ "fields": {
+  "key": "devotionals_003",
+  "value": "Email to be confirmed"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 234,
+ "fields": {
+  "key": "devotionals_004",
+  "value": "Send a Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 235,
+ "fields": {
+  "key": "devotionals_005",
+  "value": "Any Time Call Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 236,
+ "fields": {
+  "key": "devotionals_006",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 237,
+ "fields": {
+  "key": "devotionals_007",
+  "value": "Our Home"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 238,
+ "fields": {
+  "key": "sunday_services_000",
+  "value": "HPGT Sunday Services"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 239,
+ "fields": {
+  "key": "sunday_services_001",
+  "value": "HPGT Sunday Services"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 240,
+ "fields": {
+  "key": "sunday_services_002",
+  "value": "Service announcements will appear here."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 241,
+ "fields": {
+  "key": "sunday_services_003",
+  "value": "Email to be confirmed"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 242,
+ "fields": {
+  "key": "sunday_services_004",
+  "value": "Send a Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 243,
+ "fields": {
+  "key": "sunday_services_005",
+  "value": "Any Time Call Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 244,
+ "fields": {
+  "key": "sunday_services_006",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 245,
+ "fields": {
+  "key": "sunday_services_007",
+  "value": "Our Home"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 246,
+ "fields": {
+  "key": "donate_000",
+  "value": "Donate to Our Cause"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 247,
+ "fields": {
+  "key": "donate_001",
+  "value": "Donate to Our Cause"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 248,
+ "fields": {
+  "key": "donate_002",
+  "value": "Please contact HPGT to request verified donation instructions. No payment information is published until confirmed."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 249,
+ "fields": {
+  "key": "donate_003",
+  "value": "Email to be confirmed"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 250,
+ "fields": {
+  "key": "donate_004",
+  "value": "Send a Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 251,
+ "fields": {
+  "key": "donate_005",
+  "value": "Any Time Call Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 252,
+ "fields": {
+  "key": "donate_006",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 253,
+ "fields": {
+  "key": "donate_007",
+  "value": "Our Home"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 254,
+ "fields": {
+  "key": "volunteer_000",
+  "value": "Become a Volunteer"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 255,
+ "fields": {
+  "key": "volunteer_001",
+  "value": "Become a Volunteer"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 256,
+ "fields": {
+  "key": "volunteer_002",
+  "value": "Express your interest in volunteering with HPGT using our contact form."
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 257,
+ "fields": {
+  "key": "volunteer_003",
+  "value": "Email to be confirmed"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 258,
+ "fields": {
+  "key": "volunteer_004",
+  "value": "Send a Email"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 259,
+ "fields": {
+  "key": "volunteer_005",
+  "value": "Any Time Call Us"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 260,
+ "fields": {
+  "key": "volunteer_006",
+  "value": "Nyamata, Bugesera, Rwanda"
+ }
+},
+{
+ "model": "website.copy",
+ "pk": 261,
+ "fields": {
+  "key": "volunteer_007",
+  "value": "Our Home"
+ }
+},
+{
+ "model": "website.heroslide",
+ "pk": 1,
+ "fields": {
+  "position": 0,
+  "image": "hero/2026/12/screening-team.jpg"
+ }
+},
+{
+ "model": "website.heroslide",
+ "pk": 2,
+ "fields": {
+  "position": 1,
+  "image": "hero/2026/12/conference.jpg"
+ }
+},
+{
+ "model": "website.heroslide",
+ "pk": 3,
+ "fields": {
+  "position": 2,
+  "image": "hero/2026/12/screening-check.jpg"
+ }
+},
+{
+ "model": "website.heroslide",
+ "pk": 4,
+ "fields": {
+  "position": 3,
+  "image": "hero/2026/12/community-session.jpg"
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 1,
+ "fields": {
+  "kind": "program",
+  "title": "Healthcare Provision",
+  "slug": "healthcare-provision",
+  "category": "",
+  "summary": "Free screening campaigns for non-communicable diseases, with health advice for communities.",
+  "body": "We carry out screening campaigns, where we test freely for non-communicable diseases and give advice accordingly. We also help patients in palliative care, and advocate for people who cannot afford standard healthcare services.\n\nOur outreach programs raise awareness and provide screenings for communicable and non-communicable diseases, as well as mental health conditions.",
+  "image": "content/2026/12/screening-team.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 2,
+ "fields": {
+  "kind": "program",
+  "title": "Training & Capacity Building",
+  "slug": "training-capacity-building",
+  "category": "",
+  "summary": "Equipping healthcare providers with special skills and knowledge for holistic care.",
+  "body": "We equip healthcare providers, and all healthcare related personnel, with special skills and knowledge to care for people in a holistic approach, and to give special care to mental health and palliative patients.\n\nWe provide Training of Trainers in the areas of career guidance in healthcare, palliative care and mental health. We also organize training sessions and conferences for healthcare professionals, students, and community members.\n\nProverbs 9:9",
+  "image": "content/2026/12/conference.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 3,
+ "fields": {
+  "kind": "program",
+  "title": "Research",
+  "slug": "research",
+  "category": "",
+  "summary": "Identifying the root causes of community health problems and suggesting solutions.",
+  "body": "We remain observant on the trends of health-related issues, and the possible solutions. Our research focuses on health problems in the community, identifying their root causes and suggesting possible solutions to the concerned organs.",
+  "image": "content/2026/12/workshop.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 4,
+ "fields": {
+  "kind": "program",
+  "title": "Violence Prevention & Advocacy",
+  "slug": "violence-prevention-advocacy",
+  "category": "",
+  "summary": "Fighting domestic and gender-based violence and advocating for victims.",
+  "body": "We are committed to fight against any form of violence in families and the society. We advocate for the victims, and help them to detach themselves from painful feelings.",
+  "image": "content/2026/12/community-session.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 3
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 5,
+ "fields": {
+  "kind": "program",
+  "title": "Faith & Community Service",
+  "slug": "faith-community-service",
+  "category": "",
+  "summary": "Practical support for people in need through hospital and community visits.",
+  "body": "We focus on equipping the needy in a holistic perspective. As far as the body is concerned, we provide food, hygienic materials and financial support to the needy. This is done by periodic hospital and community visits, and follow up.\n\nHebrews 13:16",
+  "image": "content/2026/12/audience.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 4
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 6,
+ "fields": {
+  "kind": "team",
+  "title": "Emmanuel Barutwanayo",
+  "slug": "emmanuel-barutwanayo",
+  "category": "",
+  "summary": "President and Legal Representative",
+  "body": "",
+  "image": "content/2026/12/profile-1.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 7,
+ "fields": {
+  "kind": "team",
+  "title": "Egide Uwizera",
+  "slug": "egide-uwizera",
+  "category": "",
+  "summary": "Deputy Legal Representative",
+  "body": "",
+  "image": "content/2026/12/profile-1_gzG9EXI.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 8,
+ "fields": {
+  "kind": "team",
+  "title": "Jean Felix Hakizimana",
+  "slug": "jean-felix-hakizimana",
+  "category": "",
+  "summary": "Secretary",
+  "body": "",
+  "image": "content/2026/12/profile-1_TKCPxAg.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 9,
+ "fields": {
+  "kind": "team",
+  "title": "Sarah Nikure",
+  "slug": "sarah-nikure",
+  "category": "",
+  "summary": "Treasurer",
+  "body": "",
+  "image": "content/2026/12/profile-2.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 3
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 10,
+ "fields": {
+  "kind": "team",
+  "title": "Jean de Dieu Bikorimana",
+  "slug": "jean-de-dieu-bikorimana",
+  "category": "",
+  "summary": "Advisor",
+  "body": "",
+  "image": "content/2026/12/profile-1_1EMeSXh.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 4
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 11,
+ "fields": {
+  "kind": "team",
+  "title": "Joyeuse Niyonkuru",
+  "slug": "joyeuse-niyonkuru",
+  "category": "",
+  "summary": "Advisor",
+  "body": "",
+  "image": "content/2026/12/profile-2_H2as1Co.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 5
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 12,
+ "fields": {
+  "kind": "team",
+  "title": "Sarah Byukusenge",
+  "slug": "sarah-byukusenge",
+  "category": "",
+  "summary": "Advisor",
+  "body": "",
+  "image": "content/2026/12/profile-2_TGI8cfn.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 6
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 13,
+ "fields": {
+  "kind": "team",
+  "title": "Yves Gashugi",
+  "slug": "yves-gashugi",
+  "category": "",
+  "summary": "Public Relations Officer",
+  "body": "",
+  "image": "content/2026/12/profile-1_AF6wlfS.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 7
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 14,
+ "fields": {
+  "kind": "team",
+  "title": "Janvier Rukundo",
+  "slug": "janvier-rukundo",
+  "category": "",
+  "summary": "IT Officer",
+  "body": "",
+  "image": "content/2026/12/profile-1_F6VqD17.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 8
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 15,
+ "fields": {
+  "kind": "program",
+  "title": "Healing & Counseling",
+  "slug": "healing-counseling",
+  "category": "",
+  "summary": "A healing place for individuals, couples and families on their journey to wholeness.",
+  "body": "We do healing and counseling for individuals, couples and families. We provide a healing place for persons on their journey to wholeness. The broken hearts with wounds from families and the society find shelter, comfort and healing with us.\n\nIsaiah 40:1",
+  "image": "content/2026/12/team-discussion.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 5
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 16,
+ "fields": {
+  "kind": "program",
+  "title": "Patient Hospital Visits",
+  "slug": "patient-hospital-visits",
+  "category": "",
+  "summary": "Medical care and spiritual support for patients in hospital.",
+  "body": "Our healthcare professionals visit hospitals to provide both medical care and spiritual support, ensuring a holistic healing approach that addresses physical, emotional, and spiritual needs.",
+  "image": "content/2026/12/screening-check.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 6
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 17,
+ "fields": {
+  "kind": "program",
+  "title": "Palliative & Home Care",
+  "slug": "palliative-home-care",
+  "category": "",
+  "summary": "Palliative and home-based care for people with chronic or terminal conditions.",
+  "body": "We offer palliative and home-based care for individuals with chronic or terminal conditions.",
+  "image": "content/2026/12/screening-test.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 7
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 18,
+ "fields": {
+  "kind": "family",
+  "title": "Cornerstone",
+  "slug": "cornerstone",
+  "category": "",
+  "summary": "Family 1",
+  "body": "",
+  "image": "content/2026/12/families-cover.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 19,
+ "fields": {
+  "kind": "family",
+  "title": "Salem",
+  "slug": "salem",
+  "category": "",
+  "summary": "Family 2",
+  "body": "",
+  "image": "content/2026/12/families-cover_LokQZRV.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 20,
+ "fields": {
+  "kind": "family",
+  "title": "Rehoboth",
+  "slug": "rehoboth",
+  "category": "",
+  "summary": "Family 3",
+  "body": "",
+  "image": "content/2026/12/families-cover_MqNwUaA.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 3
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 21,
+ "fields": {
+  "kind": "family",
+  "title": "Moria",
+  "slug": "moria",
+  "category": "",
+  "summary": "Family 4",
+  "body": "",
+  "image": "content/2026/12/families-cover_BopVVhr.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 4
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 22,
+ "fields": {
+  "kind": "family",
+  "title": "Gosheni",
+  "slug": "gosheni",
+  "category": "",
+  "summary": "Family 5",
+  "body": "",
+  "image": "content/2026/12/families-cover_kaE3QTL.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 5
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 23,
+ "fields": {
+  "kind": "family",
+  "title": "Tsedkenu",
+  "slug": "tsedkenu",
+  "category": "",
+  "summary": "Family 6",
+  "body": "",
+  "image": "content/2026/12/families-cover_JkVOFvr.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 6
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 24,
+ "fields": {
+  "kind": "family",
+  "title": "Jana",
+  "slug": "jana",
+  "category": "",
+  "summary": "Family 7",
+  "body": "",
+  "image": "content/2026/12/families-cover_3JJG2tQ.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 7
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 25,
+ "fields": {
+  "kind": "family",
+  "title": "Blessed Generation",
+  "slug": "blessed-generation",
+  "category": "",
+  "summary": "Family 8",
+  "body": "",
+  "image": "content/2026/12/families-cover_PUZ9Gwa.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 8
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 26,
+ "fields": {
+  "kind": "family",
+  "title": "Light",
+  "slug": "light",
+  "category": "",
+  "summary": "Family 9",
+  "body": "",
+  "image": "content/2026/12/families-cover_ANfbTNz.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 9
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 27,
+ "fields": {
+  "kind": "family",
+  "title": "Pishon",
+  "slug": "pishon",
+  "category": "",
+  "summary": "Family 10",
+  "body": "",
+  "image": "content/2026/12/families-cover_30qWsE5.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 10
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 28,
+ "fields": {
+  "kind": "family",
+  "title": "Elyon",
+  "slug": "elyon",
+  "category": "",
+  "summary": "Family 11",
+  "body": "",
+  "image": "content/2026/12/families-cover_ZF1W6Df.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 11
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 29,
+ "fields": {
+  "kind": "family",
+  "title": "Asher",
+  "slug": "asher",
+  "category": "",
+  "summary": "Family 12",
+  "body": "",
+  "image": "content/2026/12/families-cover_21hXubn.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 12
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 30,
+ "fields": {
+  "kind": "partner",
+  "title": "Bugesera District",
+  "slug": "bugesera-district",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 31,
+ "fields": {
+  "kind": "partner",
+  "title": "Nyamata Level II Teaching Hospital",
+  "slug": "nyamata-level-ii-teaching-hospital",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 32,
+ "fields": {
+  "kind": "partner",
+  "title": "African Evangelistic Enterprise (AEE)",
+  "slug": "african-evangelistic-enterprise-aee",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 33,
+ "fields": {
+  "kind": "partner",
+  "title": "IZERE Clinic",
+  "slug": "izere-clinic",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 3
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 34,
+ "fields": {
+  "kind": "partner",
+  "title": "Rwanda Diabetic Association",
+  "slug": "rwanda-diabetic-association",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 4
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 35,
+ "fields": {
+  "kind": "partner",
+  "title": "ARMELS",
+  "slug": "armels",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 5
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 36,
+ "fields": {
+  "kind": "partner",
+  "title": "BraveTech",
+  "slug": "bravetech",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "",
+  "published_on": null,
+  "published": true,
+  "sort_order": 6
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 37,
+ "fields": {
+  "kind": "gallery",
+  "title": "Health screening",
+  "slug": "health-screening",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/screening-team_ENrfOyM.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 38,
+ "fields": {
+  "kind": "gallery",
+  "title": "Screening check",
+  "slug": "screening-check",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/screening-check_24fcKny.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 39,
+ "fields": {
+  "kind": "gallery",
+  "title": "Rapid testing",
+  "slug": "rapid-testing",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/screening-test_zd5sXzS.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 40,
+ "fields": {
+  "kind": "gallery",
+  "title": "Screening session",
+  "slug": "screening-session",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/screening-room.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 3
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 41,
+ "fields": {
+  "kind": "gallery",
+  "title": "Screening desk",
+  "slug": "screening-desk",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/screening-desk.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 4
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 42,
+ "fields": {
+  "kind": "gallery",
+  "title": "Community fitness: stretching",
+  "slug": "community-fitness-stretching",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/fitness-stretching.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 5
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 43,
+ "fields": {
+  "kind": "gallery",
+  "title": "Community fitness: warm-up",
+  "slug": "community-fitness-warm-up",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/fitness-warmup.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 6
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 44,
+ "fields": {
+  "kind": "gallery",
+  "title": "Community fitness: exercise",
+  "slug": "community-fitness-exercise",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/fitness-exercise.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 7
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 45,
+ "fields": {
+  "kind": "gallery",
+  "title": "Sharing our vision and mission",
+  "slug": "sharing-our-vision-and-mission",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/mission-banner.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 8
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 46,
+ "fields": {
+  "kind": "gallery",
+  "title": "Community outreach session",
+  "slug": "community-outreach-session",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/community-session_YeBtU2u.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 9
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 47,
+ "fields": {
+  "kind": "gallery",
+  "title": "Community gathering",
+  "slug": "community-gathering",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/audience_OUDUU4z.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 10
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 48,
+ "fields": {
+  "kind": "gallery",
+  "title": "Team discussion",
+  "slug": "team-discussion",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/team-discussion_qIA9srZ.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 11
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 49,
+ "fields": {
+  "kind": "gallery",
+  "title": "Conference",
+  "slug": "conference",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/conference_pITatVL.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 12
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 50,
+ "fields": {
+  "kind": "gallery",
+  "title": "Workshop",
+  "slug": "workshop",
+  "category": "",
+  "summary": "",
+  "body": "",
+  "image": "content/2026/12/workshop_mzK529X.jpg",
+  "published_on": null,
+  "published": true,
+  "sort_order": 13
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 51,
+ "fields": {
+  "kind": "project",
+  "title": "Cyeru Community Outreach and Mass Screening",
+  "slug": "cyeru-community-outreach-and-mass-screening",
+  "category": "",
+  "summary": "About 410 people screened by 60 healthcare providers in Bugesera District.",
+  "body": "On 17 February 2024, HPGT conducted a community outreach and mass screening campaign in Cyeru Village, Kanazi Cell, Nyamata Sector, Bugesera District, under the theme \"Healthy Practices; a way towards better life\".\n\nAbout 410 people of all ages were screened by 60 healthcare providers. Services included body mass index, blood pressure, glycaemia, HIV and Hepatitis B screening, along with breast examination and blood group identification. Follow-up was arranged with the local health centre.\n\nThe campaign was carried out in partnership with Bugesera District, Nyamata Level II Teaching Hospital, African Evangelistic Enterprise (AEE), IZERE Clinic, the Rwanda Diabetic Association, ARMELS and BraveTech.",
+  "image": "content/2026/12/community-session_0RiS5mY.jpg",
+  "published_on": "2024-02-17",
+  "published": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 52,
+ "fields": {
+  "kind": "news",
+  "title": "HPGT Cyeru Screening Report",
+  "slug": "hpgt-cyeru-screening-report",
+  "category": "Community Outreach",
+  "summary": "Highlights of our community outreach and mass screening campaign in Cyeru Village.",
+  "body": "On 17 February 2024, HPGT conducted a community outreach and mass screening campaign in Cyeru Village, Kanazi Cell, Nyamata Sector, Bugesera District, under the theme \"Healthy Practices; a way towards better life\".\n\nAbout 410 people of all ages were screened by 60 healthcare providers. Services included body mass index, blood pressure, glycaemia, HIV and Hepatitis B screening, along with breast examination and blood group identification. Follow-up was arranged with the local health centre.\n\nThe campaign was carried out in partnership with Bugesera District, Nyamata Level II Teaching Hospital, African Evangelistic Enterprise (AEE), IZERE Clinic, the Rwanda Diabetic Association, ARMELS and BraveTech.",
+  "image": "content/2026/12/audience_qpp6xkv.jpg",
+  "published_on": "2024-03-08",
+  "published": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 53,
+ "fields": {
+  "kind": "event",
+  "title": "Community Outreach: Mass Screening and Evangelical Concert",
+  "slug": "community-outreach-mass-screening-and-evangelical-concert",
+  "category": "",
+  "summary": "Cyeru Village, Kanazi Cell, Nyamata Sector, Bugesera District.",
+  "body": "A mass screening of non-communicable diseases and a healthcare education event, followed by a social impact event and concert in the afternoon.",
+  "image": "content/2026/12/outreach-poster.jpg",
+  "published_on": "2024-02-17",
+  "published": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 54,
+ "fields": {
+  "kind": "event",
+  "title": "Fun Run/Walk",
+  "slug": "fun-runwalk",
+  "category": "",
+  "summary": "Bugesera Hospital, 8:00 - 11:00.",
+  "body": "A community fun run and walk.",
+  "image": "content/2026/12/fitness-stretching_FUSnnMS.jpg",
+  "published_on": "2022-06-20",
+  "published": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "website.entry",
+ "pk": 55,
+ "fields": {
+  "kind": "event",
+  "title": "Protect and Serve",
+  "slug": "protect-and-serve",
+  "category": "",
+  "summary": "Nyamata, 8:00 - 11:00.",
+  "body": "Serving people in need with medical support.",
+  "image": "content/2026/12/screening-room_rZhayKg.jpg",
+  "published_on": "2022-06-20",
+  "published": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "website.pageimage",
+ "pk": 1,
+ "fields": {
+  "key": "about_photo_0",
+  "image": "pages/2026/12/mission-banner.jpg",
+  "description": ""
+ }
+},
+{
+ "model": "website.pageimage",
+ "pk": 2,
+ "fields": {
+  "key": "about_photo_1",
+  "image": "pages/2026/12/audience.jpg",
+  "description": ""
+ }
+},
+{
+ "model": "website.pageimage",
+ "pk": 3,
+ "fields": {
+  "key": "about_photo_2",
+  "image": "pages/2026/12/screening-check.jpg",
+  "description": ""
+ }
+},
+{
+ "model": "website.pageimage",
+ "pk": 4,
+ "fields": {
+  "key": "breadcrumb",
+  "image": "pages/2026/12/screening-test.jpg",
+  "description": ""
+ }
+},
+{
+ "model": "website.pageimage",
+ "pk": 5,
+ "fields": {
+  "key": "home_photo_0",
+  "image": "pages/2026/12/fitness-stretching.jpg",
+  "description": ""
+ }
+},
+{
+ "model": "website.pageimage",
+ "pk": 6,
+ "fields": {
+  "key": "home_photo_1",
+  "image": "pages/2026/12/screening-test_jLPo33x.jpg",
+  "description": ""
+ }
+},
+{
+ "model": "website.pageimage",
+ "pk": 7,
+ "fields": {
+  "key": "home_photo_2",
+  "image": "pages/2026/12/screening-room.jpg",
+  "description": ""
+ }
+},
+{
+ "model": "website.pageimage",
+ "pk": 8,
+ "fields": {
+  "key": "home_photo_3",
+  "image": "pages/2026/12/team-discussion.jpg",
+  "description": ""
+ }
+},
+{
+ "model": "website.pageimage",
+ "pk": 9,
+ "fields": {
+  "key": "team_photo_0",
+  "image": "pages/2026/12/team-discussion_2jnvkRt.jpg",
+  "description": ""
+ }
+}
+]

@@ -1,0 +1,7 @@
+<section class="page-banner" style="background-image:url('{{ images.breadcrumb|default:'/static/hpgt/img/placeholder.png' }}')">
+	<div class="container">
+		<h1>{{ banner_title }}</h1>
+		<svg class="banner-stroke" viewBox="0 0 120 12" aria-hidden="true"><path d="M1 11C32 6 74 3 119 1 80 7 40 9 1 11Z"/></svg>
+		<nav aria-label="Breadcrumb"><a href="/">Home</a>{% if parent %}<i class="fa-solid fa-angle-right"></i><a href="{{ parent.url }}">{{ parent.title }}</a>{% endif %}<i class="fa-solid fa-angle-right"></i><span aria-current="page">{{ title }}</span></nav>
+	</div>
+</section>
